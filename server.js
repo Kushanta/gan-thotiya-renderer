@@ -1,0 +1,96 @@
+const http = require('http');
+const url = require('url');
+const { renderDashboardImage } = require('./renderer');
+const stations = require('./stations.json');
+
+const PORT = process.env.PORT || 5050;
+
+const server = http.createServer(async (req, res) => {
+  const parsedUrl = url.parse(req.url, true);
+  const pathname = parsedUrl.pathname;
+
+  // CORS headers
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204);
+    res.end();
+    return;
+  }
+
+  // Health check
+  if (pathname === '/' || pathname === '/health') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+      service: 'Gan Thotiya Telemetry Renderer',
+      status: 'online',
+      stationsAvailable: Object.keys(stations).length / 2,
+      timestamp: new Date().toISOString()
+    }));
+    return;
+  }
+
+  // List stations
+  if (pathname === '/api/stations') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+      count: Object.keys(stations).length,
+      stations: stations
+    }));
+    return;
+  }
+
+  // Render Dashboard Image: /api/dashboard.png?station=...&lang=si
+  // Or /api/dashboard/:stationId.png
+  if (pathname.startsWith('/api/dashboard')) {
+    const query = parsedUrl.query;
+    let stationId = query.station || query.id;
+
+    if (!stationId) {
+      // Check pathname regex: /api/dashboard/:stationId.png
+      const match = pathname.match(/\/api\/dashboard\/([^/]+)\.png/);
+      if (match) {
+        stationId = decodeURIComponent(match[1]);
+      }
+    }
+
+    if (!stationId) {
+      stationId = 'Galathura Oya (Ayagama)'; // default
+    }
+
+    const lang = (query.lang || 'si').toLowerCase();
+    const force = query.force === '1' || query.force === 'true';
+
+    console.log(`[${new Date().toISOString()}] Render request for station "${stationId}" (lang: ${lang})`);
+
+    try {
+      const start = Date.now();
+      const imageBuffer = await renderDashboardImage(stationId, lang, force);
+      const elapsed = Date.now() - start;
+
+      res.writeHead(200, {
+        'Content-Type': 'image/png',
+        'Content-Length': imageBuffer.length,
+        'Cache-Control': 'public, max-age=300', // 5-minute CDN caching
+        'X-Render-Time-Ms': elapsed.toString()
+      });
+      res.end(imageBuffer);
+      console.log(`[${new Date().toISOString()}] ✅ Rendered ${imageBuffer.length} bytes in ${elapsed}ms`);
+    } catch (err) {
+      console.error(`[${new Date().toISOString()}] ❌ Render error:`, err);
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  // 404
+  res.writeHead(404, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify({ error: 'Not Found' }));
+});
+
+server.listen(PORT, () => {
+  console.log(`🚀 Gan Thotiya Telemetry Server running on port ${PORT}`);
+  console.log(`   Endpoint: http://localhost:${PORT}/api/dashboard.png?station=Galathura%20Oya%20(Ayagama)&lang=si`);
+});

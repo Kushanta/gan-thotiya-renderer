@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gan Thotiya — Live River & Weather Telemetry</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #f4f6f9;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: #1e293b;
+    }
+    
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .main-wrapper {
+      width: 1280px;
+      height: 720px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dashboard-card {
+      width: 100%;
+      height: 100%;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 22px 24px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Header */
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .logo-box svg {
+      width: 24px;
+      height: 24px;
+      fill: #ffffff;
+    }
+
+    .title-main {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.3px;
+    }
+
+    .title-sub {
+      color: #334155;
+      font-weight: 700;
+    }
+
+    .station-subtitle {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #059669;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .timestamp-box {
+      text-align: right;
+    }
+
+    .timestamp-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #94a3b8;
+      letter-spacing: 0.5px;
+    }
+
+    .timestamp-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    /* Mid Grid */
+    .mid-grid {
+      display: grid;
+      grid-template-columns: 290px 1fr 300px;
+      gap: 16px;
+      height: 380px;
+      margin: 12px 0;
+    }
+
+    .white-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Left Column */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .water-gauge-card {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-label-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .card-label-row svg {
+      width: 14px;
+      height: 14px;
+      fill: #94a3b8;
+    }
+
+    .circle-gauge-wrap {
+      margin: auto;
+      width: 120px;
+      height: 120px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .water-status-pill {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .rain-24h-card {
+      height: 86px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rain-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rain-icon-box svg {
+      width: 22px;
+      height: 22px;
+      fill: #2563eb;
+    }
+
+    .landslide-card {
+      height: 86px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .landslide-pill {
+      background: #fefce8;
+      border: 1px solid #fef08a;
+      color: #854d0e;
+      border-radius: 8px;
+      padding: 3px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .landslide-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .bar-seg {
+      height: 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+    }
+
+    .bar-seg.active-watch {
+      background: #eab308;
+    }
+
+    /* Trend Card */
+    .trend-card {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .trend-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .now-pill {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Map Card */
+    .map-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .map-inner {
+      width: 100%;
+      height: 250px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    /* Bottom 5 Weather Cards */
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      height: 145px;
+    }
+
+    .weather-card {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .weather-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .weather-card-top svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: #94a3b8;
+      stroke-width: 2;
+    }
+
+    .weather-val {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .weather-val span {
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    /* Footer */
+    .footer-bar {
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-wrapper">
+    <div class="dashboard-card">
+
+      <!-- Header Bar -->
+      <header class="header-bar">
+        <div class="header-left">
+          <div class="logo-box">
+            <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          </div>
+          <div>
+            <div class="title-main">
+              Gan Thotiya <span style="color:#94a3b8; font-weight:normal;">—</span> <span class="title-sub" id="title-sub">Live River & Weather Telemetry</span>
+            </div>
+            <div class="station-subtitle" id="station-subtitle">Galatura Oya — Ayagama Station, Sri Lanka</div>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="timestamp-box">
+            <div class="timestamp-label" id="lbl-lastupdated">Last updated</div>
+            <div class="timestamp-val font-mono-num" id="val-timestamp">29 Nov 2026 · 14:32 IST</div>
+          </div>
+          <div class="live-badge">
+            <span class="live-dot"></span>
+            LIVE
+          </div>
+        </div>
+      </header>
+
+      <!-- Mid Grid -->
+      <div class="mid-grid">
+
+        <!-- LEFT COLUMN: 3 Cards -->
+        <div class="left-col">
+          
+          <!-- Current Water Level -->
+          <div class="white-card water-gauge-card">
+            <div class="card-label-row">
+              <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              <span id="lbl-currentwater">Current Water Level</span>
+            </div>
+
+            <div class="circle-gauge-wrap">
+              <svg viewBox="0 0 100 100" style="width: 100%; height: 100%; transform: rotate(-90deg);">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#f1f5f9" stroke-width="6" />
+                <circle id="gauge-water-circle" cx="50" cy="50" r="42" fill="none" stroke="#2563eb" stroke-width="6.5"
+                  stroke-dasharray="264" stroke-dashoffset="190" stroke-linecap="round" />
+              </svg>
+              <!-- Center Water Fill -->
+              <div style="position: absolute; inset: 8px; border-radius: 50%; background: linear-gradient(180deg, #f0f9ff 0%, #dbeafe 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #bfdbfe; overflow: hidden;">
+                <div class="font-mono-num" style="font-size: 26px; font-weight: 800; color: #0f172a; line-height: 1;">
+                  <span id="val-water-num">1.19</span><span style="font-size: 12px; font-weight: 600; color: #64748b; margin-left: 2px;">m</span>
+                </div>
+                <div style="font-size: 9.5px; text-transform: uppercase; font-weight: 700; color: #94a3b8; letter-spacing: 0.5px; margin-top: 2px;" id="lbl-riverlevel">river level</div>
+              </div>
+            </div>
+
+            <div class="water-status-pill">
+              <span style="width: 6px; height: 6px; border-radius: 50%; background: #10b981;" id="dot-water-status"></span>
+              <span id="val-water-status">Normal · Alert at 2.50 m</span>
+            </div>
+          </div>
+
+          <!-- 24-Hour Rainfall -->
+          <div class="white-card rain-24h-card">
+            <div>
+              <div class="card-label-row" style="margin-bottom: 2px;">
+                <svg viewBox="0 0 24 24" style="fill: #2563eb;"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                <span id="lbl-24hrain">24-Hour Total Rainfall</span>
+              </div>
+              <div class="font-mono-num" style="font-size: 22px; font-weight: 800; color: #0f172a;">
+                <span id="val-rainfall">42.5</span> <span style="font-size: 12px; font-weight: 600; color: #64748b;">mm</span>
+              </div>
+              <div style="font-size: 10.5px; color: #94a3b8; font-weight: 500;" id="lbl-accumulated">Accumulated · past 24 h</div>
+            </div>
+            <div class="rain-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </div>
+          </div>
+
+          <!-- Landslide Alert -->
+          <div class="white-card landslide-card">
+            <div class="card-label-row">
+              <svg viewBox="0 0 24 24" style="fill: none; stroke: #f59e0b; stroke-width: 2;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              <span id="lbl-landslide">Landslide Alert · NBRO</span>
+            </div>
+            <div class="landslide-pill">
+              <span style="width: 6px; height: 6px; border-radius: 50%; background: #eab308;" id="dot-landslide"></span>
+              <span id="val-landslide-status">Level 1 — Watch</span>
+            </div>
+            <div class="landslide-bars" id="bar-landslide">
+              <div class="bar-seg active-watch"></div>
+              <div class="bar-seg"></div>
+              <div class="bar-seg"></div>
+              <div class="bar-seg"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CENTER COLUMN: Trend Chart -->
+        <div class="white-card trend-card">
+          <div class="trend-header">
+            <div>
+              <div style="font-size: 15px; font-weight: 700; color: #1e293b;" id="lbl-trend-title">River Water Level Trend</div>
+              <div style="font-size: 11.5px; color: #94a3b8; font-weight: 500;" id="lbl-trend-sub">Last 24 hours · hourly readings</div>
+            </div>
+            <div class="now-pill font-mono-num">
+              <span style="width: 6px; height: 6px; border-radius: 50%; background: #0284c7;"></span>
+              <span id="val-now-pill">Now 1.19 m</span>
+            </div>
+          </div>
+
+          <div style="width: 100%; height: 290px; display: flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 560 250" style="width: 100%; height: 100%;" xmlns="http://www.w3.org/2000/svg" id="svg-trend-chart">
+              <defs>
+                <linearGradient id="waveGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.30" />
+                  <stop offset="70%" stop-color="#60a5fa" stop-opacity="0.10" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+
+              <!-- Threshold Lines -->
+              <!-- Major Flood 4.20m -->
+              <line x1="45" y1="35" x2="550" y2="35" stroke="#ef4444" stroke-dasharray="4 4" stroke-width="1.3" />
+              <text x="545" y="28" text-anchor="end" fill="#dc2626" font-size="10.5" font-weight="700" id="lbl-chart-major">Major flood 4.20 m</text>
+              <text x="38" y="39" text-anchor="end" fill="#94a3b8" font-size="10" font-family="monospace" id="y-label-4">4.0 m</text>
+
+              <!-- Minor Flood 3.20m -->
+              <line x1="45" y1="80" x2="550" y2="80" stroke="#f97316" stroke-dasharray="4 4" stroke-width="1.3" />
+              <text x="545" y="73" text-anchor="end" fill="#ea580c" font-size="10.5" font-weight="700" id="lbl-chart-minor">Minor flood 3.20 m</text>
+              <text x="38" y="84" text-anchor="end" fill="#94a3b8" font-size="10" font-family="monospace" id="y-label-3">3.0 m</text>
+
+              <!-- Alert 2.50m -->
+              <line x1="45" y1="115" x2="550" y2="115" stroke="#f59e0b" stroke-dasharray="4 4" stroke-width="1.3" />
+              <text x="545" y="108" text-anchor="end" fill="#d97706" font-size="10.5" font-weight="700" id="lbl-chart-alert">Alert 2.50 m</text>
+              <text x="38" y="145" text-anchor="end" fill="#94a3b8" font-size="10" font-family="monospace" id="y-label-2">2.0 m</text>
+
+              <!-- 1.0 m -->
+              <line x1="45" y1="185" x2="550" y2="185" stroke="#f1f5f9" stroke-width="1" />
+              <text x="38" y="189" text-anchor="end" fill="#94a3b8" font-size="10" font-family="monospace" id="y-label-1">1.0 m</text>
+
+              <!-- Base 0.0 m -->
+              <line x1="45" y1="220" x2="550" y2="220" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="38" y="224" text-anchor="end" fill="#94a3b8" font-size="10" font-family="monospace" id="y-label-0">0.0 m</text>
+
+              <!-- Wave Fill Area -->
+              <path id="chart-wave-fill" d="M 55,178 C 105,178 125,170 145,170 C 185,170 205,155 225,155 C 265,155 285,148 305,148 C 345,148 365,158 385,158 C 425,158 445,166 465,166 C 495,166 515,170 540,170 L 540,220 L 55,220 Z" fill="url(#waveGrad)" />
+
+              <!-- Blue Wave Curve -->
+              <path id="chart-wave-line" d="M 55,178 C 105,178 125,170 145,170 C 185,170 205,155 225,155 C 265,155 285,148 305,148 C 345,148 365,158 385,158 C 425,158 445,166 465,166 C 495,166 515,170 540,170" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" />
+
+              <!-- Active Dot -->
+              <circle id="chart-endpoint-dot" cx="540" cy="170" r="5" fill="#ffffff" stroke="#2563eb" stroke-width="3" />
+
+              <!-- X-Axis Labels -->
+              <text x="55" y="240" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="600" id="x-time-0">15:00</text>
+              <text x="135" y="240" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="600" id="x-time-1">19:00</text>
+              <text x="215" y="240" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="600" id="x-time-2">23:00</text>
+              <text x="295" y="240" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="600" id="x-time-3">03:00</text>
+              <text x="375" y="240" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="600" id="x-time-4">07:00</text>
+              <text x="455" y="240" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="600" id="x-time-5">11:00</text>
+              <text x="540" y="240" text-anchor="middle" fill="#2563eb" font-size="9.5" font-weight="700" id="lbl-xaxis-now">Now</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Location Map -->
+        <div class="white-card map-card">
+          <div>
+            <div style="font-size: 15px; font-weight: 700; color: #1e293b;" id="lbl-map-title">Station & River Location</div>
+            <div style="font-size: 11.5px; color: #94a3b8; font-weight: 500;" id="lbl-map-sub">Galatura Oya · Ayagama</div>
+          </div>
+
+          <div class="map-inner">
+            <svg style="width: 100%; height: 100%;" viewBox="0 0 200 160" preserveAspectRatio="none">
+              <!-- Grid Roads / Land Parcels -->
+              <rect x="15" y="15" width="40" height="28" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+              <rect x="70" y="10" width="55" height="32" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+              <rect x="140" y="15" width="45" height="28" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+              <rect x="10" y="60" width="50" height="38" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+              <rect x="145" y="65" width="45" height="38" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+              <rect x="15" y="115" width="45" height="32" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+              <rect x="75" y="115" width="45" height="32" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+
+              <!-- Main Road -->
+              <line x1="0" y1="50" x2="200" y2="70" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+
+              <!-- River Stream (Galatura Oya - Thick Blue Curve) -->
+              <path id="map-river-path" d="M 0,35 C 50,60 90,80 120,70 C 150,60 135,110 160,135 C 175,150 190,155 200,160" 
+                    fill="none" stroke="#3b82f6" stroke-width="5" stroke-linecap="round" />
+
+              <text x="160" y="105" fill="#3b82f6" font-size="8" font-style="italic" font-weight="600" id="map-river-name">Galatura Oya</text>
+              <text x="10" y="45" fill="#94a3b8" font-size="8" font-weight="500" id="map-area-name">Ayagama</text>
+
+              <!-- Red Map Pin -->
+              <g transform="translate(110, 50)" id="map-pin-group">
+                <path d="M 10 0 C 4.5 0 0 4.5 0 10 C 0 17 10 26 10 26 C 10 26 20 17 20 10 C 20 4.5 15.5 0 10 0 Z" 
+                      fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+                <circle cx="10" cy="9" r="3.5" fill="#ffffff" />
+              </g>
+            </svg>
+
+            <!-- Map Floating Label -->
+            <div style="position: absolute; top: 48%; left: 45%; background: rgba(255,255,255,0.95); padding: 3px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 10px; font-weight: 700; color: #1e293b; box-shadow: 0 2px 4px rgba(0,0,0,0.06);" id="map-station-pill">
+              Ayagama Station
+            </div>
+          </div>
+
+          <div style="font-size: 11px; color: #94a3b8; font-weight: 500; text-align: center;" id="map-district-text">
+            Ratnapura District, Sabaragamuwa
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM ROW: 5 Climate Cards -->
+      <div class="weather-grid">
+
+        <!-- 1: Temperature -->
+        <div class="white-card weather-card">
+          <div class="weather-card-top">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m-3-3h6m-3-9a3 3 0 00-3 3v8.586a5 5 0 106 0V6a3 3 0 00-3-3z"/></svg>
+            <span id="lbl-gauge-temp">Temperature</span>
+          </div>
+          <div style="width: 100px; height: 58px; position: relative;">
+            <svg viewBox="0 0 100 60" style="width: 100%; height: 100%;">
+              <defs>
+                <linearGradient id="tempG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#10b981"/><stop offset="60%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+              </defs>
+              <path d="M 15 50 A 35 35 0 0 1 85 50" fill="none" stroke="#f1f5f9" stroke-width="8" stroke-linecap="round"/>
+              <path id="arc-temp" d="M 15 50 A 35 35 0 0 1 65 19" fill="none" stroke="url(#tempG)" stroke-width="8" stroke-linecap="round"/>
+              <text x="15" y="58" text-anchor="middle" fill="#94a3b8" font-size="7">0</text>
+              <text x="85" y="58" text-anchor="middle" fill="#94a3b8" font-size="7">50</text>
+            </svg>
+          </div>
+          <div class="weather-val font-mono-num"><span id="val-temp">29.9</span> <span>°C</span></div>
+        </div>
+
+        <!-- 2: Humidity -->
+        <div class="white-card weather-card">
+          <div class="weather-card-top">
+            <svg viewBox="0 0 24 24" style="fill: #94a3b8; stroke: none;"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <span id="lbl-gauge-hum">Humidity</span>
+          </div>
+          <div style="width: 100px; height: 58px; position: relative;">
+            <svg viewBox="0 0 100 60" style="width: 100%; height: 100%;">
+              <path d="M 15 50 A 35 35 0 0 1 85 50" fill="none" stroke="#f1f5f9" stroke-width="8" stroke-linecap="round"/>
+              <path id="arc-hum" d="M 15 50 A 35 35 0 0 1 72 23" fill="none" stroke="#3b82f6" stroke-width="8" stroke-linecap="round"/>
+              <text x="15" y="58" text-anchor="middle" fill="#94a3b8" font-size="7">0</text>
+              <text x="85" y="58" text-anchor="middle" fill="#94a3b8" font-size="7">100</text>
+            </svg>
+          </div>
+          <div class="weather-val font-mono-num"><span id="val-hum">66</span> <span>%</span></div>
+        </div>
+
+        <!-- 3: Air Pressure -->
+        <div class="white-card weather-card">
+          <div class="weather-card-top">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="lbl-gauge-press">Air Pressure</span>
+          </div>
+          <div style="width: 100px; height: 58px; position: relative;">
+            <svg viewBox="0 0 100 60" style="width: 100%; height: 100%;">
+              <path d="M 15 50 A 35 35 0 0 1 85 50" fill="none" stroke="#f1f5f9" stroke-width="8" stroke-linecap="round"/>
+              <path id="arc-press" d="M 15 50 A 35 35 0 0 1 50 15" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+              <text x="15" y="58" text-anchor="middle" fill="#94a3b8" font-size="7">950</text>
+              <text x="85" y="58" text-anchor="middle" fill="#94a3b8" font-size="7">1050</text>
+            </svg>
+          </div>
+          <div class="weather-val font-mono-num"><span id="val-press">992</span> <span>hPa</span></div>
+        </div>
+
+        <!-- 4: Current Rainfall -->
+        <div class="white-card weather-card">
+          <div class="weather-card-top">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+            <span id="lbl-gauge-crain">Current Rainfall</span>
+          </div>
+          <div style="width: 100px; height: 58px; position: relative;">
+            <svg viewBox="0 0 100 60" style="width: 100%; height: 100%;">
+              <path d="M 15 50 A 35 35 0 0 1 85 50" fill="none" stroke="#f1f5f9" stroke-width="8" stroke-linecap="round"/>
+              <circle id="dot-crain" cx="15" cy="50" r="4" fill="#06b6d4" />
+              <text x="15" y="58" text-anchor="middle" fill="#94a3b8" font-size="7">0</text>
+              <text x="85" y="58" text-anchor="middle" fill="#94a3b8" font-size="7">50</text>
+            </svg>
+          </div>
+          <div class="weather-val font-mono-num"><span id="val-crain">0.0</span> <span>mm/h</span></div>
+        </div>
+
+        <!-- 5: Wind Speed & Direction -->
+        <div class="white-card weather-card">
+          <div class="weather-card-top">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            <span id="lbl-gauge-wind">Wind Speed & Dir</span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin: auto 0;">
+            <!-- Compass Dial -->
+            <div style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #cbd5e1; background: #f8fafc; position: relative; display: flex; align-items: center; justify-content: center;">
+              <span style="position: absolute; top: 2px; font-size: 7px; font-weight: 700; color: #94a3b8;">N</span>
+              <span style="position: absolute; right: 3px; font-size: 7px; font-weight: 700; color: #94a3b8;">E</span>
+              <span style="position: absolute; bottom: 2px; font-size: 7px; font-weight: 700; color: #94a3b8;">S</span>
+              <span style="position: absolute; left: 3px; font-size: 7px; font-weight: 700; color: #94a3b8;">W</span>
+              <svg id="compass-needle" viewBox="0 0 30 30" style="width: 28px; height: 28px; transform: rotate(315deg);">
+                <polygon points="15,4 12,15 15,13 18,15" fill="#2563eb" />
+                <polygon points="15,26 12,15 15,13 18,15" fill="#94a3b8" />
+                <circle cx="15" cy="15" r="1.5" fill="#ffffff" />
+              </svg>
+            </div>
+            <div>
+              <div class="weather-val font-mono-num" style="font-size: 17px;"><span id="val-wind-speed">3.1</span> <span>km/h</span></div>
+              <div class="font-mono-num" style="font-size: 11px; font-weight: 700; color: #94a3b8;" id="val-wind-dir">NW 315°</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer-bar">
+        <div>
+          Live Data: RiverNet (Irrigation Dept.) • Open-Meteo • NBRO Sri Lanka
+        </div>
+        <div>
+          Gan Thotiya Telemetry System · Ayagama
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+</body>
+</html>

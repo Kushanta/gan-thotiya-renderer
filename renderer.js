@@ -68,7 +68,7 @@ async function renderDashboardImage(stationId, lang = 'si', forceRefresh = false
 
   // Fetch telemetry & generate HTML
   const telemetry = await getStationTelemetry(stationId, lang);
-  const html = generateDashboardHTML(telemetry, lang);
+  const html = await generateDashboardHTML(telemetry, lang);
 
   const browser = await getBrowser();
   const page = await browser.newPage();

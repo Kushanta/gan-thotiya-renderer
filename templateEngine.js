@@ -1,3 +1,4 @@
+const { getStationMapHTML } = require('./mapService');
 const fs = require('fs');
 const path = require('path');
 
@@ -35,7 +36,7 @@ function buildTrendSVGPath(history, maxVal = 4.2) {
   return { linePath, areaPath, lastPoint };
 }
 
-function generateDashboardHTML(telemetry, lang = 'si') {
+async function generateDashboardHTML(telemetry, lang = 'si') {
   const st = telemetry.station;
   const w = telemetry.weather;
   const r = telemetry.waterLevel;
@@ -130,6 +131,12 @@ function generateDashboardHTML(telemetry, lang = 'si') {
     isSi ? "දැන්" : (isTa ? "இப்போது" : "Now")
   ];
 
+  const lat = (st.coordinates && st.coordinates.latitude) || 6.6436;
+  const lon = (st.coordinates && st.coordinates.longitude) || 80.3235;
+  let mapComponentHTML = await getStationMapHTML(lat, lon, stationName, st.district, riverName);
+  if (!mapComponentHTML) {
+    mapComponentHTML = `<div style="padding:40px;text-align:center;color:#64748B">Map unavailable</div>`;
+  }
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -290,41 +297,16 @@ body { margin: 0; background: #F4F6F9; font-family: 'Inter', system-ui, -apple-s
 
     <!-- RIGHT MAP CARD -->
     <div class="card" style="padding:0;overflow:hidden">
-      <div style="padding:20px 20px 12px;display:flex;justify-content:space-between;align-items:center">
+      <div style="padding:16px 20px 10px;display:flex;justify-content:space-between;align-items:center">
         <div>
           <div style="font-size:16px;font-weight:700">${lblLocation}</div>
           <div class="sub" style="margin-top:2px">${riverName} · ${st.district}</div>
         </div>
+        <div style="font-size:11px;font-weight:600;color:#2563EB;background:#EFF6FF;padding:4px 8px;border-radius:6px;border:1px solid #DBEAFE">
+          GPS: ${lat.toFixed(4)}°, ${lon.toFixed(4)}°
+        </div>
       </div>
-      <svg viewBox="0 0 380 440" preserveAspectRatio="xMidYMid slice" style="flex:1;min-height:0;width:100%;display:block">
-        <rect width="380" height="440" fill="#EEF2F6"></rect>
-        <path d="M0 300C60 280 120 330 190 320S320 270 380 300V440H0Z" fill="#E4EBF2"></path>
-        <g fill="#F8FAFC">
-          <rect x="20" y="20" width="90" height="70" rx="8"></rect>
-          <rect x="250" y="30" width="100" height="90" rx="8"></rect>
-          <rect x="270" y="190" width="90" height="70" rx="8"></rect>
-          <rect x="30" y="230" width="80" height="90" rx="8"></rect>
-          <rect x="60" y="350" width="110" height="70" rx="8"></rect>
-        </g>
-        <g stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round">
-          <path d="M0 200L380 150"></path>
-          <path d="M110 0L90 440"></path>
-          <path d="M300 0L330 440"></path>
-        </g>
-        <path d="M-10 60C80 90 120 150 170 190S250 260 230 330S300 400 400 430" fill="none" stroke="#93C5FD" stroke-width="16" stroke-linecap="round" opacity=".45"></path>
-        <path d="M-10 60C80 90 120 150 170 190S250 260 230 330S300 400 400 430" fill="none" stroke="#2563EB" stroke-width="6" stroke-linecap="round"></path>
-        <g font-family="Inter,sans-serif" font-size="11" fill="#5F6B7A">
-          <text x="24" y="130">${st.district}</text>
-          <text x="250" y="310" font-style="italic" fill="#1D4ED8">${riverName}</text>
-        </g>
-        <circle cx="170" cy="190" r="14" fill="#EF4444" opacity=".18"></circle>
-        <path d="M170 192C170 192 150 168 150 152a20 20 0 1 1 40 0C190 168 170 192 170 192Z" fill="#EF4444" stroke="#fff" stroke-width="2.5"></path>
-        <circle cx="170" cy="152" r="7" fill="#fff"></circle>
-        <g>
-          <rect x="196" y="130" width="160" height="30" rx="8" fill="#fff"></rect>
-          <text x="208" y="149" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#0F172A">${stationName}</text>
-        </g>
-      </svg>
+      ${mapComponentHTML}
     </div>
 
   </div>

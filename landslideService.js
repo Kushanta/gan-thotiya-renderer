@@ -232,6 +232,8 @@ function cleanDsParts(rawText) {
   let text = String(rawText)
     .replace(/[*•↓↑▪►]+/g, ' ')
     .replace(/Divisional\s+Secretariat\s+Division\(?s?\)?\s*(\(DSD\))?/gi, '')
+    .replace(/Divisional\s+Secretariat/gi, '')
+    .replace(/Division\s*\(?s?\)?\s*(\(DSD\))?/gi, '')
     .replace(/\bDSD\b/gi, '')
     .replace(/\band\s+surrounding\s+areas\.?/gi, '')
     .replace(/\bsurrounding\s+areas\.?/gi, '')
@@ -242,12 +244,20 @@ function cleanDsParts(rawText) {
 
   // Split by commas/semicolons/pipes AND " and "
   const chunks = text.split(/[,;|/]+|\s+and\s+/i);
+  const noiseRe = /^(and|or|all|ds|divisions?|secretariat|areas?|the|of|in|date|valleys|road|roads)$/i;
+  const phraseNoiseRe = /newly\s+added|special\s+attention|steep\s+slopes|cut\s+slopes|hazardous\s+areas|duty\s+officer|landslide\s+research|risk\s+management|time\s+issued|people\s+living|\bhrs\b/i;
+
   const out = [];
   for (let c of chunks) {
     c = c.replace(/^[\s\-–.:()]+|[\s\-–.:()]+$/g, '').trim();
-    if (c.length > 2 && c.length < 42 && !/^(and|or|all|ds|divisions?|secretariat|areas?|the|of|in)$/i.test(c)) {
-      if (!out.includes(c)) out.push(c);
-    }
+    if (c.length < 3 || c.length > 40) continue;
+    if (noiseRe.test(c) || phraseNoiseRe.test(c)) continue;
+    // Reject non-ASCII scripts (Sinhala/Tamil footer notes), digits, brackets, and legacy Bamini camelCase (e.g. gpuNjr)
+    if (/[^\x20-\x7E]|\d|[()[\]:]/.test(c)) continue;
+    if (/[a-z][A-Z]/.test(c)) continue;
+    // Official DS division names start with an uppercase letter
+    if (!/^[A-Z]/.test(c)) continue;
+    if (!out.includes(c)) out.push(c);
   }
   return out;
 }
@@ -263,6 +273,17 @@ function parseWarningsFromPdfText(pdfText) {
 
   for (const line of lines) {
     const lower = line.toLowerCase();
+    // Stop collecting under a district/level once the footer, legend, or notes block starts
+    if (/^(?:\*|•|↓|newly\s+added|places\s+which|areas\s+to\s+be|steep\s+slopes|people\s+living|duty\s+officer|landslide\s+research|issued\s+by|signed\b|date\s*&?\s*time)/i.test(lower) ||
+        /divisional\s+secretariat\s*$/i.test(lower) ||
+        /^division\s*\(s\)/i.test(lower)) {
+      if (/^(?:newly\s+added|duty\s+officer|landslide\s+research)/i.test(lower)) {
+        currentLevel = 0;
+        currentDistrict = null;
+      }
+      continue;
+    }
+
     if (/level\s*3|evacuat|red\s+warning/i.test(lower)) {
       currentLevel = 3;
       currentDistrict = null;

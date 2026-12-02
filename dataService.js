@@ -1,4 +1,5 @@
 const stations = require('./stations.json');
+const { getDistrictLandslideStatus } = require('./landslideService');
 
 // Convert wind degrees (0-360) to 16-point compass label
 function getCompassDirection(deg) {
@@ -22,6 +23,45 @@ function getWeatherConditionLabel(code) {
   return { en: 'Clear Sky', si: 'පැහැදිලි අහස', ta: 'தெளிவான வானம்', isRainy: false };
 }
 
+function getLandslideBadgeByLevel(level) {
+  if (level >= 3) {
+    return {
+      level: 3,
+      status: "Level 3 — Evacuate",
+      status_si: "මට්ටම 3 — ඉවත් වන්න",
+      status_ta: "நிலை 3 — வெளியேறுங்கள்",
+      color: "#DC2626", bg: "#FEE2E2", text: "#991B1B",
+      bars: ["#BBF7D0", "#FEF08A", "#FED7AA", "#EF4444"]
+    };
+  } else if (level === 2) {
+    return {
+      level: 2,
+      status: "Level 2 — Alert",
+      status_si: "මට්ටම 2 — අවධානයෙන් සිටින්න",
+      status_ta: "நிலை 2 — எச்சரிக்கை",
+      color: "#EA580C", bg: "#FFEDD5", text: "#9A3412",
+      bars: ["#BBF7D0", "#FEF08A", "#F97316", "#FECACA"]
+    };
+  } else if (level === 1) {
+    return {
+      level: 1,
+      status: "Level 1 — Watch",
+      status_si: "මට්ටම 1 — විමසිලිමත් වන්න",
+      status_ta: "நிலை 1 — அவதானிப்பு",
+      color: "#EAB308", bg: "#FFF4CC", text: "#7A5600",
+      bars: ["#BBF7D0", "#EAB308", "#FED7AA", "#FECACA"]
+    };
+  }
+  return {
+    level: 0,
+    status: "Safe — No Warning",
+    status_si: "ආරක්ෂිතයි — අනතුරු ඇඟවීමක් නැත",
+    status_ta: "பாதுகாப்பானது — எச்சரிக்கை இல்லை",
+    color: "#16A34A", bg: "#E8F7EE", text: "#065F46",
+    bars: ["#22C55E", "#E2E8F0", "#E2E8F0", "#E2E8F0"]
+  };
+}
+
 // NBRO Landslide Advisory status mapping by district & 24h rainfall
 function getNBROLandslideAlert(district, rain24h) {
   const highRiskDistricts = [
@@ -32,43 +72,10 @@ function getNBROLandslideAlert(district, rain24h) {
   const isProne = highRiskDistricts.some(d => (district || '').toLowerCase().includes(d.toLowerCase()));
   const rainNum = isNaN(parseFloat(rain24h)) ? 0 : parseFloat(rain24h);
 
-  if (rainNum >= 150 && isProne) {
-    return {
-      level: 3,
-      status: "Level 3 — Evacuate",
-      status_si: "මට්ටම 3 — ඉවත් වන්න",
-      status_ta: "நிலை 3 — வெளியேறுங்கள்",
-      color: "#DC2626", bg: "#FEE2E2", text: "#991B1B",
-      bars: ["#BBF7D0", "#FEF08A", "#FED7AA", "#EF4444"]
-    };
-  } else if (rainNum >= 100 && isProne) {
-    return {
-      level: 2,
-      status: "Level 2 — Alert",
-      status_si: "මට්ටම 2 — අවධානයෙන් සිටින්න",
-      status_ta: "நிலை 2 — எச்சரிக்கை",
-      color: "#EA580C", bg: "#FFEDD5", text: "#9A3412",
-      bars: ["#BBF7D0", "#FEF08A", "#F97316", "#FECACA"]
-    };
-  } else if (rainNum >= 75 && isProne) {
-    return {
-      level: 1,
-      status: "Level 1 — Watch",
-      status_si: "මට්ටම 1 — විමසිලිමත් වන්න",
-      status_ta: "நிலை 1 — அவதானிப்பு",
-      color: "#EAB308", bg: "#FFF4CC", text: "#7A5600",
-      bars: ["#BBF7D0", "#EAB308", "#FED7AA", "#FECACA"]
-    };
-  } else {
-    return {
-      level: 0,
-      status: "Safe — No Warning",
-      status_si: "ආරක්ෂිතයි — අනතුරු ඇඟවීමක් නැත",
-      status_ta: "பாதுகாப்பானது — எச்சரிக்கை இல்லை",
-      color: "#16A34A", bg: "#E8F7EE", text: "#065F46",
-      bars: ["#22C55E", "#E2E8F0", "#E2E8F0", "#E2E8F0"]
-    };
-  }
+  if (rainNum >= 150 && isProne) return getLandslideBadgeByLevel(3);
+  if (rainNum >= 100 && isProne) return getLandslideBadgeByLevel(2);
+  if (rainNum >= 75 && isProne) return getLandslideBadgeByLevel(1);
+  return getLandslideBadgeByLevel(0);
 }
 
 // In-memory caches
@@ -431,7 +438,16 @@ async function getStationTelemetry(stationIdentifier, lang = 'si', overrides = {
 
   const weather = await fetchOpenMeteoData(lat, lng);
   const rain24Val = overrides.rain ? parseFloat(overrides.rain) : parseFloat(weather.rainfall24h);
-  const landslide = getNBROLandslideAlert(stationRecord.district, rain24Val);
+  let landslide = null;
+  try {
+    const officialLs = await getDistrictLandslideStatus(stationRecord.district);
+    if (officialLs && officialLs.sourceAvailable && officialLs.levelNum > 0) {
+      landslide = getLandslideBadgeByLevel(officialLs.levelNum);
+    }
+  } catch (e) {}
+  if (!landslide) {
+    landslide = getNBROLandslideAlert(stationRecord.district, rain24Val);
+  }
 
   const lvl = parseFloat(river.currentLevel);
   const th = river.thresholds || {};

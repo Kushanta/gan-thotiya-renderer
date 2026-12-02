@@ -12,6 +12,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "pdf-parse": "^1.1.1",
     "puppeteer-core": "^25.19.0"
   }
 }

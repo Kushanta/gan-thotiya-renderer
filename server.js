@@ -1,6 +1,7 @@
 const http = require('http');
 const url = require('url');
-const { renderDashboardImage, renderAdvisoryImage } = require('./renderer');
+const { renderDashboardImage, renderAdvisoryImage, renderLandslideAdvisoryImage } = require('./renderer');
+const { getLatestLandslideReport, getDistrictLandslideStatus } = require('./landslideService');
 const stations = require('./stations.json');
 
 const PORT = process.env.PORT || 5050;
@@ -109,6 +110,74 @@ const server = http.createServer(async (req, res) => {
       console.log(`[${new Date().toISOString()}] ✅ Advisory map rendered (${imageBuffer.length} bytes in ${elapsed}ms)`);
     } catch (err) {
       console.error(`[${new Date().toISOString()}] ❌ Advisory render error:`, err);
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  // Official NBRO/DMC Landslide Warning JSON Status: /api/landslide/status?district=Ratnapura
+  if (pathname === '/api/landslide/status') {
+    const query = parsedUrl.query;
+    const district = query.district || 'Ratnapura';
+    const force = query.force === '1' || query.force === 'true';
+    try {
+      const status = await getDistrictLandslideStatus(district, force);
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' });
+      res.end(JSON.stringify(status));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  // Official NBRO/DMC Landslide Warning PDF Stream: /api/landslide/report.pdf
+  if (pathname === '/api/landslide/report.pdf') {
+    const query = parsedUrl.query;
+    const force = query.force === '1' || query.force === 'true';
+    try {
+      const report = await getLatestLandslideReport(force);
+      if (!report.pdfBuffer) {
+        res.writeHead(404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Official PDF unavailable', pdfUrl: report.pdfUrl || null }));
+        return;
+      }
+      res.writeHead(200, {
+        'Content-Type': 'application/pdf',
+        'Content-Length': report.pdfBuffer.length,
+        'Content-Disposition': `inline; filename="${report.pdfFilename}"`,
+        'Cache-Control': 'public, max-age=300'
+      });
+      res.end(report.pdfBuffer);
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  // Custom HTML/React NBRO/DMC Landslide Advisory Image: /api/landslide/advisory.png?district=Ratnapura&lang=si
+  if (pathname === '/api/landslide/advisory.png') {
+    const query = parsedUrl.query;
+    const district = query.district || 'Ratnapura';
+    const lang = (query.lang || 'si').toLowerCase();
+    const force = query.force === '1' || query.force === 'true';
+    console.log(`[${new Date().toISOString()}] Landslide advisory render (district: ${district}, lang: ${lang})`);
+    try {
+      const start = Date.now();
+      const imageBuffer = await renderLandslideAdvisoryImage(district, lang, force);
+      const elapsed = Date.now() - start;
+      res.writeHead(200, {
+        'Content-Type': 'image/png',
+        'Content-Length': imageBuffer.length,
+        'Cache-Control': 'public, max-age=300',
+        'X-Render-Time-Ms': elapsed.toString()
+      });
+      res.end(imageBuffer);
+      console.log(`[${new Date().toISOString()}] ✅ Landslide advisory rendered (${imageBuffer.length} bytes in ${elapsed}ms)`);
+    } catch (err) {
+      console.error(`[${new Date().toISOString()}] ❌ Landslide render error:`, err);
       res.writeHead(500, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ error: err.message }));
     }

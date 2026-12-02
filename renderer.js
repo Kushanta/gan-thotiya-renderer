@@ -2,6 +2,8 @@ const puppeteer = require('puppeteer-core');
 const { getStationTelemetry } = require('./dataService');
 const { generateDashboardHTML } = require('./templateEngine');
 const { generateAdvisoryHTML } = require('./advisoryEngine');
+const { getDistrictLandslideStatus } = require('./landslideService');
+const { generateCustomAdvisoryHTML } = require('./landslideTemplateEngine');
 const path = require('path');
 const fs = require('fs');
 
@@ -121,8 +123,47 @@ async function renderAdvisoryImage(lang = 'si', level = null, district = 'Ratnap
   }
 }
 
+async function renderLandslideAdvisoryImage(district = 'Ratnapura', lang = 'si', forceRefresh = false) {
+  const status = await getDistrictLandslideStatus(district, forceRefresh);
+  const cacheKey = `landslide_adv_${status.district}_${lang}_${status.levelKey}_${status.issued.y}${status.issued.m}${status.issued.d}${status.issued.hour24}`;
+  const now = Date.now();
+
+  if (!forceRefresh && memoryCache.has(cacheKey)) {
+    const cached = memoryCache.get(cacheKey);
+    if (now - cached.timestamp < 300 * 1000) {
+      return cached.buffer;
+    }
+  }
+
+  const html = generateCustomAdvisoryHTML(status, lang);
+  const browser = await getBrowser();
+  const page = await browser.newPage();
+
+  try {
+    await page.setViewport({ width: 1600, height: 900, deviceScaleFactor: 1.5 });
+    await page.setContent(html, { waitUntil: 'domcontentloaded' });
+    const tplDir = path.join(__dirname, 'advisory_template');
+    await page.addScriptTag({ path: path.join(tplDir, 'vendor', 'react.js') });
+    await page.addScriptTag({ path: path.join(tplDir, 'vendor', 'react-dom.js') });
+    await page.addScriptTag({ path: path.join(tplDir, 'support.js') });
+    await page.waitForSelector('#dc-root .root', { timeout: 6000 });
+    await new Promise(r => setTimeout(r, 150));
+
+    const buffer = await page.screenshot({
+      type: 'png',
+      clip: { x: 0, y: 0, width: 1600, height: 900 }
+    });
+
+    memoryCache.set(cacheKey, { buffer, timestamp: now });
+    return buffer;
+  } finally {
+    await page.close();
+  }
+}
+
 module.exports = {
   renderDashboardImage,
   renderAdvisoryImage,
+  renderLandslideAdvisoryImage,
   getBrowser
 };

@@ -1,18 +1,105 @@
 const http = require('http');
 const url = require('url');
-const { renderDashboardImage, renderAdvisoryImage, renderLandslideAdvisoryImage } = require('./renderer');
+const crypto = require('crypto');
+const {
+  renderDashboardImage,
+  renderWaterLevelA4Image,
+  renderDataSourcesA4Image,
+  renderAdvisoryImage,
+  renderLandslideAdvisoryImage
+} = require('./renderer');
 const { getLatestLandslideReport, getDistrictLandslideStatus, getRecent24hLandslideSummary } = require('./landslideService');
 const stations = require('./stations.json');
 
 const PORT = process.env.PORT || 5050;
+const RENDERER_API_KEY = process.env.RENDERER_API_KEY || '';
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const RATE_LIMIT_MAX = Number(process.env.RATE_LIMIT_PER_MIN || 60);
+const ipHits = new Map();
+
+function applySecurityHeaders(res) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
+}
+
+function getClientIp(req) {
+  const fwd = req.headers['x-forwarded-for'];
+  if (typeof fwd === 'string' && fwd.trim()) {
+    return fwd.split(',')[0].trim();
+  }
+  return (req.socket && req.socket.remoteAddress) || 'unknown';
+}
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const entry = ipHits.get(ip);
+  if (!entry || now > entry.resetAt) {
+    ipHits.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > RATE_LIMIT_MAX;
+}
+
+function isAuthorized(req, query) {
+  if (!RENDERER_API_KEY) return true;
+  const provided = String(req.headers['x-api-key'] || (query && query.api_key) || '');
+  const a = Buffer.from(provided, 'utf8');
+  const b = Buffer.from(RENDERER_API_KEY, 'utf8');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
+async function handleStationRenderRoute(pathname, parsedUrl, res, prefix, label, renderFn) {
+  const query = parsedUrl.query;
+  let stationId = query.station || query.id;
+
+  if (!stationId) {
+    const match = pathname.match(new RegExp(`^${prefix}/([^/]+)\\.png$`));
+    if (match) {
+      stationId = decodeURIComponent(match[1]);
+    }
+  }
+  if (!stationId) {
+    stationId = 'Galathura Oya (Ayagama)';
+  }
+
+  const lang = (query.lang || 'si').toLowerCase();
+  const force = query.force === '1' || query.force === 'true';
+
+  console.log(`[${new Date().toISOString()}] ${label} request for station "${stationId}" (lang: ${lang})`);
+  try {
+    const start = Date.now();
+    const imageBuffer = await renderFn(stationId, lang, force);
+    const elapsed = Date.now() - start;
+
+    res.writeHead(200, {
+      'Content-Type': 'image/png',
+      'Content-Length': imageBuffer.length,
+      'Cache-Control': 'public, max-age=300',
+      'X-Render-Time-Ms': elapsed.toString()
+    });
+    res.end(imageBuffer);
+    console.log(`[${new Date().toISOString()}] ✅ ${label} rendered ${imageBuffer.length} bytes in ${elapsed}ms`);
+  } catch (err) {
+    console.error(`[${new Date().toISOString()}] ❌ ${label} render error:`, err);
+    res.writeHead(500, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ error: err.message }));
+  }
+}
 
 const server = http.createServer(async (req, res) => {
   const parsedUrl = url.parse(req.url, true);
   const pathname = parsedUrl.pathname;
 
-  // CORS headers
+  // Security & CORS headers
+  applySecurityHeaders(res);
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-api-key');
 
   if (req.method === 'OPTIONS') {
     res.writeHead(204);
@@ -20,16 +107,38 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Health check
+  if (req.method !== 'GET') {
+    res.writeHead(405, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ error: 'Method Not Allowed' }));
+    return;
+  }
+
+  // Health check (public for Render uptime monitor)
   if (pathname === '/' || pathname === '/health') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({
       service: 'Gan Thotiya Telemetry Renderer',
       status: 'online',
+      authEnabled: Boolean(RENDERER_API_KEY),
       stationsAvailable: Object.keys(stations).length / 2,
       timestamp: new Date().toISOString()
     }));
     return;
+  }
+
+  // Rate limiting & API key check on /api/* routes
+  if (pathname.startsWith('/api/')) {
+    const clientIp = getClientIp(req);
+    if (isRateLimited(clientIp)) {
+      res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '60' });
+      res.end(JSON.stringify({ error: 'Too many requests. Please try again later.' }));
+      return;
+    }
+    if (!isAuthorized(req, parsedUrl.query)) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Unauthorized: invalid or missing API key' }));
+      return;
+    }
   }
 
   // List stations
@@ -42,47 +151,21 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Render Dashboard Image: /api/dashboard.png?station=...&lang=si
-  // Or /api/dashboard/:stationId.png
+  // Render Dashboard Image: /api/dashboard.png?station=...&lang=si or /api/dashboard/:stationId.png
   if (pathname.startsWith('/api/dashboard')) {
-    const query = parsedUrl.query;
-    let stationId = query.station || query.id;
+    await handleStationRenderRoute(pathname, parsedUrl, res, '/api/dashboard', 'Dashboard', renderDashboardImage);
+    return;
+  }
 
-    if (!stationId) {
-      // Check pathname regex: /api/dashboard/:stationId.png
-      const match = pathname.match(/\/api\/dashboard\/([^/]+)\.png/);
-      if (match) {
-        stationId = decodeURIComponent(match[1]);
-      }
-    }
+  // Render Water Level A4 Report Image: /api/waterlevel.png?station=...&lang=si or /api/waterlevel/:stationId.png
+  if (pathname.startsWith('/api/waterlevel')) {
+    await handleStationRenderRoute(pathname, parsedUrl, res, '/api/waterlevel', 'WaterLevel A4', renderWaterLevelA4Image);
+    return;
+  }
 
-    if (!stationId) {
-      stationId = 'Galathura Oya (Ayagama)'; // default
-    }
-
-    const lang = (query.lang || 'si').toLowerCase();
-    const force = query.force === '1' || query.force === 'true';
-
-    console.log(`[${new Date().toISOString()}] Render request for station "${stationId}" (lang: ${lang})`);
-
-    try {
-      const start = Date.now();
-      const imageBuffer = await renderDashboardImage(stationId, lang, force);
-      const elapsed = Date.now() - start;
-
-      res.writeHead(200, {
-        'Content-Type': 'image/png',
-        'Content-Length': imageBuffer.length,
-        'Cache-Control': 'public, max-age=300', // 5-minute CDN caching
-        'X-Render-Time-Ms': elapsed.toString()
-      });
-      res.end(imageBuffer);
-      console.log(`[${new Date().toISOString()}] ✅ Rendered ${imageBuffer.length} bytes in ${elapsed}ms`);
-    } catch (err) {
-      console.error(`[${new Date().toISOString()}] ❌ Render error:`, err);
-      res.writeHead(500, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: err.message }));
-    }
+  // Render Data Sources A4 Image: /api/datasources.png?station=...&lang=si or /api/datasources/:stationId.png
+  if (pathname.startsWith('/api/datasources')) {
+    await handleStationRenderRoute(pathname, parsedUrl, res, '/api/datasources', 'DataSources A4', renderDataSourcesA4Image);
     return;
   }
 

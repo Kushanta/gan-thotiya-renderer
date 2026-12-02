@@ -1,6 +1,7 @@
 const puppeteer = require('puppeteer-core');
 const { getStationTelemetry } = require('./dataService');
 const { generateDashboardHTML } = require('./templateEngine');
+const { generateWaterLevelA4HTML, generateDataSourcesA4HTML } = require('./a4ReportEngine');
 const { generateAdvisoryHTML } = require('./advisoryEngine');
 const { getDistrictLandslideStatus } = require('./landslideService');
 const { generateCustomAdvisoryHTML } = require('./landslideTemplateEngine');
@@ -161,8 +162,54 @@ async function renderLandslideAdvisoryImage(district = 'Ratnapura', lang = 'si',
   }
 }
 
+async function renderA4ReportImage(cachePrefix, stationId, lang, forceRefresh, htmlBuilder) {
+  const cacheKey = `${cachePrefix}_${stationId}_${lang}`;
+  const now = Date.now();
+
+  if (!forceRefresh && memoryCache.has(cacheKey)) {
+    const cached = memoryCache.get(cacheKey);
+    if (now - cached.timestamp < 300 * 1000) {
+      return cached.buffer;
+    }
+  }
+
+  const telemetry = await getStationTelemetry(stationId, lang);
+  const html = htmlBuilder(telemetry, lang);
+  const browser = await getBrowser();
+  const page = await browser.newPage();
+
+  try {
+    await page.setViewport({ width: 794, height: 1123, deviceScaleFactor: 2 });
+    await page.setContent(html, { waitUntil: 'domcontentloaded' });
+    await Promise.race([
+      page.evaluate(() => document.fonts && document.fonts.ready),
+      new Promise(r => setTimeout(r, 1500))
+    ]);
+
+    const buffer = await page.screenshot({
+      type: 'png',
+      clip: { x: 0, y: 0, width: 794, height: 1123 }
+    });
+
+    memoryCache.set(cacheKey, { buffer, timestamp: now });
+    return buffer;
+  } finally {
+    await page.close();
+  }
+}
+
+async function renderWaterLevelA4Image(stationId, lang = 'si', forceRefresh = false) {
+  return renderA4ReportImage('waterlevel_a4', stationId, lang, forceRefresh, generateWaterLevelA4HTML);
+}
+
+async function renderDataSourcesA4Image(stationId, lang = 'si', forceRefresh = false) {
+  return renderA4ReportImage('datasources_a4', stationId, lang, forceRefresh, generateDataSourcesA4HTML);
+}
+
 module.exports = {
   renderDashboardImage,
+  renderWaterLevelA4Image,
+  renderDataSourcesA4Image,
   renderAdvisoryImage,
   renderLandslideAdvisoryImage,
   getBrowser

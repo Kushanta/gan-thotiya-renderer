@@ -1,6 +1,6 @@
 const http = require('http');
 const url = require('url');
-const { renderDashboardImage } = require('./renderer');
+const { renderDashboardImage, renderAdvisoryImage } = require('./renderer');
 const stations = require('./stations.json');
 
 const PORT = process.env.PORT || 5050;
@@ -79,6 +79,36 @@ const server = http.createServer(async (req, res) => {
       console.log(`[${new Date().toISOString()}] ✅ Rendered ${imageBuffer.length} bytes in ${elapsed}ms`);
     } catch (err) {
       console.error(`[${new Date().toISOString()}] ❌ Render error:`, err);
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  // Render Heavy Rain Advisory Map: /api/advisory.png?lang=si&district=Ratnapura
+  if (pathname === '/api/advisory.png' || pathname === '/api/advisory') {
+    const query = parsedUrl.query;
+    const lang = (query.lang || 'si').toLowerCase();
+    const level = query.level || null;
+    const district = query.district || 'Ratnapura';
+    const force = query.force === '1' || query.force === 'true';
+
+    console.log(`[${new Date().toISOString()}] Advisory map request (lang: ${lang}, district: ${district})`);
+    try {
+      const start = Date.now();
+      const imageBuffer = await renderAdvisoryImage(lang, level, district, force);
+      const elapsed = Date.now() - start;
+
+      res.writeHead(200, {
+        'Content-Type': 'image/png',
+        'Content-Length': imageBuffer.length,
+        'Cache-Control': 'public, max-age=300',
+        'X-Render-Time-Ms': elapsed.toString()
+      });
+      res.end(imageBuffer);
+      console.log(`[${new Date().toISOString()}] ✅ Advisory map rendered (${imageBuffer.length} bytes in ${elapsed}ms)`);
+    } catch (err) {
+      console.error(`[${new Date().toISOString()}] ❌ Advisory render error:`, err);
       res.writeHead(500, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ error: err.message }));
     }

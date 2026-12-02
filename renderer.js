@@ -1,6 +1,7 @@
 const puppeteer = require('puppeteer-core');
 const { getStationTelemetry } = require('./dataService');
 const { generateDashboardHTML } = require('./templateEngine');
+const { generateAdvisoryHTML } = require('./advisoryEngine');
 const path = require('path');
 const fs = require('fs');
 
@@ -89,7 +90,39 @@ async function renderDashboardImage(stationId, lang = 'si', forceRefresh = false
   }
 }
 
+async function renderAdvisoryImage(lang = 'si', level = null, district = 'Ratnapura', forceRefresh = false) {
+  const cacheKey = `advisory_${lang}_${level || 'auto'}_${district}`;
+  const now = Date.now();
+
+  if (!forceRefresh && memoryCache.has(cacheKey)) {
+    const cached = memoryCache.get(cacheKey);
+    if (now - cached.timestamp < 300 * 1000) {
+      return cached.buffer;
+    }
+  }
+
+  const html = await generateAdvisoryHTML(lang, level, district);
+  const browser = await getBrowser();
+  const page = await browser.newPage();
+
+  try {
+    await page.setViewport({ width: 1600, height: 900, deviceScaleFactor: 1.5 });
+    await page.setContent(html, { waitUntil: 'domcontentloaded' });
+
+    const buffer = await page.screenshot({
+      type: 'png',
+      clip: { x: 0, y: 0, width: 1600, height: 900 }
+    });
+
+    memoryCache.set(cacheKey, { buffer, timestamp: now });
+    return buffer;
+  } finally {
+    await page.close();
+  }
+}
+
 module.exports = {
   renderDashboardImage,
+  renderAdvisoryImage,
   getBrowser
 };

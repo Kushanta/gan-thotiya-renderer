@@ -5,7 +5,9 @@
     "unitId": "I97",
     "deviceKey": "2bq292rf6uz",
     "basin": "ratnapura",
+    "isTributary": false,
     "maxLevel": 12,
+    "hasOfficialThresholds": true,
     "thresholds": {
       "alert": 5.2,
       "minor": 7.5,
@@ -13,8 +15,8 @@
       "critical": 10.5
     },
     "coordinates": {
-      "latitude": 6.7282,
-      "longitude": 80.19878
+      "latitude": 6.6828,
+      "longitude": 80.3992
     },
     "district": "Ratnapura",
     "province": "Sabaragamuwa",
@@ -27,7 +29,10 @@
       "river_ta": "களு கங்கை",
       "station_en": "Ratnapura Station",
       "station_si": "රත්නපුර මධ්‍යස්ථානය",
-      "station_ta": "இரத்தினபுரி நிலையம்"
+      "station_ta": "இரத்தினபுரி நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
     }
   },
   "Kalu Ganga (Ratnapura)": {
@@ -36,7 +41,9 @@
     "unitId": "I97",
     "deviceKey": "2bq292rf6uz",
     "basin": "ratnapura",
+    "isTributary": false,
     "maxLevel": 12,
+    "hasOfficialThresholds": true,
     "thresholds": {
       "alert": 5.2,
       "minor": 7.5,
@@ -44,8 +51,8 @@
       "critical": 10.5
     },
     "coordinates": {
-      "latitude": 6.7282,
-      "longitude": 80.19878
+      "latitude": 6.6828,
+      "longitude": 80.3992
     },
     "district": "Ratnapura",
     "province": "Sabaragamuwa",
@@ -58,7 +65,10 @@
       "river_ta": "களு கங்கை",
       "station_en": "Ratnapura Station",
       "station_si": "රත්නපුර මධ්‍යස්ථානය",
-      "station_ta": "இரத்தினபுரி நிலையம்"
+      "station_ta": "இரத்தினபுரி நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
     }
   },
   "76k6cqo0ipwk": {
@@ -67,16 +77,13 @@
     "unitId": "ID3",
     "deviceKey": "76k6cqo0ipwk",
     "basin": "ratnapura",
+    "isTributary": true,
     "maxLevel": 12,
-    "thresholds": {
-      "alert": 5.2,
-      "minor": 7.5,
-      "major": 9.5,
-      "critical": 10.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 6.79874,
-      "longitude": 80.36843
+      "latitude": 6.7987,
+      "longitude": 80.3684
     },
     "district": "Ratnapura",
     "province": "Sabaragamuwa",
@@ -89,7 +96,10 @@
       "river_ta": "குரு கங்கை",
       "station_en": "Kuruwita Station",
       "station_si": "කුරුවිට මධ්‍යස්ථානය",
-      "station_ta": "குருவிட்ட நிலையம்"
+      "station_ta": "குருவிட்ட நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
     }
   },
   "Kuru Ganga (Kuruvita)": {
@@ -98,16 +108,13 @@
     "unitId": "ID3",
     "deviceKey": "76k6cqo0ipwk",
     "basin": "ratnapura",
+    "isTributary": true,
     "maxLevel": 12,
-    "thresholds": {
-      "alert": 5.2,
-      "minor": 7.5,
-      "major": 9.5,
-      "critical": 10.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 6.79874,
-      "longitude": 80.36843
+      "latitude": 6.7987,
+      "longitude": 80.3684
     },
     "district": "Ratnapura",
     "province": "Sabaragamuwa",
@@ -120,7 +127,10 @@
       "river_ta": "குரு கங்கை",
       "station_en": "Kuruwita Station",
       "station_si": "කුරුවිට මධ්‍යස්ථානය",
-      "station_ta": "குருவிட்ட நிலையம்"
+      "station_ta": "குருவிட்ட நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
     }
   },
   "6nb2troqa5c0": {
@@ -129,16 +139,13 @@
     "unitId": "ID4",
     "deviceKey": "6nb2troqa5c0",
     "basin": "ratnapura",
+    "isTributary": true,
     "maxLevel": 12,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.2,
-      "major": 4.2,
-      "critical": 5.0
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 6.695,
-      "longitude": 80.385
+      "latitude": 6.6492,
+      "longitude": 80.2979
     },
     "district": "Ratnapura",
     "province": "Sabaragamuwa",
@@ -151,7 +158,10 @@
       "river_ta": "கலதுர ஓயா",
       "station_en": "Ayagama Station",
       "station_si": "අයගම මධ්‍යස්ථානය",
-      "station_ta": "அயகம நிலையம்"
+      "station_ta": "அயகம நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
     }
   },
   "Galathura Oya (Ayagama)": {
@@ -160,16 +170,13 @@
     "unitId": "ID4",
     "deviceKey": "6nb2troqa5c0",
     "basin": "ratnapura",
+    "isTributary": true,
     "maxLevel": 12,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.2,
-      "major": 4.2,
-      "critical": 5.0
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 6.695,
-      "longitude": 80.385
+      "latitude": 6.6492,
+      "longitude": 80.2979
     },
     "district": "Ratnapura",
     "province": "Sabaragamuwa",
@@ -182,7 +189,10 @@
       "river_ta": "கலதுர ஓயா",
       "station_en": "Ayagama Station",
       "station_si": "අයගම මධ්‍යස්ථානය",
-      "station_ta": "அயகம நிலையம்"
+      "station_ta": "அயகம நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
     }
   },
   "1kp1hhh7zbu": {
@@ -191,16 +201,13 @@
     "unitId": "ID5",
     "deviceKey": "1kp1hhh7zbu",
     "basin": "ratnapura",
+    "isTributary": true,
     "maxLevel": 12,
-    "thresholds": {
-      "alert": 5.2,
-      "minor": 7.5,
-      "major": 9.5,
-      "critical": 10.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 6.70926,
-      "longitude": 80.29092
+      "latitude": 6.6215,
+      "longitude": 80.5455
     },
     "district": "Ratnapura",
     "province": "Sabaragamuwa",
@@ -213,7 +220,10 @@
       "river_ta": "தெனவக கங்கை",
       "station_en": "Pelmadulla Station",
       "station_si": "පැල්මඩුල්ල මධ්‍යස්ථානය",
-      "station_ta": "பெல்மடுல்ல நிலையம்"
+      "station_ta": "பெல்மடுல்ல நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
     }
   },
   "Denawaka Ganga (Pelmadulla)": {
@@ -222,16 +232,13 @@
     "unitId": "ID5",
     "deviceKey": "1kp1hhh7zbu",
     "basin": "ratnapura",
+    "isTributary": true,
     "maxLevel": 12,
-    "thresholds": {
-      "alert": 5.2,
-      "minor": 7.5,
-      "major": 9.5,
-      "critical": 10.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 6.70926,
-      "longitude": 80.29092
+      "latitude": 6.6215,
+      "longitude": 80.5455
     },
     "district": "Ratnapura",
     "province": "Sabaragamuwa",
@@ -244,7 +251,10 @@
       "river_ta": "தெனவக கங்கை",
       "station_en": "Pelmadulla Station",
       "station_si": "පැල්මඩුල්ල මධ්‍යස්ථානය",
-      "station_ta": "பெல்மடுல்ல நிலையம்"
+      "station_ta": "பெல்மடுல்ல நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
     }
   },
   "5asknpp28bs": {
@@ -253,16 +263,13 @@
     "unitId": "ID6",
     "deviceKey": "5asknpp28bs",
     "basin": "ratnapura",
+    "isTributary": true,
     "maxLevel": 12,
-    "thresholds": {
-      "alert": 5.2,
-      "minor": 7.5,
-      "major": 9.5,
-      "critical": 10.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 6.58019,
-      "longitude": 80.32701
+      "latitude": 6.544,
+      "longitude": 80.402
     },
     "district": "Ratnapura",
     "province": "Sabaragamuwa",
@@ -275,7 +282,10 @@
       "river_ta": "குகுலே கங்கை",
       "station_en": "Kalawana Station",
       "station_si": "කලවාන මධ්‍යස්ථානය",
-      "station_ta": "கலவான நிலையம்"
+      "station_ta": "கலவான நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
     }
   },
   "Kukule Ganga (Kalawana)": {
@@ -284,16 +294,13 @@
     "unitId": "ID6",
     "deviceKey": "5asknpp28bs",
     "basin": "ratnapura",
+    "isTributary": true,
     "maxLevel": 12,
-    "thresholds": {
-      "alert": 5.2,
-      "minor": 7.5,
-      "major": 9.5,
-      "critical": 10.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 6.58019,
-      "longitude": 80.32701
+      "latitude": 6.544,
+      "longitude": 80.402
     },
     "district": "Ratnapura",
     "province": "Sabaragamuwa",
@@ -306,7 +313,10 @@
       "river_ta": "குகுலே கங்கை",
       "station_en": "Kalawana Station",
       "station_si": "කලවාන මධ්‍යස්ථානය",
-      "station_ta": "கலவான நிலையம்"
+      "station_ta": "கலவான நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
     }
   },
   "5f4al4atv8ws": {
@@ -315,16 +325,13 @@
     "unitId": "ID7",
     "deviceKey": "5f4al4atv8ws",
     "basin": "ratnapura",
+    "isTributary": true,
     "maxLevel": 12,
-    "thresholds": {
-      "alert": 5.2,
-      "minor": 7.5,
-      "major": 9.5,
-      "critical": 10.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 6.58173,
-      "longitude": 80.57361
+      "latitude": 6.5817,
+      "longitude": 80.5736
     },
     "district": "Ratnapura",
     "province": "Sabaragamuwa",
@@ -337,7 +344,10 @@
       "river_ta": "வீ கங்கை",
       "station_en": "Kahawatta Station",
       "station_si": "කහවත්ත මධ්‍යස්ථානය",
-      "station_ta": "கஹவத்த நிலையம்"
+      "station_ta": "கஹவத்த நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
     }
   },
   "Wey Ganga (Kahawaththa)": {
@@ -346,16 +356,13 @@
     "unitId": "ID7",
     "deviceKey": "5f4al4atv8ws",
     "basin": "ratnapura",
+    "isTributary": true,
     "maxLevel": 12,
-    "thresholds": {
-      "alert": 5.2,
-      "minor": 7.5,
-      "major": 9.5,
-      "critical": 10.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 6.58173,
-      "longitude": 80.57361
+      "latitude": 6.5817,
+      "longitude": 80.5736
     },
     "district": "Ratnapura",
     "province": "Sabaragamuwa",
@@ -368,7 +375,10 @@
       "river_ta": "வீ கங்கை",
       "station_en": "Kahawatta Station",
       "station_si": "කහවත්ත මධ්‍යස්ථානය",
-      "station_ta": "கஹவத்த நிலையம்"
+      "station_ta": "கஹவத்த நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
     }
   },
   "2q6uiwmovjcw": {
@@ -377,29 +387,29 @@
     "unitId": "ID8",
     "deviceKey": "2q6uiwmovjcw",
     "basin": "ratnapura",
+    "isTributary": true,
     "maxLevel": 12,
-    "thresholds": {
-      "alert": 5.2,
-      "minor": 7.5,
-      "major": 9.5,
-      "critical": 10.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 6.63163,
+      "latitude": 6.6316,
       "longitude": 80.3656
     },
     "district": "Ratnapura",
     "province": "Sabaragamuwa",
     "i18n": {
-      "en": "Kiriella Ganga — Elapatha Station, Sri Lanka",
-      "si": "කිරිඇල්ල ගඟ — ඇලපාත මධ්‍යස්ථානය, ශ්‍රී ලංකාව",
-      "ta": "கிரியெல்ல கங்கை — எலபாத நிலையம், இலங்கை",
-      "river_en": "Kiriella Ganga",
-      "river_si": "කිරිඇල්ල ගඟ",
-      "river_ta": "கிரியெல்ல கங்கை",
+      "en": "Niriella Ganga — Elapatha Station, Sri Lanka",
+      "si": "නිරිඇල්ල ගඟ — ඇලපාත මධ්‍යස්ථානය, ශ්‍රී ලංකාව",
+      "ta": "நிரியெல்ல கங்கை — எலபாத நிலையம், இலங்கை",
+      "river_en": "Niriella Ganga",
+      "river_si": "නිරිඇල්ල ගඟ",
+      "river_ta": "நிரியெல்ல கங்கை",
       "station_en": "Elapatha Station",
       "station_si": "ඇලපාත මධ්‍යස්ථානය",
-      "station_ta": "எலபாத நிலையம்"
+      "station_ta": "எலபாத நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
     }
   },
   "Niriella Ganga (Elapatha)": {
@@ -408,29 +418,29 @@
     "unitId": "ID8",
     "deviceKey": "2q6uiwmovjcw",
     "basin": "ratnapura",
+    "isTributary": true,
     "maxLevel": 12,
-    "thresholds": {
-      "alert": 5.2,
-      "minor": 7.5,
-      "major": 9.5,
-      "critical": 10.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 6.63163,
+      "latitude": 6.6316,
       "longitude": 80.3656
     },
     "district": "Ratnapura",
     "province": "Sabaragamuwa",
     "i18n": {
-      "en": "Kiriella Ganga — Elapatha Station, Sri Lanka",
-      "si": "කිරිඇල්ල ගඟ — ඇලපාත මධ්‍යස්ථානය, ශ්‍රී ලංකාව",
-      "ta": "கிரியெல்ல கங்கை — எலபாத நிலையம், இலங்கை",
-      "river_en": "Kiriella Ganga",
-      "river_si": "කිරිඇල්ල ගඟ",
-      "river_ta": "கிரியெல்ல கங்கை",
+      "en": "Niriella Ganga — Elapatha Station, Sri Lanka",
+      "si": "නිරිඇල්ල ගඟ — ඇලපාත මධ්‍යස්ථානය, ශ්‍රී ලංකාව",
+      "ta": "நிரியெல்ல கங்கை — எலபாத நிலையம், இலங்கை",
+      "river_en": "Niriella Ganga",
+      "river_si": "නිරිඇල්ල ගඟ",
+      "river_ta": "நிரியெல்ல கங்கை",
       "station_en": "Elapatha Station",
       "station_si": "ඇලපාත මධ්‍යස්ථානය",
-      "station_ta": "எலபாத நிலையம்"
+      "station_ta": "எலபாத நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
     }
   },
   "m1wy7g3guyo": {
@@ -439,10 +449,12 @@
     "unitId": "ID1",
     "deviceKey": "m1wy7g3guyo",
     "basin": "kelaniya",
+    "isTributary": false,
     "maxLevel": 10,
+    "hasOfficialThresholds": true,
     "thresholds": {
-      "alert": 6,
-      "minor": 7,
+      "alert": 6.0,
+      "minor": 7.0,
       "major": 8.5
     },
     "coordinates": {
@@ -460,7 +472,10 @@
       "river_ta": "களனி கங்கை",
       "station_en": "Mapitigama Station",
       "station_si": "මාපිටිගම මධ්‍යස්ථානය",
-      "station_ta": "மாபிடிகம நிலையம்"
+      "station_ta": "மாபிடிகம நிலையம்",
+      "basin_en": "Kelani Ganga Basin",
+      "basin_si": "කැලණි ගං ද්‍රෝණිය",
+      "basin_ta": "களனி கங்கை படுகை"
     }
   },
   "Kelani Ganga Level at Mapitigama": {
@@ -469,10 +484,12 @@
     "unitId": "ID1",
     "deviceKey": "m1wy7g3guyo",
     "basin": "kelaniya",
+    "isTributary": false,
     "maxLevel": 10,
+    "hasOfficialThresholds": true,
     "thresholds": {
-      "alert": 6,
-      "minor": 7,
+      "alert": 6.0,
+      "minor": 7.0,
       "major": 8.5
     },
     "coordinates": {
@@ -490,7 +507,10 @@
       "river_ta": "களனி கங்கை",
       "station_en": "Mapitigama Station",
       "station_si": "මාපිටිගම මධ්‍යස්ථානය",
-      "station_ta": "மாபிடிகம நிலையம்"
+      "station_ta": "மாபிடிகம நிலையம்",
+      "basin_en": "Kelani Ganga Basin",
+      "basin_si": "කැලණි ගං ද්‍රෝණිය",
+      "basin_ta": "களனி கங்கை படுகை"
     }
   },
   "693ymeaky0ow": {
@@ -499,10 +519,12 @@
     "unitId": "ID2",
     "deviceKey": "693ymeaky0ow",
     "basin": "kelaniya",
+    "isTributary": false,
     "maxLevel": 12,
+    "hasOfficialThresholds": true,
     "thresholds": {
-      "alert": 8,
-      "minor": 10,
+      "alert": 8.0,
+      "minor": 10.0,
       "major": 11.5
     },
     "coordinates": {
@@ -520,7 +542,10 @@
       "river_ta": "களனி கங்கை",
       "station_en": "Pugoda Station",
       "station_si": "පූගොඩ මධ්‍යස්ථානය",
-      "station_ta": "பூகொட நிலையம்"
+      "station_ta": "பூகொட நிலையம்",
+      "basin_en": "Kelani Ganga Basin",
+      "basin_si": "කැලණි ගං ද්‍රෝණිය",
+      "basin_ta": "களனி கங்கை படுகை"
     }
   },
   "Kelani Ganga Level at Pugoda": {
@@ -529,10 +554,12 @@
     "unitId": "ID2",
     "deviceKey": "693ymeaky0ow",
     "basin": "kelaniya",
+    "isTributary": false,
     "maxLevel": 12,
+    "hasOfficialThresholds": true,
     "thresholds": {
-      "alert": 8,
-      "minor": 10,
+      "alert": 8.0,
+      "minor": 10.0,
       "major": 11.5
     },
     "coordinates": {
@@ -550,7 +577,10 @@
       "river_ta": "களனி கங்கை",
       "station_en": "Pugoda Station",
       "station_si": "පූගොඩ මධ්‍යස්ථානය",
-      "station_ta": "பூகொட நிலையம்"
+      "station_ta": "பூகொட நிலையம்",
+      "basin_en": "Kelani Ganga Basin",
+      "basin_si": "කැලණි ගං ද්‍රෝණිය",
+      "basin_ta": "களனி கங்கை படுகை"
     }
   },
   "2ul37w3w6zy8": {
@@ -559,13 +589,10 @@
     "unitId": "IG1",
     "deviceKey": "2ul37w3w6zy8",
     "basin": "gampaha",
+    "isTributary": true,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
       "latitude": 7.0864,
       "longitude": 80.0075
@@ -573,15 +600,18 @@
     "district": "Gampaha",
     "province": "Western",
     "i18n": {
-      "en": "Miriswatta Uruwal Oya, Sri Lanka",
-      "si": "Miriswatta Uruwal Oya, ශ්‍රී ලංකාව",
-      "ta": "Miriswatta Uruwal Oya, இலங்கை",
-      "river_en": "Miriswatta Uruwal Oya",
-      "river_si": "Miriswatta Uruwal Oya",
-      "river_ta": "Miriswatta Uruwal Oya",
-      "station_en": "Miriswatta Uruwal Oya",
-      "station_si": "Miriswatta Uruwal Oya",
-      "station_ta": "Miriswatta Uruwal Oya"
+      "en": "Uruwal Oya — Miriswatta Station, Sri Lanka",
+      "si": "උරුවල් ඔය — මිරිස්වත්ත මධ්‍යස්ථානය, ශ්‍රී ලංකාව",
+      "ta": "உருவல் ஓயா — மிரிஸ்வத்த நிலையம், இலங்கை",
+      "river_en": "Uruwal Oya",
+      "river_si": "උරුවල් ඔය",
+      "river_ta": "உருவல் ஓயா",
+      "station_en": "Miriswatta Station",
+      "station_si": "මිරිස්වත්ත මධ්‍යස්ථානය",
+      "station_ta": "மிரிஸ்வத்த நிலையம்",
+      "basin_en": "Gampaha / Attanagalu Basin",
+      "basin_si": "ගම්පහ කලාපය",
+      "basin_ta": "கம்பஹா பிராந்தியம்"
     }
   },
   "Miriswatta Uruwal Oya": {
@@ -590,13 +620,10 @@
     "unitId": "IG1",
     "deviceKey": "2ul37w3w6zy8",
     "basin": "gampaha",
+    "isTributary": true,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
       "latitude": 7.0864,
       "longitude": 80.0075
@@ -604,15 +631,18 @@
     "district": "Gampaha",
     "province": "Western",
     "i18n": {
-      "en": "Miriswatta Uruwal Oya, Sri Lanka",
-      "si": "Miriswatta Uruwal Oya, ශ්‍රී ලංකාව",
-      "ta": "Miriswatta Uruwal Oya, இலங்கை",
-      "river_en": "Miriswatta Uruwal Oya",
-      "river_si": "Miriswatta Uruwal Oya",
-      "river_ta": "Miriswatta Uruwal Oya",
-      "station_en": "Miriswatta Uruwal Oya",
-      "station_si": "Miriswatta Uruwal Oya",
-      "station_ta": "Miriswatta Uruwal Oya"
+      "en": "Uruwal Oya — Miriswatta Station, Sri Lanka",
+      "si": "උරුවල් ඔය — මිරිස්වත්ත මධ්‍යස්ථානය, ශ්‍රී ලංකාව",
+      "ta": "உருவல் ஓயா — மிரிஸ்வத்த நிலையம், இலங்கை",
+      "river_en": "Uruwal Oya",
+      "river_si": "උරුවල් ඔය",
+      "river_ta": "உருவல் ஓயா",
+      "station_en": "Miriswatta Station",
+      "station_si": "මිරිස්වත්ත මධ්‍යස්ථානය",
+      "station_ta": "மிரிஸ்வத்த நிலையம்",
+      "basin_en": "Gampaha / Attanagalu Basin",
+      "basin_si": "ගම්පහ කලාපය",
+      "basin_ta": "கம்பஹா பிராந்தியம்"
     }
   },
   "17mccyydrhus": {
@@ -621,13 +651,10 @@
     "unitId": "IG2",
     "deviceKey": "17mccyydrhus",
     "basin": "gampaha",
+    "isTributary": true,
     "maxLevel": 12,
-    "thresholds": {
-      "alert": 5.2,
-      "minor": 7.5,
-      "major": 9.5,
-      "critical": 10.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
       "latitude": 6.9933,
       "longitude": 79.8912
@@ -635,15 +662,18 @@
     "district": "Gampaha",
     "province": "Western",
     "i18n": {
-      "en": "Wattala Kalu Ela, Sri Lanka",
-      "si": "Wattala Kalu Ela, ශ්‍රී ලංකාව",
-      "ta": "Wattala Kalu Ela, இலங்கை",
-      "river_en": "Wattala Kalu Ela",
-      "river_si": "Wattala Kalu Ela",
-      "river_ta": "Wattala Kalu Ela",
-      "station_en": "Wattala Kalu Ela",
-      "station_si": "Wattala Kalu Ela",
-      "station_ta": "Wattala Kalu Ela"
+      "en": "Kalu Ela — Wattala Station, Sri Lanka",
+      "si": "කළු ඇල — වත්තල මධ්‍යස්ථානය, ශ්‍රී ලංකාව",
+      "ta": "களு எல — வத்தளை நிலையம், இலங்கை",
+      "river_en": "Kalu Ela",
+      "river_si": "කළු ඇල",
+      "river_ta": "களு எல",
+      "station_en": "Wattala Station",
+      "station_si": "වත්තල මධ්‍යස්ථානය",
+      "station_ta": "வத்தளை நிலையம்",
+      "basin_en": "Gampaha / Attanagalu Basin",
+      "basin_si": "ගම්පහ කලාපය",
+      "basin_ta": "கம்பஹா பிராந்தியம்"
     }
   },
   "Wattala Kalu Ela": {
@@ -652,13 +682,10 @@
     "unitId": "IG2",
     "deviceKey": "17mccyydrhus",
     "basin": "gampaha",
+    "isTributary": true,
     "maxLevel": 12,
-    "thresholds": {
-      "alert": 5.2,
-      "minor": 7.5,
-      "major": 9.5,
-      "critical": 10.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
       "latitude": 6.9933,
       "longitude": 79.8912
@@ -666,15 +693,18 @@
     "district": "Gampaha",
     "province": "Western",
     "i18n": {
-      "en": "Wattala Kalu Ela, Sri Lanka",
-      "si": "Wattala Kalu Ela, ශ්‍රී ලංකාව",
-      "ta": "Wattala Kalu Ela, இலங்கை",
-      "river_en": "Wattala Kalu Ela",
-      "river_si": "Wattala Kalu Ela",
-      "river_ta": "Wattala Kalu Ela",
-      "station_en": "Wattala Kalu Ela",
-      "station_si": "Wattala Kalu Ela",
-      "station_ta": "Wattala Kalu Ela"
+      "en": "Kalu Ela — Wattala Station, Sri Lanka",
+      "si": "කළු ඇල — වත්තල මධ්‍යස්ථානය, ශ්‍රී ලංකාව",
+      "ta": "களு எல — வத்தளை நிலையம், இலங்கை",
+      "river_en": "Kalu Ela",
+      "river_si": "කළු ඇල",
+      "river_ta": "களு எல",
+      "station_en": "Wattala Station",
+      "station_si": "වත්තල මධ්‍යස්ථානය",
+      "station_ta": "வத்தளை நிலையம்",
+      "basin_en": "Gampaha / Attanagalu Basin",
+      "basin_si": "ගම්පහ කලාපය",
+      "basin_ta": "கம்பஹா பிராந்தியம்"
     }
   },
   "27nlhe05n2m8": {
@@ -683,29 +713,29 @@
     "unitId": "IDO",
     "deviceKey": "27nlhe05n2m8",
     "basin": "andella_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.24,
-      "longitude": 80.84
+      "latitude": 7.4649,
+      "longitude": 81.5959
     },
-    "district": "Andella_oya",
-    "province": "Sri Lanka",
+    "district": "Ampara",
+    "province": "Eastern",
     "i18n": {
-      "en": "Navakiri Tank, Sri Lanka",
-      "si": "Navakiri Tank, ශ්‍රී ලංකාව",
-      "ta": "Navakiri Tank, இலங்கை",
-      "river_en": "Navakiri Tank",
-      "river_si": "Navakiri Tank",
-      "river_ta": "Navakiri Tank",
+      "en": "Andella Oya — Navakiri Tank, Sri Lanka",
+      "si": "නවාකිරි වැව — අම්පාර/මඩකලපුව, ශ්‍රී ලංකාව",
+      "ta": "நாவற்கிரி குளம் — அம்பாறை/மட்டக்களப்பு, இலங்கை",
+      "river_en": "Andella Oya",
+      "river_si": "අන්දෙල්ල ඔය",
+      "river_ta": "அந்தெல்ல ஓயா",
       "station_en": "Navakiri Tank",
-      "station_si": "Navakiri Tank",
-      "station_ta": "Navakiri Tank"
+      "station_si": "නවාකිරි වැව",
+      "station_ta": "நாவற்கிரி குளம்",
+      "basin_en": "Andella Oya Basin",
+      "basin_si": "අන්දෙල්ල ඔය ද්‍රෝණිය",
+      "basin_ta": "அந்தெல்ல ஓயா படுகை"
     }
   },
   "Navakiri Tank": {
@@ -714,29 +744,29 @@
     "unitId": "IDO",
     "deviceKey": "27nlhe05n2m8",
     "basin": "andella_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.24,
-      "longitude": 80.84
+      "latitude": 7.4649,
+      "longitude": 81.5959
     },
-    "district": "Andella_oya",
-    "province": "Sri Lanka",
+    "district": "Ampara",
+    "province": "Eastern",
     "i18n": {
-      "en": "Navakiri Tank, Sri Lanka",
-      "si": "Navakiri Tank, ශ්‍රී ලංකාව",
-      "ta": "Navakiri Tank, இலங்கை",
-      "river_en": "Navakiri Tank",
-      "river_si": "Navakiri Tank",
-      "river_ta": "Navakiri Tank",
+      "en": "Andella Oya — Navakiri Tank, Sri Lanka",
+      "si": "නවාකිරි වැව — අම්පාර/මඩකලපුව, ශ්‍රී ලංකාව",
+      "ta": "நாவற்கிரி குளம் — அம்பாறை/மட்டக்களப்பு, இலங்கை",
+      "river_en": "Andella Oya",
+      "river_si": "අන්දෙල්ල ඔය",
+      "river_ta": "அந்தெல்ல ஓயா",
       "station_en": "Navakiri Tank",
-      "station_si": "Navakiri Tank",
-      "station_ta": "Navakiri Tank"
+      "station_si": "නවාකිරි වැව",
+      "station_ta": "நாவற்கிரி குளம்",
+      "basin_en": "Andella Oya Basin",
+      "basin_si": "අන්දෙල්ල ඔය ද්‍රෝණිය",
+      "basin_ta": "அந்தெல்ல ஓயா படுகை"
     }
   },
   "q9noz41qfio": {
@@ -745,29 +775,29 @@
     "unitId": "IDP",
     "deviceKey": "q9noz41qfio",
     "basin": "andella_oya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.279999999999999,
-      "longitude": 80.88000000000001
+      "latitude": 7.492,
+      "longitude": 81.652
     },
-    "district": "Andella_oya",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Maalayarkattu Bridge, Sri Lanka",
-      "si": "Maalayarkattu Bridge, ශ්‍රී ලංකාව",
-      "ta": "Maalayarkattu Bridge, இலங்கை",
+      "en": "Maalayarkattu Bridge (Andella Oya Basin), Sri Lanka",
+      "si": "Maalayarkattu Bridge (අන්දෙල්ල ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Maalayarkattu Bridge (அந்தெல்ல ஓயா படுகை), இலங்கை",
       "river_en": "Maalayarkattu Bridge",
       "river_si": "Maalayarkattu Bridge",
       "river_ta": "Maalayarkattu Bridge",
       "station_en": "Maalayarkattu Bridge",
       "station_si": "Maalayarkattu Bridge",
-      "station_ta": "Maalayarkattu Bridge"
+      "station_ta": "Maalayarkattu Bridge",
+      "basin_en": "Andella Oya Basin",
+      "basin_si": "අන්දෙල්ල ඔය ද්‍රෝණිය",
+      "basin_ta": "அந்தெல்ல ஓயா படுகை"
     }
   },
   "Maalayarkattu Bridge": {
@@ -776,29 +806,29 @@
     "unitId": "IDP",
     "deviceKey": "q9noz41qfio",
     "basin": "andella_oya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.279999999999999,
-      "longitude": 80.88000000000001
+      "latitude": 7.492,
+      "longitude": 81.652
     },
-    "district": "Andella_oya",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Maalayarkattu Bridge, Sri Lanka",
-      "si": "Maalayarkattu Bridge, ශ්‍රී ලංකාව",
-      "ta": "Maalayarkattu Bridge, இலங்கை",
+      "en": "Maalayarkattu Bridge (Andella Oya Basin), Sri Lanka",
+      "si": "Maalayarkattu Bridge (අන්දෙල්ල ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Maalayarkattu Bridge (அந்தெல்ல ஓயா படுகை), இலங்கை",
       "river_en": "Maalayarkattu Bridge",
       "river_si": "Maalayarkattu Bridge",
       "river_ta": "Maalayarkattu Bridge",
       "station_en": "Maalayarkattu Bridge",
       "station_si": "Maalayarkattu Bridge",
-      "station_ta": "Maalayarkattu Bridge"
+      "station_ta": "Maalayarkattu Bridge",
+      "basin_en": "Andella Oya Basin",
+      "basin_si": "අන්දෙල්ල ඔය ද්‍රෝණිය",
+      "basin_ta": "அந்தெல்ல ஓயா படுகை"
     }
   },
   "64crg0rih544": {
@@ -807,29 +837,29 @@
     "unitId": "IDQ",
     "deviceKey": "64crg0rih544",
     "basin": "andella_oya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.2,
-      "major": 4.2,
-      "critical": 5.0
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.32,
-      "longitude": 80.92
+      "latitude": 7.445,
+      "longitude": 81.515
     },
-    "district": "Andella_oya",
-    "province": "Sri Lanka",
+    "district": "Ampara",
+    "province": "Eastern",
     "i18n": {
-      "en": "Rajagalathenna Bridge, Sri Lanka",
-      "si": "Rajagalathenna Bridge, ශ්‍රී ලංකාව",
-      "ta": "Rajagalathenna Bridge, இலங்கை",
+      "en": "Rajagalathenna Bridge (Andella Oya Basin), Sri Lanka",
+      "si": "Rajagalathenna Bridge (අන්දෙල්ල ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Rajagalathenna Bridge (அந்தெல்ல ஓயா படுகை), இலங்கை",
       "river_en": "Rajagalathenna Bridge",
       "river_si": "Rajagalathenna Bridge",
       "river_ta": "Rajagalathenna Bridge",
       "station_en": "Rajagalathenna Bridge",
       "station_si": "Rajagalathenna Bridge",
-      "station_ta": "Rajagalathenna Bridge"
+      "station_ta": "Rajagalathenna Bridge",
+      "basin_en": "Andella Oya Basin",
+      "basin_si": "අන්දෙල්ල ඔය ද්‍රෝණිය",
+      "basin_ta": "அந்தெல்ல ஓயா படுகை"
     }
   },
   "Rajagalathenna Bridge": {
@@ -838,29 +868,29 @@
     "unitId": "IDQ",
     "deviceKey": "64crg0rih544",
     "basin": "andella_oya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.2,
-      "major": 4.2,
-      "critical": 5.0
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.32,
-      "longitude": 80.92
+      "latitude": 7.445,
+      "longitude": 81.515
     },
-    "district": "Andella_oya",
-    "province": "Sri Lanka",
+    "district": "Ampara",
+    "province": "Eastern",
     "i18n": {
-      "en": "Rajagalathenna Bridge, Sri Lanka",
-      "si": "Rajagalathenna Bridge, ශ්‍රී ලංකාව",
-      "ta": "Rajagalathenna Bridge, இலங்கை",
+      "en": "Rajagalathenna Bridge (Andella Oya Basin), Sri Lanka",
+      "si": "Rajagalathenna Bridge (අන්දෙල්ල ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Rajagalathenna Bridge (அந்தெல்ல ஓயா படுகை), இலங்கை",
       "river_en": "Rajagalathenna Bridge",
       "river_si": "Rajagalathenna Bridge",
       "river_ta": "Rajagalathenna Bridge",
       "station_en": "Rajagalathenna Bridge",
       "station_si": "Rajagalathenna Bridge",
-      "station_ta": "Rajagalathenna Bridge"
+      "station_ta": "Rajagalathenna Bridge",
+      "basin_en": "Andella Oya Basin",
+      "basin_si": "අන්දෙල්ල ඔය ද්‍රෝණිය",
+      "basin_ta": "அந்தெல்ல ஓயா படுகை"
     }
   },
   "70lg29s65f0o": {
@@ -869,29 +899,29 @@
     "unitId": "IFS",
     "deviceKey": "70lg29s65f0o",
     "basin": "andella_oya",
+    "isTributary": false,
     "maxLevel": 1,
-    "thresholds": {
-      "alert": 0.45,
-      "minor": 0.65,
-      "major": 0.85,
-      "critical": 0.95
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.359999999999999,
-      "longitude": 80.96000000000001
+      "latitude": 7.515,
+      "longitude": 81.775
     },
-    "district": "Andella_oya",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Kallaru Lagoon, Sri Lanka",
-      "si": "Kallaru Lagoon, ශ්‍රී ලංකාව",
-      "ta": "Kallaru Lagoon, இலங்கை",
-      "river_en": "Kallaru Lagoon",
-      "river_si": "Kallaru Lagoon",
-      "river_ta": "Kallaru Lagoon",
+      "en": "Kallaru Lagoon — Batticaloa, Sri Lanka",
+      "si": "කල්ලාරු කලපුව — මඩකලපුව, ශ්‍රී ලංකාව",
+      "ta": "கல்லாறு வாவி — மட்டக்களப்பு, இலங்கை",
+      "river_en": "Andella Oya",
+      "river_si": "අන්දෙල්ල ඔය",
+      "river_ta": "அந்தெல்ல ஓயா",
       "station_en": "Kallaru Lagoon",
-      "station_si": "Kallaru Lagoon",
-      "station_ta": "Kallaru Lagoon"
+      "station_si": "කල්ලාරු කලපුව",
+      "station_ta": "கல்லாறு வாவி",
+      "basin_en": "Andella Oya Basin",
+      "basin_si": "අන්දෙල්ල ඔය ද්‍රෝණිය",
+      "basin_ta": "அந்தெல்ல ஓயா படுகை"
     }
   },
   "Kallaru Lagoon": {
@@ -900,29 +930,29 @@
     "unitId": "IFS",
     "deviceKey": "70lg29s65f0o",
     "basin": "andella_oya",
+    "isTributary": false,
     "maxLevel": 1,
-    "thresholds": {
-      "alert": 0.45,
-      "minor": 0.65,
-      "major": 0.85,
-      "critical": 0.95
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.359999999999999,
-      "longitude": 80.96000000000001
+      "latitude": 7.515,
+      "longitude": 81.775
     },
-    "district": "Andella_oya",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Kallaru Lagoon, Sri Lanka",
-      "si": "Kallaru Lagoon, ශ්‍රී ලංකාව",
-      "ta": "Kallaru Lagoon, இலங்கை",
-      "river_en": "Kallaru Lagoon",
-      "river_si": "Kallaru Lagoon",
-      "river_ta": "Kallaru Lagoon",
+      "en": "Kallaru Lagoon — Batticaloa, Sri Lanka",
+      "si": "කල්ලාරු කලපුව — මඩකලපුව, ශ්‍රී ලංකාව",
+      "ta": "கல்லாறு வாவி — மட்டக்களப்பு, இலங்கை",
+      "river_en": "Andella Oya",
+      "river_si": "අන්දෙල්ල ඔය",
+      "river_ta": "அந்தெல்ல ஓயா",
       "station_en": "Kallaru Lagoon",
-      "station_si": "Kallaru Lagoon",
-      "station_ta": "Kallaru Lagoon"
+      "station_si": "කල්ලාරු කලපුව",
+      "station_ta": "கல்லாறு வாவி",
+      "basin_en": "Andella Oya Basin",
+      "basin_si": "අන්දෙල්ල ඔය ද්‍රෝණිය",
+      "basin_ta": "அந்தெல்ல ஓயா படுகை"
     }
   },
   "62ltbd3wueos": {
@@ -931,29 +961,29 @@
     "unitId": "IDR",
     "deviceKey": "62ltbd3wueos",
     "basin": "maduru_oya",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.3999999999999995,
-      "longitude": 81.0
+      "latitude": 7.9636,
+      "longitude": 81.3872
     },
-    "district": "Maduru_oya",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Punani Anicut, Sri Lanka",
-      "si": "Punani Anicut, ශ්‍රී ලංකාව",
-      "ta": "Punani Anicut, இலங்கை",
-      "river_en": "Punani Anicut",
-      "river_si": "Punani Anicut",
-      "river_ta": "Punani Anicut",
+      "en": "Maduru Oya — Punani Anicut, Sri Lanka",
+      "si": "මාදුරු ඔය — පුනානි අමුණ, ශ්‍රී ලංකාව",
+      "ta": "மதுரு ஓயா — புனானை அணைக்கட்டு, இலங்கை",
+      "river_en": "Maduru Oya",
+      "river_si": "මාදුරු ඔය",
+      "river_ta": "மதுரு ஓயா",
       "station_en": "Punani Anicut",
-      "station_si": "Punani Anicut",
-      "station_ta": "Punani Anicut"
+      "station_si": "පුනානි අමුණ",
+      "station_ta": "புனானை அணைக்கட்டு",
+      "basin_en": "Maduru Oya Basin",
+      "basin_si": "මාදුරු ඔය ද්‍රෝණිය",
+      "basin_ta": "மதுரு ஓயா படுகை"
     }
   },
   "Punani Anicut": {
@@ -962,29 +992,29 @@
     "unitId": "IDR",
     "deviceKey": "62ltbd3wueos",
     "basin": "maduru_oya",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.3999999999999995,
-      "longitude": 81.0
+      "latitude": 7.9636,
+      "longitude": 81.3872
     },
-    "district": "Maduru_oya",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Punani Anicut, Sri Lanka",
-      "si": "Punani Anicut, ශ්‍රී ලංකාව",
-      "ta": "Punani Anicut, இலங்கை",
-      "river_en": "Punani Anicut",
-      "river_si": "Punani Anicut",
-      "river_ta": "Punani Anicut",
+      "en": "Maduru Oya — Punani Anicut, Sri Lanka",
+      "si": "මාදුරු ඔය — පුනානි අමුණ, ශ්‍රී ලංකාව",
+      "ta": "மதுரு ஓயா — புனானை அணைக்கட்டு, இலங்கை",
+      "river_en": "Maduru Oya",
+      "river_si": "මාදුරු ඔය",
+      "river_ta": "மதுரு ஓயா",
       "station_en": "Punani Anicut",
-      "station_si": "Punani Anicut",
-      "station_ta": "Punani Anicut"
+      "station_si": "පුනානි අමුණ",
+      "station_ta": "புனானை அணைக்கட்டு",
+      "basin_en": "Maduru Oya Basin",
+      "basin_si": "මාදුරු ඔය ද්‍රෝණිය",
+      "basin_ta": "மதுரு ஓயா படுகை"
     }
   },
   "5fiuhs4nj74s": {
@@ -993,29 +1023,29 @@
     "unitId": "IDS",
     "deviceKey": "5fiuhs4nj74s",
     "basin": "maduru_oya",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.4399999999999995,
-      "longitude": 81.04
+      "latitude": 7.9,
+      "longitude": 81.2833
     },
-    "district": "Maduru_oya",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Vadamunai Bridge, Sri Lanka",
-      "si": "Vadamunai Bridge, ශ්‍රී ලංකාව",
-      "ta": "Vadamunai Bridge, இலங்கை",
+      "en": "Vadamunai Bridge (Maduru Oya Basin), Sri Lanka",
+      "si": "Vadamunai Bridge (මාදුරු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Vadamunai Bridge (மதுரு ஓயா படுகை), இலங்கை",
       "river_en": "Vadamunai Bridge",
       "river_si": "Vadamunai Bridge",
       "river_ta": "Vadamunai Bridge",
       "station_en": "Vadamunai Bridge",
       "station_si": "Vadamunai Bridge",
-      "station_ta": "Vadamunai Bridge"
+      "station_ta": "Vadamunai Bridge",
+      "basin_en": "Maduru Oya Basin",
+      "basin_si": "මාදුරු ඔය ද්‍රෝණිය",
+      "basin_ta": "மதுரு ஓயா படுகை"
     }
   },
   "Vadamunai Bridge": {
@@ -1024,29 +1054,29 @@
     "unitId": "IDS",
     "deviceKey": "5fiuhs4nj74s",
     "basin": "maduru_oya",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.4399999999999995,
-      "longitude": 81.04
+      "latitude": 7.9,
+      "longitude": 81.2833
     },
-    "district": "Maduru_oya",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Vadamunai Bridge, Sri Lanka",
-      "si": "Vadamunai Bridge, ශ්‍රී ලංකාව",
-      "ta": "Vadamunai Bridge, இலங்கை",
+      "en": "Vadamunai Bridge (Maduru Oya Basin), Sri Lanka",
+      "si": "Vadamunai Bridge (මාදුරු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Vadamunai Bridge (மதுரு ஓயா படுகை), இலங்கை",
       "river_en": "Vadamunai Bridge",
       "river_si": "Vadamunai Bridge",
       "river_ta": "Vadamunai Bridge",
       "station_en": "Vadamunai Bridge",
       "station_si": "Vadamunai Bridge",
-      "station_ta": "Vadamunai Bridge"
+      "station_ta": "Vadamunai Bridge",
+      "basin_en": "Maduru Oya Basin",
+      "basin_si": "මාදුරු ඔය ද්‍රෝණිය",
+      "basin_ta": "மதுரு ஓயா படுகை"
     }
   },
   "3s4d6vws8mww": {
@@ -1055,29 +1085,29 @@
     "unitId": "IDT",
     "deviceKey": "3s4d6vws8mww",
     "basin": "maduru_oya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.4799999999999995,
-      "longitude": 81.08000000000001
+      "latitude": 7.825,
+      "longitude": 81.265
     },
-    "district": "Maduru_oya",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Pulipanchakal Bridge, Sri Lanka",
-      "si": "Pulipanchakal Bridge, ශ්‍රී ලංකාව",
-      "ta": "Pulipanchakal Bridge, இலங்கை",
+      "en": "Pulipanchakal Bridge (Maduru Oya Basin), Sri Lanka",
+      "si": "Pulipanchakal Bridge (මාදුරු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Pulipanchakal Bridge (மதுரு ஓயா படுகை), இலங்கை",
       "river_en": "Pulipanchakal Bridge",
       "river_si": "Pulipanchakal Bridge",
       "river_ta": "Pulipanchakal Bridge",
       "station_en": "Pulipanchakal Bridge",
       "station_si": "Pulipanchakal Bridge",
-      "station_ta": "Pulipanchakal Bridge"
+      "station_ta": "Pulipanchakal Bridge",
+      "basin_en": "Maduru Oya Basin",
+      "basin_si": "මාදුරු ඔය ද්‍රෝණිය",
+      "basin_ta": "மதுரு ஓயா படுகை"
     }
   },
   "Pulipanchakal Bridge": {
@@ -1086,29 +1116,29 @@
     "unitId": "IDT",
     "deviceKey": "3s4d6vws8mww",
     "basin": "maduru_oya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.4799999999999995,
-      "longitude": 81.08000000000001
+      "latitude": 7.825,
+      "longitude": 81.265
     },
-    "district": "Maduru_oya",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Pulipanchakal Bridge, Sri Lanka",
-      "si": "Pulipanchakal Bridge, ශ්‍රී ලංකාව",
-      "ta": "Pulipanchakal Bridge, இலங்கை",
+      "en": "Pulipanchakal Bridge (Maduru Oya Basin), Sri Lanka",
+      "si": "Pulipanchakal Bridge (මාදුරු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Pulipanchakal Bridge (மதுரு ஓயா படுகை), இலங்கை",
       "river_en": "Pulipanchakal Bridge",
       "river_si": "Pulipanchakal Bridge",
       "river_ta": "Pulipanchakal Bridge",
       "station_en": "Pulipanchakal Bridge",
       "station_si": "Pulipanchakal Bridge",
-      "station_ta": "Pulipanchakal Bridge"
+      "station_ta": "Pulipanchakal Bridge",
+      "basin_en": "Maduru Oya Basin",
+      "basin_si": "මාදුරු ඔය ද්‍රෝණිය",
+      "basin_ta": "மதுரு ஓயா படுகை"
     }
   },
   "5xk3xuphh6c": {
@@ -1117,29 +1147,29 @@
     "unitId": "IDU",
     "deviceKey": "5xk3xuphh6c",
     "basin": "magalawattuwan_oya",
+    "isTributary": false,
     "maxLevel": 12,
-    "thresholds": {
-      "alert": 5.2,
-      "minor": 7.5,
-      "major": 9.5,
-      "critical": 10.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.52,
-      "longitude": 81.12
+      "latitude": 7.6067,
+      "longitude": 81.5387
     },
-    "district": "Magalawattuwan_oya",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Unnichchai Tank, Sri Lanka",
-      "si": "Unnichchai Tank, ශ්‍රී ලංකාව",
-      "ta": "Unnichchai Tank, இலங்கை",
-      "river_en": "Unnichchai Tank",
-      "river_si": "Unnichchai Tank",
-      "river_ta": "Unnichchai Tank",
+      "en": "Magalawattuwan Oya — Unnichchai Tank, Sri Lanka",
+      "si": "උන්නිච්චෛ වැව — මඩකලපුව, ශ්‍රී ලංකාව",
+      "ta": "உன்னிச்சை குளம் — மட்டக்களப்பு, இலங்கை",
+      "river_en": "Magalawattuwan Oya",
+      "river_si": "මගලවට්ටුවාන් ඔය",
+      "river_ta": "மகலவட்டுவான் ஓயா",
       "station_en": "Unnichchai Tank",
-      "station_si": "Unnichchai Tank",
-      "station_ta": "Unnichchai Tank"
+      "station_si": "උන්නිච්චෛ වැව",
+      "station_ta": "உன்னிச்சை குளம்",
+      "basin_en": "Magalawattuwan Oya Basin",
+      "basin_si": "මඩකලපුව ද්‍රෝණිය",
+      "basin_ta": "மட்டக்களப்பு படுகை"
     }
   },
   "Unnichchai Tank": {
@@ -1148,29 +1178,29 @@
     "unitId": "IDU",
     "deviceKey": "5xk3xuphh6c",
     "basin": "magalawattuwan_oya",
+    "isTributary": false,
     "maxLevel": 12,
-    "thresholds": {
-      "alert": 5.2,
-      "minor": 7.5,
-      "major": 9.5,
-      "critical": 10.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.52,
-      "longitude": 81.12
+      "latitude": 7.6067,
+      "longitude": 81.5387
     },
-    "district": "Magalawattuwan_oya",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Unnichchai Tank, Sri Lanka",
-      "si": "Unnichchai Tank, ශ්‍රී ලංකාව",
-      "ta": "Unnichchai Tank, இலங்கை",
-      "river_en": "Unnichchai Tank",
-      "river_si": "Unnichchai Tank",
-      "river_ta": "Unnichchai Tank",
+      "en": "Magalawattuwan Oya — Unnichchai Tank, Sri Lanka",
+      "si": "උන්නිච්චෛ වැව — මඩකලපුව, ශ්‍රී ලංකාව",
+      "ta": "உன்னிச்சை குளம் — மட்டக்களப்பு, இலங்கை",
+      "river_en": "Magalawattuwan Oya",
+      "river_si": "මගලවට්ටුවාන් ඔය",
+      "river_ta": "மகலவட்டுவான் ஓயா",
       "station_en": "Unnichchai Tank",
-      "station_si": "Unnichchai Tank",
-      "station_ta": "Unnichchai Tank"
+      "station_si": "උන්නිච්චෛ වැව",
+      "station_ta": "உன்னிச்சை குளம்",
+      "basin_en": "Magalawattuwan Oya Basin",
+      "basin_si": "මඩකලපුව ද්‍රෝණිය",
+      "basin_ta": "மட்டக்களப்பு படுகை"
     }
   },
   "73higlche8co": {
@@ -1179,29 +1209,29 @@
     "unitId": "IDV",
     "deviceKey": "73higlche8co",
     "basin": "magalawattuwan_oya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.56,
-      "longitude": 81.16000000000001
+      "latitude": 7.665,
+      "longitude": 81.615
     },
-    "district": "Magalawattuwan_oya",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Mullamunai Bridge, Sri Lanka",
-      "si": "Mullamunai Bridge, ශ්‍රී ලංකාව",
-      "ta": "Mullamunai Bridge, இலங்கை",
+      "en": "Mullamunai Bridge (Magalawattuwan Oya Basin), Sri Lanka",
+      "si": "Mullamunai Bridge (මඩකලපුව ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Mullamunai Bridge (மட்டக்களப்பு படுகை), இலங்கை",
       "river_en": "Mullamunai Bridge",
       "river_si": "Mullamunai Bridge",
       "river_ta": "Mullamunai Bridge",
       "station_en": "Mullamunai Bridge",
       "station_si": "Mullamunai Bridge",
-      "station_ta": "Mullamunai Bridge"
+      "station_ta": "Mullamunai Bridge",
+      "basin_en": "Magalawattuwan Oya Basin",
+      "basin_si": "මඩකලපුව ද්‍රෝණිය",
+      "basin_ta": "மட்டக்களப்பு படுகை"
     }
   },
   "Mullamunai Bridge": {
@@ -1210,29 +1240,29 @@
     "unitId": "IDV",
     "deviceKey": "73higlche8co",
     "basin": "magalawattuwan_oya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.56,
-      "longitude": 81.16000000000001
+      "latitude": 7.665,
+      "longitude": 81.615
     },
-    "district": "Magalawattuwan_oya",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Mullamunai Bridge, Sri Lanka",
-      "si": "Mullamunai Bridge, ශ්‍රී ලංකාව",
-      "ta": "Mullamunai Bridge, இலங்கை",
+      "en": "Mullamunai Bridge (Magalawattuwan Oya Basin), Sri Lanka",
+      "si": "Mullamunai Bridge (මඩකලපුව ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Mullamunai Bridge (மட்டக்களப்பு படுகை), இலங்கை",
       "river_en": "Mullamunai Bridge",
       "river_si": "Mullamunai Bridge",
       "river_ta": "Mullamunai Bridge",
       "station_en": "Mullamunai Bridge",
       "station_si": "Mullamunai Bridge",
-      "station_ta": "Mullamunai Bridge"
+      "station_ta": "Mullamunai Bridge",
+      "basin_en": "Magalawattuwan Oya Basin",
+      "basin_si": "මඩකලපුව ද්‍රෝණිය",
+      "basin_ta": "மட்டக்களப்பு படுகை"
     }
   },
   "5efvurfjjz8k": {
@@ -1241,29 +1271,29 @@
     "unitId": "IFR",
     "deviceKey": "5efvurfjjz8k",
     "basin": "magalawattuwan_oya",
+    "isTributary": false,
     "maxLevel": 1,
-    "thresholds": {
-      "alert": 0.45,
-      "minor": 0.65,
-      "major": 0.85,
-      "critical": 0.95
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.6,
-      "longitude": 81.2
+      "latitude": 7.71,
+      "longitude": 81.7
     },
-    "district": "Magalawattuwan_oya",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Kallady Lagoon, Sri Lanka",
-      "si": "Kallady Lagoon, ශ්‍රී ලංකාව",
-      "ta": "Kallady Lagoon, இலங்கை",
+      "en": "Kallady Lagoon (Magalawattuwan Oya Basin), Sri Lanka",
+      "si": "Kallady Lagoon (මඩකලපුව ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Kallady Lagoon (மட்டக்களப்பு படுகை), இலங்கை",
       "river_en": "Kallady Lagoon",
       "river_si": "Kallady Lagoon",
       "river_ta": "Kallady Lagoon",
       "station_en": "Kallady Lagoon",
       "station_si": "Kallady Lagoon",
-      "station_ta": "Kallady Lagoon"
+      "station_ta": "Kallady Lagoon",
+      "basin_en": "Magalawattuwan Oya Basin",
+      "basin_si": "මඩකලපුව ද්‍රෝණිය",
+      "basin_ta": "மட்டக்களப்பு படுகை"
     }
   },
   "Kallady Lagoon": {
@@ -1272,29 +1302,29 @@
     "unitId": "IFR",
     "deviceKey": "5efvurfjjz8k",
     "basin": "magalawattuwan_oya",
+    "isTributary": false,
     "maxLevel": 1,
-    "thresholds": {
-      "alert": 0.45,
-      "minor": 0.65,
-      "major": 0.85,
-      "critical": 0.95
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.6,
-      "longitude": 81.2
+      "latitude": 7.71,
+      "longitude": 81.7
     },
-    "district": "Magalawattuwan_oya",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Kallady Lagoon, Sri Lanka",
-      "si": "Kallady Lagoon, ශ්‍රී ලංකාව",
-      "ta": "Kallady Lagoon, இலங்கை",
+      "en": "Kallady Lagoon (Magalawattuwan Oya Basin), Sri Lanka",
+      "si": "Kallady Lagoon (මඩකලපුව ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Kallady Lagoon (மட்டக்களப்பு படுகை), இலங்கை",
       "river_en": "Kallady Lagoon",
       "river_si": "Kallady Lagoon",
       "river_ta": "Kallady Lagoon",
       "station_en": "Kallady Lagoon",
       "station_si": "Kallady Lagoon",
-      "station_ta": "Kallady Lagoon"
+      "station_ta": "Kallady Lagoon",
+      "basin_en": "Magalawattuwan Oya Basin",
+      "basin_si": "මඩකලපුව ද්‍රෝණිය",
+      "basin_ta": "மட்டக்களப்பு படுகை"
     }
   },
   "7lbmw7cxt8so": {
@@ -1303,29 +1333,29 @@
     "unitId": "IDW",
     "deviceKey": "7lbmw7cxt8so",
     "basin": "mundeni_aru",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.64,
-      "longitude": 81.24000000000001
+      "latitude": 7.61,
+      "longitude": 81.46
     },
-    "district": "Mundeni_aru",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Lavanai Aru Bridge, Sri Lanka",
-      "si": "Lavanai Aru Bridge, ශ්‍රී ලංකාව",
-      "ta": "Lavanai Aru Bridge, இலங்கை",
+      "en": "Lavanai Aru Bridge (Mundeni Aru Basin), Sri Lanka",
+      "si": "Lavanai Aru Bridge (මුන්දෙනි ආරු ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Lavanai Aru Bridge (முந்தெனி ஆறு படுகை), இலங்கை",
       "river_en": "Lavanai Aru Bridge",
       "river_si": "Lavanai Aru Bridge",
       "river_ta": "Lavanai Aru Bridge",
       "station_en": "Lavanai Aru Bridge",
       "station_si": "Lavanai Aru Bridge",
-      "station_ta": "Lavanai Aru Bridge"
+      "station_ta": "Lavanai Aru Bridge",
+      "basin_en": "Mundeni Aru Basin",
+      "basin_si": "මුන්දෙනි ආරු ද්‍රෝණිය",
+      "basin_ta": "முந்தெனி ஆறு படுகை"
     }
   },
   "Lavanai Aru Bridge": {
@@ -1334,29 +1364,29 @@
     "unitId": "IDW",
     "deviceKey": "7lbmw7cxt8so",
     "basin": "mundeni_aru",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.64,
-      "longitude": 81.24000000000001
+      "latitude": 7.61,
+      "longitude": 81.46
     },
-    "district": "Mundeni_aru",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Lavanai Aru Bridge, Sri Lanka",
-      "si": "Lavanai Aru Bridge, ශ්‍රී ලංකාව",
-      "ta": "Lavanai Aru Bridge, இலங்கை",
+      "en": "Lavanai Aru Bridge (Mundeni Aru Basin), Sri Lanka",
+      "si": "Lavanai Aru Bridge (මුන්දෙනි ආරු ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Lavanai Aru Bridge (முந்தெனி ஆறு படுகை), இலங்கை",
       "river_en": "Lavanai Aru Bridge",
       "river_si": "Lavanai Aru Bridge",
       "river_ta": "Lavanai Aru Bridge",
       "station_en": "Lavanai Aru Bridge",
       "station_si": "Lavanai Aru Bridge",
-      "station_ta": "Lavanai Aru Bridge"
+      "station_ta": "Lavanai Aru Bridge",
+      "basin_en": "Mundeni Aru Basin",
+      "basin_si": "මුන්දෙනි ආරු ද්‍රෝණිය",
+      "basin_ta": "முந்தெனி ஆறு படுகை"
     }
   },
   "39j7dqwvfwqo": {
@@ -1365,29 +1395,29 @@
     "unitId": "IDX",
     "deviceKey": "39j7dqwvfwqo",
     "basin": "mundeni_aru",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.68,
-      "longitude": 81.28
+      "latitude": 7.59,
+      "longitude": 81.41
     },
-    "district": "Mundeni_aru",
-    "province": "Sri Lanka",
+    "district": "Ampara",
+    "province": "Eastern",
     "i18n": {
-      "en": "Galodaya Bridge, Sri Lanka",
-      "si": "Galodaya Bridge, ශ්‍රී ලංකාව",
-      "ta": "Galodaya Bridge, இலங்கை",
+      "en": "Galodaya Bridge (Mundeni Aru Basin), Sri Lanka",
+      "si": "Galodaya Bridge (මුන්දෙනි ආරු ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Galodaya Bridge (முந்தெனி ஆறு படுகை), இலங்கை",
       "river_en": "Galodaya Bridge",
       "river_si": "Galodaya Bridge",
       "river_ta": "Galodaya Bridge",
       "station_en": "Galodaya Bridge",
       "station_si": "Galodaya Bridge",
-      "station_ta": "Galodaya Bridge"
+      "station_ta": "Galodaya Bridge",
+      "basin_en": "Mundeni Aru Basin",
+      "basin_si": "මුන්දෙනි ආරු ද්‍රෝණිය",
+      "basin_ta": "முந்தெனி ஆறு படுகை"
     }
   },
   "Galodaya Bridge": {
@@ -1396,29 +1426,29 @@
     "unitId": "IDX",
     "deviceKey": "39j7dqwvfwqo",
     "basin": "mundeni_aru",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.68,
-      "longitude": 81.28
+      "latitude": 7.59,
+      "longitude": 81.41
     },
-    "district": "Mundeni_aru",
-    "province": "Sri Lanka",
+    "district": "Ampara",
+    "province": "Eastern",
     "i18n": {
-      "en": "Galodaya Bridge, Sri Lanka",
-      "si": "Galodaya Bridge, ශ්‍රී ලංකාව",
-      "ta": "Galodaya Bridge, இலங்கை",
+      "en": "Galodaya Bridge (Mundeni Aru Basin), Sri Lanka",
+      "si": "Galodaya Bridge (මුන්දෙනි ආරු ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Galodaya Bridge (முந்தெனி ஆறு படுகை), இலங்கை",
       "river_en": "Galodaya Bridge",
       "river_si": "Galodaya Bridge",
       "river_ta": "Galodaya Bridge",
       "station_en": "Galodaya Bridge",
       "station_si": "Galodaya Bridge",
-      "station_ta": "Galodaya Bridge"
+      "station_ta": "Galodaya Bridge",
+      "basin_en": "Mundeni Aru Basin",
+      "basin_si": "මුන්දෙනි ආරු ද්‍රෝණිය",
+      "basin_ta": "முந்தெனி ஆறு படுகை"
     }
   },
   "rs73sla93og": {
@@ -1427,29 +1457,29 @@
     "unitId": "IFP",
     "deviceKey": "rs73sla93og",
     "basin": "mundeni_aru",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.72,
-      "longitude": 81.32000000000001
+      "latitude": 7.645,
+      "longitude": 81.4789
     },
-    "district": "Mundeni_aru",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Rugam Tank, Sri Lanka",
-      "si": "Rugam Tank, ශ්‍රී ලංකාව",
-      "ta": "Rugam Tank, இலங்கை",
-      "river_en": "Rugam Tank",
-      "river_si": "Rugam Tank",
-      "river_ta": "Rugam Tank",
+      "en": "Mundeni Aru — Rugam Tank, Sri Lanka",
+      "si": "රුගම් වැව — මඩකලපුව, ශ්‍රී ලංකාව",
+      "ta": "றுகம் குளம் — மட்டக்களப்பு, இலங்கை",
+      "river_en": "Mundeni Aru",
+      "river_si": "මුන්දෙනි ආරු",
+      "river_ta": "முந்தெனி ஆறு",
       "station_en": "Rugam Tank",
-      "station_si": "Rugam Tank",
-      "station_ta": "Rugam Tank"
+      "station_si": "රුගම් වැව",
+      "station_ta": "றுகம் குளம்",
+      "basin_en": "Mundeni Aru Basin",
+      "basin_si": "මුන්දෙනි ආරු ද්‍රෝණිය",
+      "basin_ta": "முந்தெனி ஆறு படுகை"
     }
   },
   "Rugam Tank": {
@@ -1458,29 +1488,29 @@
     "unitId": "IFP",
     "deviceKey": "rs73sla93og",
     "basin": "mundeni_aru",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.72,
-      "longitude": 81.32000000000001
+      "latitude": 7.645,
+      "longitude": 81.4789
     },
-    "district": "Mundeni_aru",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Rugam Tank, Sri Lanka",
-      "si": "Rugam Tank, ශ්‍රී ලංකාව",
-      "ta": "Rugam Tank, இலங்கை",
-      "river_en": "Rugam Tank",
-      "river_si": "Rugam Tank",
-      "river_ta": "Rugam Tank",
+      "en": "Mundeni Aru — Rugam Tank, Sri Lanka",
+      "si": "රුගම් වැව — මඩකලපුව, ශ්‍රී ලංකාව",
+      "ta": "றுகம் குளம் — மட்டக்களப்பு, இலங்கை",
+      "river_en": "Mundeni Aru",
+      "river_si": "මුන්දෙනි ආරු",
+      "river_ta": "முந்தெனி ஆறு",
       "station_en": "Rugam Tank",
-      "station_si": "Rugam Tank",
-      "station_ta": "Rugam Tank"
+      "station_si": "රුගම් වැව",
+      "station_ta": "றுகம் குளம்",
+      "basin_en": "Mundeni Aru Basin",
+      "basin_si": "මුන්දෙනි ආරු ද්‍රෝණිය",
+      "basin_ta": "முந்தெனி ஆறு படுகை"
     }
   },
   "2o642o3nyhk": {
@@ -1489,29 +1519,29 @@
     "unitId": "IFQ",
     "deviceKey": "2o642o3nyhk",
     "basin": "mundeni_aru",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.76,
-      "longitude": 81.36
+      "latitude": 7.735,
+      "longitude": 81.555
     },
-    "district": "Mundeni_aru",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Mawadiodai Anicut, Sri Lanka",
-      "si": "Mawadiodai Anicut, ශ්‍රී ලංකාව",
-      "ta": "Mawadiodai Anicut, இலங்கை",
+      "en": "Mawadiodai Anicut (Mundeni Aru Basin), Sri Lanka",
+      "si": "Mawadiodai Anicut (මුන්දෙනි ආරු ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Mawadiodai Anicut (முந்தெனி ஆறு படுகை), இலங்கை",
       "river_en": "Mawadiodai Anicut",
       "river_si": "Mawadiodai Anicut",
       "river_ta": "Mawadiodai Anicut",
       "station_en": "Mawadiodai Anicut",
       "station_si": "Mawadiodai Anicut",
-      "station_ta": "Mawadiodai Anicut"
+      "station_ta": "Mawadiodai Anicut",
+      "basin_en": "Mundeni Aru Basin",
+      "basin_si": "මුන්දෙනි ආරු ද්‍රෝණිය",
+      "basin_ta": "முந்தெனி ஆறு படுகை"
     }
   },
   "Mawadiodai Anicut": {
@@ -1520,29 +1550,29 @@
     "unitId": "IFQ",
     "deviceKey": "2o642o3nyhk",
     "basin": "mundeni_aru",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.76,
-      "longitude": 81.36
+      "latitude": 7.735,
+      "longitude": 81.555
     },
-    "district": "Mundeni_aru",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Mawadiodai Anicut, Sri Lanka",
-      "si": "Mawadiodai Anicut, ශ්‍රී ලංකාව",
-      "ta": "Mawadiodai Anicut, இலங்கை",
+      "en": "Mawadiodai Anicut (Mundeni Aru Basin), Sri Lanka",
+      "si": "Mawadiodai Anicut (මුන්දෙනි ආරු ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Mawadiodai Anicut (முந்தெனி ஆறு படுகை), இலங்கை",
       "river_en": "Mawadiodai Anicut",
       "river_si": "Mawadiodai Anicut",
       "river_ta": "Mawadiodai Anicut",
       "station_en": "Mawadiodai Anicut",
       "station_si": "Mawadiodai Anicut",
-      "station_ta": "Mawadiodai Anicut"
+      "station_ta": "Mawadiodai Anicut",
+      "basin_en": "Mundeni Aru Basin",
+      "basin_si": "මුන්දෙනි ආරු ද්‍රෝණිය",
+      "basin_ta": "முந்தெனி ஆறு படுகை"
     }
   },
   "3pwu4tc3qk2s": {
@@ -1551,29 +1581,29 @@
     "unitId": "IDY",
     "deviceKey": "3pwu4tc3qk2s",
     "basin": "nilwala",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 6.1342,
-      "longitude": 80.5211
+      "latitude": 6.1452,
+      "longitude": 80.4148
     },
     "district": "Matara",
     "province": "Southern",
     "i18n": {
-      "en": "Bangama Bridge, Sri Lanka",
-      "si": "Bangama Bridge, ශ්‍රී ලංකාව",
-      "ta": "Bangama Bridge, இலங்கை",
-      "river_en": "Bangama Bridge",
-      "river_si": "Bangama Bridge",
-      "river_ta": "Bangama Bridge",
+      "en": "Nilwala Ganga — Bangama Bridge, Sri Lanka",
+      "si": "නිල්වලා ගඟ — බංගම පාලම, ශ්‍රී ලංකාව",
+      "ta": "நில்வலா கங்கை — பங்கம பாலம், இலங்கை",
+      "river_en": "Nilwala Ganga",
+      "river_si": "නිල්වලා ගඟ",
+      "river_ta": "நில்வலா கங்கை",
       "station_en": "Bangama Bridge",
-      "station_si": "Bangama Bridge",
-      "station_ta": "Bangama Bridge"
+      "station_si": "බංගම පාලම",
+      "station_ta": "பங்கம பாலம்",
+      "basin_en": "Nilwala Ganga Basin",
+      "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
+      "basin_ta": "நில்வலா கங்கை படுகை"
     }
   },
   "Bangama Bridge": {
@@ -1582,29 +1612,29 @@
     "unitId": "IDY",
     "deviceKey": "3pwu4tc3qk2s",
     "basin": "nilwala",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 6.1342,
-      "longitude": 80.5211
+      "latitude": 6.1452,
+      "longitude": 80.4148
     },
     "district": "Matara",
     "province": "Southern",
     "i18n": {
-      "en": "Bangama Bridge, Sri Lanka",
-      "si": "Bangama Bridge, ශ්‍රී ලංකාව",
-      "ta": "Bangama Bridge, இலங்கை",
-      "river_en": "Bangama Bridge",
-      "river_si": "Bangama Bridge",
-      "river_ta": "Bangama Bridge",
+      "en": "Nilwala Ganga — Bangama Bridge, Sri Lanka",
+      "si": "නිල්වලා ගඟ — බංගම පාලම, ශ්‍රී ලංකාව",
+      "ta": "நில்வலா கங்கை — பங்கம பாலம், இலங்கை",
+      "river_en": "Nilwala Ganga",
+      "river_si": "නිල්වලා ගඟ",
+      "river_ta": "நில்வலா கங்கை",
       "station_en": "Bangama Bridge",
-      "station_si": "Bangama Bridge",
-      "station_ta": "Bangama Bridge"
+      "station_si": "බංගම පාලම",
+      "station_ta": "பங்கம பாலம்",
+      "basin_en": "Nilwala Ganga Basin",
+      "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
+      "basin_ta": "நில்வலா கங்கை படுகை"
     }
   },
   "1j5z9k1s0f0g": {
@@ -1613,13 +1643,10 @@
     "unitId": "IDZ",
     "deviceKey": "1j5z9k1s0f0g",
     "basin": "nilwala",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
       "latitude": 6.0718,
       "longitude": 80.5482
@@ -1627,15 +1654,18 @@
     "district": "Matara",
     "province": "Southern",
     "i18n": {
-      "en": "Polothugama Bridge, Sri Lanka",
-      "si": "Polothugama Bridge, ශ්‍රී ලංකාව",
-      "ta": "Polothugama Bridge, இலங்கை",
-      "river_en": "Polothugama Bridge",
-      "river_si": "Polothugama Bridge",
-      "river_ta": "Polothugama Bridge",
+      "en": "Nilwala Ganga — Polothugama Bridge, Sri Lanka",
+      "si": "නිල්වලා ගඟ — පොලොතුගම පාලම, ශ්‍රී ලංකාව",
+      "ta": "நில்வலா கங்கை — பொலொத்துகம பாலம், இலங்கை",
+      "river_en": "Nilwala Ganga",
+      "river_si": "නිල්වලා ගඟ",
+      "river_ta": "நில்வலா கங்கை",
       "station_en": "Polothugama Bridge",
-      "station_si": "Polothugama Bridge",
-      "station_ta": "Polothugama Bridge"
+      "station_si": "පොලොතුගම පාලම",
+      "station_ta": "பொலொத்துகம பாலம்",
+      "basin_en": "Nilwala Ganga Basin",
+      "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
+      "basin_ta": "நில்வலா கங்கை படுகை"
     }
   },
   "Polothugama Bridge": {
@@ -1644,13 +1674,10 @@
     "unitId": "IDZ",
     "deviceKey": "1j5z9k1s0f0g",
     "basin": "nilwala",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
       "latitude": 6.0718,
       "longitude": 80.5482
@@ -1658,15 +1685,18 @@
     "district": "Matara",
     "province": "Southern",
     "i18n": {
-      "en": "Polothugama Bridge, Sri Lanka",
-      "si": "Polothugama Bridge, ශ්‍රී ලංකාව",
-      "ta": "Polothugama Bridge, இலங்கை",
-      "river_en": "Polothugama Bridge",
-      "river_si": "Polothugama Bridge",
-      "river_ta": "Polothugama Bridge",
+      "en": "Nilwala Ganga — Polothugama Bridge, Sri Lanka",
+      "si": "නිල්වලා ගඟ — පොලොතුගම පාලම, ශ්‍රී ලංකාව",
+      "ta": "நில்வலா கங்கை — பொலொத்துகம பாலம், இலங்கை",
+      "river_en": "Nilwala Ganga",
+      "river_si": "නිල්වලා ගඟ",
+      "river_ta": "நில்வலா கங்கை",
       "station_en": "Polothugama Bridge",
-      "station_si": "Polothugama Bridge",
-      "station_ta": "Polothugama Bridge"
+      "station_si": "පොලොතුගම පාලම",
+      "station_ta": "பொலொத்துகம பாலம்",
+      "basin_en": "Nilwala Ganga Basin",
+      "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
+      "basin_ta": "நில்வலா கங்கை படுகை"
     }
   },
   "4tfs2kfjrpc0": {
@@ -1675,29 +1705,29 @@
     "unitId": "IEX",
     "deviceKey": "4tfs2kfjrpc0",
     "basin": "nilwala",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 6.1089,
-      "longitude": 80.5714
+      "latitude": 6.176,
+      "longitude": 80.4712
     },
     "district": "Matara",
     "province": "Southern",
     "i18n": {
-      "en": "Hulandawa Bridge, Sri Lanka",
-      "si": "Hulandawa Bridge, ශ්‍රී ලංකාව",
-      "ta": "Hulandawa Bridge, இலங்கை",
-      "river_en": "Hulandawa Bridge",
-      "river_si": "Hulandawa Bridge",
-      "river_ta": "Hulandawa Bridge",
+      "en": "Hulandawa Ela — Hulandawa Bridge, Sri Lanka",
+      "si": "හුලන්දාව ඇල — හුලන්දාව පාලම, ශ්‍රී ලංකාව",
+      "ta": "ஹுலந்தாவ எல — ஹுலந்தாவ பாலம், இலங்கை",
+      "river_en": "Hulandawa Ela",
+      "river_si": "හුලන්දාව ඇල",
+      "river_ta": "ஹுலந்தாவ எல",
       "station_en": "Hulandawa Bridge",
-      "station_si": "Hulandawa Bridge",
-      "station_ta": "Hulandawa Bridge"
+      "station_si": "හුලන්දාව පාලම",
+      "station_ta": "ஹுலந்தாவ பாலம்",
+      "basin_en": "Nilwala Ganga Basin",
+      "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
+      "basin_ta": "நில்வலா கங்கை படுகை"
     }
   },
   "Hulandawa Bridge": {
@@ -1706,29 +1736,29 @@
     "unitId": "IEX",
     "deviceKey": "4tfs2kfjrpc0",
     "basin": "nilwala",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 6.1089,
-      "longitude": 80.5714
+      "latitude": 6.176,
+      "longitude": 80.4712
     },
     "district": "Matara",
     "province": "Southern",
     "i18n": {
-      "en": "Hulandawa Bridge, Sri Lanka",
-      "si": "Hulandawa Bridge, ශ්‍රී ලංකාව",
-      "ta": "Hulandawa Bridge, இலங்கை",
-      "river_en": "Hulandawa Bridge",
-      "river_si": "Hulandawa Bridge",
-      "river_ta": "Hulandawa Bridge",
+      "en": "Hulandawa Ela — Hulandawa Bridge, Sri Lanka",
+      "si": "හුලන්දාව ඇල — හුලන්දාව පාලම, ශ්‍රී ලංකාව",
+      "ta": "ஹுலந்தாவ எல — ஹுலந்தாவ பாலம், இலங்கை",
+      "river_en": "Hulandawa Ela",
+      "river_si": "හුලන්දාව ඇල",
+      "river_ta": "ஹுலந்தாவ எல",
       "station_en": "Hulandawa Bridge",
-      "station_si": "Hulandawa Bridge",
-      "station_ta": "Hulandawa Bridge"
+      "station_si": "හුලන්දාව පාලම",
+      "station_ta": "ஹுலந்தாவ பாலம்",
+      "basin_en": "Nilwala Ganga Basin",
+      "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
+      "basin_ta": "நில்வலா கங்கை படுகை"
     }
   },
   "i37lz6443qg": {
@@ -1737,29 +1767,29 @@
     "unitId": "IFL",
     "deviceKey": "i37lz6443qg",
     "basin": "nilwala",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.92,
-      "longitude": 81.52000000000001
+      "latitude": 6.2102,
+      "longitude": 80.6329
     },
-    "district": "Nilwala",
-    "province": "Sri Lanka",
+    "district": "Hambantota",
+    "province": "Southern",
     "i18n": {
-      "en": "Kirama Tank Warapitiya, Sri Lanka",
-      "si": "Kirama Tank Warapitiya, ශ්‍රී ලංකාව",
-      "ta": "Kirama Tank Warapitiya, இலங்கை",
-      "river_en": "Kirama Tank Warapitiya",
-      "river_si": "Kirama Tank Warapitiya",
-      "river_ta": "Kirama Tank Warapitiya",
-      "station_en": "Kirama Tank Warapitiya",
-      "station_si": "Kirama Tank Warapitiya",
-      "station_ta": "Kirama Tank Warapitiya"
+      "en": "Kirama Tank — Warapitiya, Sri Lanka",
+      "si": "කිරම වැව — වරාපිටිය, ශ්‍රී ලංකාව",
+      "ta": "கிரம குளம் — வரப்பிட்டிய, இலங்கை",
+      "river_en": "Kirama Oya",
+      "river_si": "කිරම ඔය",
+      "river_ta": "கிரம ஓயா",
+      "station_en": "Kirama Tank (Warapitiya)",
+      "station_si": "කිරම වැව (වරාපිටිය)",
+      "station_ta": "கிரம குளம்",
+      "basin_en": "Nilwala Ganga Basin",
+      "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
+      "basin_ta": "நில்வலா கங்கை படுகை"
     }
   },
   "Kirama Tank Warapitiya": {
@@ -1768,29 +1798,29 @@
     "unitId": "IFL",
     "deviceKey": "i37lz6443qg",
     "basin": "nilwala",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.92,
-      "longitude": 81.52000000000001
+      "latitude": 6.2102,
+      "longitude": 80.6329
     },
-    "district": "Nilwala",
-    "province": "Sri Lanka",
+    "district": "Hambantota",
+    "province": "Southern",
     "i18n": {
-      "en": "Kirama Tank Warapitiya, Sri Lanka",
-      "si": "Kirama Tank Warapitiya, ශ්‍රී ලංකාව",
-      "ta": "Kirama Tank Warapitiya, இலங்கை",
-      "river_en": "Kirama Tank Warapitiya",
-      "river_si": "Kirama Tank Warapitiya",
-      "river_ta": "Kirama Tank Warapitiya",
-      "station_en": "Kirama Tank Warapitiya",
-      "station_si": "Kirama Tank Warapitiya",
-      "station_ta": "Kirama Tank Warapitiya"
+      "en": "Kirama Tank — Warapitiya, Sri Lanka",
+      "si": "කිරම වැව — වරාපිටිය, ශ්‍රී ලංකාව",
+      "ta": "கிரம குளம் — வரப்பிட்டிய, இலங்கை",
+      "river_en": "Kirama Oya",
+      "river_si": "කිරම ඔය",
+      "river_ta": "கிரம ஓயா",
+      "station_en": "Kirama Tank (Warapitiya)",
+      "station_si": "කිරම වැව (වරාපිටිය)",
+      "station_ta": "கிரம குளம்",
+      "basin_en": "Nilwala Ganga Basin",
+      "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
+      "basin_ta": "நில்வலா கங்கை படுகை"
     }
   },
   "6rxlmp8lutwc": {
@@ -1799,29 +1829,29 @@
     "unitId": "IFM",
     "deviceKey": "6rxlmp8lutwc",
     "basin": "nilwala",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.96,
-      "longitude": 81.56
+      "latitude": 6.1917,
+      "longitude": 80.643
     },
-    "district": "Nilwala",
-    "province": "Sri Lanka",
+    "district": "Hambantota",
+    "province": "Southern",
     "i18n": {
       "en": "Kekiriobada Reservoir, Sri Lanka",
-      "si": "Kekiriobada Reservoir, ශ්‍රී ලංකාව",
-      "ta": "Kekiriobada Reservoir, இலங்கை",
-      "river_en": "Kekiriobada Reservoir",
-      "river_si": "Kekiriobada Reservoir",
-      "river_ta": "Kekiriobada Reservoir",
+      "si": "කැකිරිඕබඩ ජලාශය, ශ්‍රී ලංකාව",
+      "ta": "கெக்கிரிஓபட நீர்த்தேக்கம், இலங்கை",
+      "river_en": "Kirama Oya",
+      "river_si": "කිරම ඔය",
+      "river_ta": "கிரம ஓயா",
       "station_en": "Kekiriobada Reservoir",
-      "station_si": "Kekiriobada Reservoir",
-      "station_ta": "Kekiriobada Reservoir"
+      "station_si": "කැකිරිඕබඩ ජලාශය",
+      "station_ta": "கெக்கிரிஓபட நீர்த்தேக்கம்",
+      "basin_en": "Nilwala Ganga Basin",
+      "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
+      "basin_ta": "நில்வலா கங்கை படுகை"
     }
   },
   "Kekiriobada Reservoir": {
@@ -1830,29 +1860,29 @@
     "unitId": "IFM",
     "deviceKey": "6rxlmp8lutwc",
     "basin": "nilwala",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.96,
-      "longitude": 81.56
+      "latitude": 6.1917,
+      "longitude": 80.643
     },
-    "district": "Nilwala",
-    "province": "Sri Lanka",
+    "district": "Hambantota",
+    "province": "Southern",
     "i18n": {
       "en": "Kekiriobada Reservoir, Sri Lanka",
-      "si": "Kekiriobada Reservoir, ශ්‍රී ලංකාව",
-      "ta": "Kekiriobada Reservoir, இலங்கை",
-      "river_en": "Kekiriobada Reservoir",
-      "river_si": "Kekiriobada Reservoir",
-      "river_ta": "Kekiriobada Reservoir",
+      "si": "කැකිරිඕබඩ ජලාශය, ශ්‍රී ලංකාව",
+      "ta": "கெக்கிரிஓபட நீர்த்தேக்கம், இலங்கை",
+      "river_en": "Kirama Oya",
+      "river_si": "කිරම ඔය",
+      "river_ta": "கிரம ஓயா",
       "station_en": "Kekiriobada Reservoir",
-      "station_si": "Kekiriobada Reservoir",
-      "station_ta": "Kekiriobada Reservoir"
+      "station_si": "කැකිරිඕබඩ ජලාශය",
+      "station_ta": "கெக்கிரிஓபட நீர்த்தேக்கம்",
+      "basin_en": "Nilwala Ganga Basin",
+      "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
+      "basin_ta": "நில்வலா கங்கை படுகை"
     }
   },
   "2tb2fa5jupmo": {
@@ -1861,29 +1891,29 @@
     "unitId": "IEG",
     "deviceKey": "2tb2fa5jupmo",
     "basin": "galoya",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.0,
-      "longitude": 81.60000000000001
+      "latitude": 7.2333,
+      "longitude": 81.5667
     },
-    "district": "Galoya",
-    "province": "Sri Lanka",
+    "district": "Ampara",
+    "province": "Eastern",
     "i18n": {
-      "en": "Wawinna Bridge, Sri Lanka",
-      "si": "Wawinna Bridge, ශ්‍රී ලංකාව",
-      "ta": "Wawinna Bridge, இலங்கை",
-      "river_en": "Wawinna Bridge",
-      "river_si": "Wawinna Bridge",
-      "river_ta": "Wawinna Bridge",
+      "en": "Gal Oya — Wawinna Bridge, Sri Lanka",
+      "si": "ගල්ඔය — වැවින්න පාලම, ශ්‍රී ලංකාව",
+      "ta": "கல்ஓயா — வெவின பாலம், இலங்கை",
+      "river_en": "Gal Oya",
+      "river_si": "ගල්ඔය",
+      "river_ta": "கல்ஓயா",
       "station_en": "Wawinna Bridge",
-      "station_si": "Wawinna Bridge",
-      "station_ta": "Wawinna Bridge"
+      "station_si": "වැවින්න පාලම",
+      "station_ta": "வெவின பாலம்",
+      "basin_en": "Gal Oya Basin",
+      "basin_si": "ගල්ඔය ද්‍රෝණිය",
+      "basin_ta": "கல்ஓயா படுகை"
     }
   },
   "Wawinna Bridge": {
@@ -1892,29 +1922,29 @@
     "unitId": "IEG",
     "deviceKey": "2tb2fa5jupmo",
     "basin": "galoya",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.0,
-      "longitude": 81.60000000000001
+      "latitude": 7.2333,
+      "longitude": 81.5667
     },
-    "district": "Galoya",
-    "province": "Sri Lanka",
+    "district": "Ampara",
+    "province": "Eastern",
     "i18n": {
-      "en": "Wawinna Bridge, Sri Lanka",
-      "si": "Wawinna Bridge, ශ්‍රී ලංකාව",
-      "ta": "Wawinna Bridge, இலங்கை",
-      "river_en": "Wawinna Bridge",
-      "river_si": "Wawinna Bridge",
-      "river_ta": "Wawinna Bridge",
+      "en": "Gal Oya — Wawinna Bridge, Sri Lanka",
+      "si": "ගල්ඔය — වැවින්න පාලම, ශ්‍රී ලංකාව",
+      "ta": "கல்ஓயா — வெவின பாலம், இலங்கை",
+      "river_en": "Gal Oya",
+      "river_si": "ගල්ඔය",
+      "river_ta": "கல்ஓயா",
       "station_en": "Wawinna Bridge",
-      "station_si": "Wawinna Bridge",
-      "station_ta": "Wawinna Bridge"
+      "station_si": "වැවින්න පාලම",
+      "station_ta": "வெவின பாலம்",
+      "basin_en": "Gal Oya Basin",
+      "basin_si": "ගල්ඔය ද්‍රෝණිය",
+      "basin_ta": "கல்ஓயா படுகை"
     }
   },
   "5cfzv6bus5s8": {
@@ -1923,29 +1953,29 @@
     "unitId": "IEH",
     "deviceKey": "5cfzv6bus5s8",
     "basin": "galoya",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.04,
-      "longitude": 81.64
+      "latitude": 7.295,
+      "longitude": 81.695
     },
-    "district": "Galoya",
-    "province": "Sri Lanka",
+    "district": "Ampara",
+    "province": "Eastern",
     "i18n": {
-      "en": "Gal Oya Bridge, Sri Lanka",
-      "si": "Gal Oya Bridge, ශ්‍රී ලංකාව",
-      "ta": "Gal Oya Bridge, இலங்கை",
-      "river_en": "Gal Oya Bridge",
-      "river_si": "Gal Oya Bridge",
-      "river_ta": "Gal Oya Bridge",
+      "en": "Gal Oya — Gal Oya Bridge, Sri Lanka",
+      "si": "ගල්ඔය — ගල්ඔය පාලම, ශ්‍රී ලංකාව",
+      "ta": "கல்ஓயா — கல்ஓயா பாலம், இலங்கை",
+      "river_en": "Gal Oya",
+      "river_si": "ගල්ඔය",
+      "river_ta": "கல்ஓயா",
       "station_en": "Gal Oya Bridge",
-      "station_si": "Gal Oya Bridge",
-      "station_ta": "Gal Oya Bridge"
+      "station_si": "ගල්ඔය පාලම",
+      "station_ta": "கல்ஓயா பாலம்",
+      "basin_en": "Gal Oya Basin",
+      "basin_si": "ගල්ඔය ද්‍රෝණිය",
+      "basin_ta": "கல்ஓயா படுகை"
     }
   },
   "Gal Oya Bridge": {
@@ -1954,29 +1984,29 @@
     "unitId": "IEH",
     "deviceKey": "5cfzv6bus5s8",
     "basin": "galoya",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.04,
-      "longitude": 81.64
+      "latitude": 7.295,
+      "longitude": 81.695
     },
-    "district": "Galoya",
-    "province": "Sri Lanka",
+    "district": "Ampara",
+    "province": "Eastern",
     "i18n": {
-      "en": "Gal Oya Bridge, Sri Lanka",
-      "si": "Gal Oya Bridge, ශ්‍රී ලංකාව",
-      "ta": "Gal Oya Bridge, இலங்கை",
-      "river_en": "Gal Oya Bridge",
-      "river_si": "Gal Oya Bridge",
-      "river_ta": "Gal Oya Bridge",
+      "en": "Gal Oya — Gal Oya Bridge, Sri Lanka",
+      "si": "ගල්ඔය — ගල්ඔය පාලම, ශ්‍රී ලංකාව",
+      "ta": "கல்ஓயா — கல்ஓயா பாலம், இலங்கை",
+      "river_en": "Gal Oya",
+      "river_si": "ගල්ඔය",
+      "river_ta": "கல்ஓயா",
       "station_en": "Gal Oya Bridge",
-      "station_si": "Gal Oya Bridge",
-      "station_ta": "Gal Oya Bridge"
+      "station_si": "ගල්ඔය පාලම",
+      "station_ta": "கல்ஓயா பாலம்",
+      "basin_en": "Gal Oya Basin",
+      "basin_si": "ගල්ඔය ද්‍රෝණිය",
+      "basin_ta": "கல்ஓயா படுகை"
     }
   },
   "4lr2qrunqdk4": {
@@ -1985,29 +2015,29 @@
     "unitId": "IEI",
     "deviceKey": "4lr2qrunqdk4",
     "basin": "galoya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.08,
-      "longitude": 81.68
+      "latitude": 7.26,
+      "longitude": 81.745
     },
-    "district": "Galoya",
-    "province": "Sri Lanka",
+    "district": "Ampara",
+    "province": "Eastern",
     "i18n": {
-      "en": "Waripathanchena Bridge, Sri Lanka",
-      "si": "Waripathanchena Bridge, ශ්‍රී ලංකාව",
-      "ta": "Waripathanchena Bridge, இலங்கை",
-      "river_en": "Waripathanchena Bridge",
-      "river_si": "Waripathanchena Bridge",
-      "river_ta": "Waripathanchena Bridge",
+      "en": "Gal Oya — Waripathanchena Bridge, Sri Lanka",
+      "si": "ගල්ඔය — වාරිපතන්චේන පාලම, ශ්‍රී ලංකාව",
+      "ta": "கல்ஓயா — வாரிபத்தன்சேனை பாலம், இலங்கை",
+      "river_en": "Gal Oya",
+      "river_si": "ගල්ඔය",
+      "river_ta": "கல்ஓயா",
       "station_en": "Waripathanchena Bridge",
-      "station_si": "Waripathanchena Bridge",
-      "station_ta": "Waripathanchena Bridge"
+      "station_si": "වාරිපතන්චේන පාලම",
+      "station_ta": "வாரிபத்தன்சேனை பாலம்",
+      "basin_en": "Gal Oya Basin",
+      "basin_si": "ගල්ඔය ද්‍රෝණිය",
+      "basin_ta": "கல்ஓயா படுகை"
     }
   },
   "Waripathanchena Bridge": {
@@ -2016,29 +2046,29 @@
     "unitId": "IEI",
     "deviceKey": "4lr2qrunqdk4",
     "basin": "galoya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.08,
-      "longitude": 81.68
+      "latitude": 7.26,
+      "longitude": 81.745
     },
-    "district": "Galoya",
-    "province": "Sri Lanka",
+    "district": "Ampara",
+    "province": "Eastern",
     "i18n": {
-      "en": "Waripathanchena Bridge, Sri Lanka",
-      "si": "Waripathanchena Bridge, ශ්‍රී ලංකාව",
-      "ta": "Waripathanchena Bridge, இலங்கை",
-      "river_en": "Waripathanchena Bridge",
-      "river_si": "Waripathanchena Bridge",
-      "river_ta": "Waripathanchena Bridge",
+      "en": "Gal Oya — Waripathanchena Bridge, Sri Lanka",
+      "si": "ගල්ඔය — වාරිපතන්චේන පාලම, ශ්‍රී ලංකාව",
+      "ta": "கல்ஓயா — வாரிபத்தன்சேனை பாலம், இலங்கை",
+      "river_en": "Gal Oya",
+      "river_si": "ගල්ඔය",
+      "river_ta": "கல்ஓயா",
       "station_en": "Waripathanchena Bridge",
-      "station_si": "Waripathanchena Bridge",
-      "station_ta": "Waripathanchena Bridge"
+      "station_si": "වාරිපතන්චේන පාලම",
+      "station_ta": "வாரிபத்தன்சேனை பாலம்",
+      "basin_en": "Gal Oya Basin",
+      "basin_si": "ගල්ඔය ද්‍රෝණිය",
+      "basin_ta": "கல்ஓயா படுகை"
     }
   },
   "1ftm7vz3oyxw": {
@@ -2047,29 +2077,34 @@
     "unitId": "IB3",
     "deviceKey": "1ftm7vz3oyxw",
     "basin": "yan_oya",
+    "isTributary": true,
     "maxLevel": 10,
+    "hasOfficialThresholds": true,
     "thresholds": {
-      "alert": 1,
-      "minor": 3,
-      "major": 4,
-      "critical": 7
+      "alert": 1.0,
+      "minor": 3.0,
+      "major": 4.0,
+      "critical": 7.0
     },
     "coordinates": {
-      "latitude": 8.12,
-      "longitude": 81.72
+      "latitude": 8.42,
+      "longitude": 80.87
     },
-    "district": "Yan_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Sellige Oya, Sri Lanka",
-      "si": "Sellige Oya, ශ්‍රී ලංකාව",
-      "ta": "Sellige Oya, இலங்கை",
+      "en": "Yan Oya — Sellige Oya, Sri Lanka",
+      "si": "සෙල්ලිගේ ඔය — යාන් ඔය ද්‍රෝණිය, ශ්‍රී ලංකාව",
+      "ta": "செல்லிகே ஓயா — யான் ஓயா படுகை, இலங்கை",
       "river_en": "Sellige Oya",
-      "river_si": "Sellige Oya",
-      "river_ta": "Sellige Oya",
-      "station_en": "Sellige Oya",
-      "station_si": "Sellige Oya",
-      "station_ta": "Sellige Oya"
+      "river_si": "සෙල්ලිගේ ඔය",
+      "river_ta": "செல்லிகே ஓயா",
+      "station_en": "Sellige Oya Station",
+      "station_si": "සෙල්ලිගේ ඔය",
+      "station_ta": "செல்லிகே ஓயா",
+      "basin_en": "Yan Oya Basin",
+      "basin_si": "යාන් ඔය ද්‍රෝණිය",
+      "basin_ta": "யான் ஓயா படுகை"
     }
   },
   "Sellige Oya": {
@@ -2078,29 +2113,34 @@
     "unitId": "IB3",
     "deviceKey": "1ftm7vz3oyxw",
     "basin": "yan_oya",
+    "isTributary": true,
     "maxLevel": 10,
+    "hasOfficialThresholds": true,
     "thresholds": {
-      "alert": 1,
-      "minor": 3,
-      "major": 4,
-      "critical": 7
+      "alert": 1.0,
+      "minor": 3.0,
+      "major": 4.0,
+      "critical": 7.0
     },
     "coordinates": {
-      "latitude": 8.12,
-      "longitude": 81.72
+      "latitude": 8.42,
+      "longitude": 80.87
     },
-    "district": "Yan_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Sellige Oya, Sri Lanka",
-      "si": "Sellige Oya, ශ්‍රී ලංකාව",
-      "ta": "Sellige Oya, இலங்கை",
+      "en": "Yan Oya — Sellige Oya, Sri Lanka",
+      "si": "සෙල්ලිගේ ඔය — යාන් ඔය ද්‍රෝණිය, ශ්‍රී ලංකාව",
+      "ta": "செல்லிகே ஓயா — யான் ஓயா படுகை, இலங்கை",
       "river_en": "Sellige Oya",
-      "river_si": "Sellige Oya",
-      "river_ta": "Sellige Oya",
-      "station_en": "Sellige Oya",
-      "station_si": "Sellige Oya",
-      "station_ta": "Sellige Oya"
+      "river_si": "සෙල්ලිගේ ඔය",
+      "river_ta": "செல்லிகே ஓயா",
+      "station_en": "Sellige Oya Station",
+      "station_si": "සෙල්ලිගේ ඔය",
+      "station_ta": "செல்லிகே ஓயா",
+      "basin_en": "Yan Oya Basin",
+      "basin_si": "යාන් ඔය ද්‍රෝණිය",
+      "basin_ta": "யான் ஓயா படுகை"
     }
   },
   "5sdawm2eys8w": {
@@ -2109,29 +2149,29 @@
     "unitId": "IE2",
     "deviceKey": "5sdawm2eys8w",
     "basin": "yan_oya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.16,
-      "longitude": 81.76
+      "latitude": 8.315,
+      "longitude": 80.79
     },
-    "district": "Yan_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Inginimitiya Spill, Sri Lanka",
-      "si": "Inginimitiya Spill, ශ්‍රී ලංකාව",
-      "ta": "Inginimitiya Spill, இலங்கை",
+      "en": "Inginimitiya Spill (Yan Oya Basin), Sri Lanka",
+      "si": "Inginimitiya Spill (යාන් ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Inginimitiya Spill (யான் ஓயா படுகை), இலங்கை",
       "river_en": "Inginimitiya Spill",
       "river_si": "Inginimitiya Spill",
       "river_ta": "Inginimitiya Spill",
       "station_en": "Inginimitiya Spill",
       "station_si": "Inginimitiya Spill",
-      "station_ta": "Inginimitiya Spill"
+      "station_ta": "Inginimitiya Spill",
+      "basin_en": "Yan Oya Basin",
+      "basin_si": "යාන් ඔය ද්‍රෝණිය",
+      "basin_ta": "யான் ஓயா படுகை"
     }
   },
   "Inginimitiya Spill": {
@@ -2140,29 +2180,29 @@
     "unitId": "IE2",
     "deviceKey": "5sdawm2eys8w",
     "basin": "yan_oya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.16,
-      "longitude": 81.76
+      "latitude": 8.315,
+      "longitude": 80.79
     },
-    "district": "Yan_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Inginimitiya Spill, Sri Lanka",
-      "si": "Inginimitiya Spill, ශ්‍රී ලංකාව",
-      "ta": "Inginimitiya Spill, இலங்கை",
+      "en": "Inginimitiya Spill (Yan Oya Basin), Sri Lanka",
+      "si": "Inginimitiya Spill (යාන් ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Inginimitiya Spill (யான் ஓயா படுகை), இலங்கை",
       "river_en": "Inginimitiya Spill",
       "river_si": "Inginimitiya Spill",
       "river_ta": "Inginimitiya Spill",
       "station_en": "Inginimitiya Spill",
       "station_si": "Inginimitiya Spill",
-      "station_ta": "Inginimitiya Spill"
+      "station_ta": "Inginimitiya Spill",
+      "basin_en": "Yan Oya Basin",
+      "basin_si": "යාන් ඔය ද්‍රෝණිය",
+      "basin_ta": "யான் ஓயா படுகை"
     }
   },
   "yb7lsez1640": {
@@ -2171,28 +2211,33 @@
     "unitId": "IB4",
     "deviceKey": "yb7lsez1640",
     "basin": "yan_oya",
+    "isTributary": false,
     "maxLevel": 8,
+    "hasOfficialThresholds": true,
     "thresholds": {
-      "alert": 2,
-      "minor": 4,
-      "critical": 6
+      "alert": 2.0,
+      "minor": 4.0,
+      "critical": 6.0
     },
     "coordinates": {
-      "latitude": 8.2,
-      "longitude": 81.80000000000001
+      "latitude": 8.35,
+      "longitude": 80.78
     },
-    "district": "Yan_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Ellepothana Anicut, Sri Lanka",
-      "si": "Ellepothana Anicut, ශ්‍රී ලංකාව",
-      "ta": "Ellepothana Anicut, இலங்கை",
-      "river_en": "Ellepothana Anicut",
-      "river_si": "Ellepothana Anicut",
-      "river_ta": "Ellepothana Anicut",
+      "en": "Yan Oya — Ellepothana Anicut, Sri Lanka",
+      "si": "යාන් ඔය — ඇල්ලේපොතාන අමුණ, ශ්‍රී ලංකාව",
+      "ta": "யான் ஓயா — எல்லெபொத்தான அணைக்கட்டு, இலங்கை",
+      "river_en": "Yan Oya",
+      "river_si": "යාන් ඔය",
+      "river_ta": "யான் ஓயா",
       "station_en": "Ellepothana Anicut",
-      "station_si": "Ellepothana Anicut",
-      "station_ta": "Ellepothana Anicut"
+      "station_si": "ඇල්ලේපොතාන අමුණ",
+      "station_ta": "எல்லெபொத்தான அணைக்கட்டு",
+      "basin_en": "Yan Oya Basin",
+      "basin_si": "යාන් ඔය ද්‍රෝණිය",
+      "basin_ta": "யான் ஓயா படுகை"
     }
   },
   "Ellepothana Anicut": {
@@ -2201,28 +2246,33 @@
     "unitId": "IB4",
     "deviceKey": "yb7lsez1640",
     "basin": "yan_oya",
+    "isTributary": false,
     "maxLevel": 8,
+    "hasOfficialThresholds": true,
     "thresholds": {
-      "alert": 2,
-      "minor": 4,
-      "critical": 6
+      "alert": 2.0,
+      "minor": 4.0,
+      "critical": 6.0
     },
     "coordinates": {
-      "latitude": 8.2,
-      "longitude": 81.80000000000001
+      "latitude": 8.35,
+      "longitude": 80.78
     },
-    "district": "Yan_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Ellepothana Anicut, Sri Lanka",
-      "si": "Ellepothana Anicut, ශ්‍රී ලංකාව",
-      "ta": "Ellepothana Anicut, இலங்கை",
-      "river_en": "Ellepothana Anicut",
-      "river_si": "Ellepothana Anicut",
-      "river_ta": "Ellepothana Anicut",
+      "en": "Yan Oya — Ellepothana Anicut, Sri Lanka",
+      "si": "යාන් ඔය — ඇල්ලේපොතාන අමුණ, ශ්‍රී ලංකාව",
+      "ta": "யான் ஓயா — எல்லெபொத்தான அணைக்கட்டு, இலங்கை",
+      "river_en": "Yan Oya",
+      "river_si": "යාන් ඔය",
+      "river_ta": "யான் ஓயா",
       "station_en": "Ellepothana Anicut",
-      "station_si": "Ellepothana Anicut",
-      "station_ta": "Ellepothana Anicut"
+      "station_si": "ඇල්ලේපොතාන අමුණ",
+      "station_ta": "எல்லெபொத்தான அணைக்கட்டு",
+      "basin_en": "Yan Oya Basin",
+      "basin_si": "යාන් ඔය ද්‍රෝණිය",
+      "basin_ta": "யான் ஓயா படுகை"
     }
   },
   "44xbq20gmb6s": {
@@ -2231,29 +2281,29 @@
     "unitId": "IB1",
     "deviceKey": "44xbq20gmb6s",
     "basin": "yan_oya",
+    "isTributary": true,
     "maxLevel": 22,
-    "thresholds": {
-      "alert": 9.9,
-      "minor": 14.3,
-      "major": 18.7,
-      "critical": 20.9
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.24,
-      "longitude": 81.84
+      "latitude": 8.033,
+      "longitude": 80.75
     },
-    "district": "Yan_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Habarana Wewa - Spill Canal, Sri Lanka",
-      "si": "Habarana Wewa - Spill Canal, ශ්‍රී ලංකාව",
-      "ta": "Habarana Wewa - Spill Canal, இலங்கை",
+      "en": "Habarana Wewa - Spill Canal (Yan Oya Basin), Sri Lanka",
+      "si": "Habarana Wewa - Spill Canal (යාන් ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Habarana Wewa - Spill Canal (யான் ஓயா படுகை), இலங்கை",
       "river_en": "Habarana Wewa - Spill Canal",
       "river_si": "Habarana Wewa - Spill Canal",
       "river_ta": "Habarana Wewa - Spill Canal",
       "station_en": "Habarana Wewa - Spill Canal",
       "station_si": "Habarana Wewa - Spill Canal",
-      "station_ta": "Habarana Wewa - Spill Canal"
+      "station_ta": "Habarana Wewa - Spill Canal",
+      "basin_en": "Yan Oya Basin",
+      "basin_si": "යාන් ඔය ද්‍රෝණිය",
+      "basin_ta": "யான் ஓயா படுகை"
     }
   },
   "Habarana Wewa - Spill Canal": {
@@ -2262,29 +2312,29 @@
     "unitId": "IB1",
     "deviceKey": "44xbq20gmb6s",
     "basin": "yan_oya",
+    "isTributary": true,
     "maxLevel": 22,
-    "thresholds": {
-      "alert": 9.9,
-      "minor": 14.3,
-      "major": 18.7,
-      "critical": 20.9
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.24,
-      "longitude": 81.84
+      "latitude": 8.033,
+      "longitude": 80.75
     },
-    "district": "Yan_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Habarana Wewa - Spill Canal, Sri Lanka",
-      "si": "Habarana Wewa - Spill Canal, ශ්‍රී ලංකාව",
-      "ta": "Habarana Wewa - Spill Canal, இலங்கை",
+      "en": "Habarana Wewa - Spill Canal (Yan Oya Basin), Sri Lanka",
+      "si": "Habarana Wewa - Spill Canal (යාන් ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Habarana Wewa - Spill Canal (யான் ஓயா படுகை), இலங்கை",
       "river_en": "Habarana Wewa - Spill Canal",
       "river_si": "Habarana Wewa - Spill Canal",
       "river_ta": "Habarana Wewa - Spill Canal",
       "station_en": "Habarana Wewa - Spill Canal",
       "station_si": "Habarana Wewa - Spill Canal",
-      "station_ta": "Habarana Wewa - Spill Canal"
+      "station_ta": "Habarana Wewa - Spill Canal",
+      "basin_en": "Yan Oya Basin",
+      "basin_si": "යාන් ඔය ද්‍රෝණිය",
+      "basin_ta": "யான் ஓயா படுகை"
     }
   },
   "4708j8ynvpk4": {
@@ -2293,29 +2343,29 @@
     "unitId": "IB6",
     "deviceKey": "4708j8ynvpk4",
     "basin": "yan_oya",
+    "isTributary": true,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.28,
-      "longitude": 81.88000000000001
+      "latitude": 8.216,
+      "longitude": 80.716
     },
-    "district": "Yan_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Hurulu Wewa Spill Canal - Girigori's Bridge, Sri Lanka",
-      "si": "Hurulu Wewa Spill Canal - Girigori's Bridge, ශ්‍රී ලංකාව",
-      "ta": "Hurulu Wewa Spill Canal - Girigori's Bridge, இலங்கை",
+      "en": "Hurulu Wewa Spill Canal - Girigori's Bridge (Yan Oya Basin), Sri Lanka",
+      "si": "Hurulu Wewa Spill Canal - Girigori's Bridge (යාන් ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Hurulu Wewa Spill Canal - Girigori's Bridge (யான் ஓயா படுகை), இலங்கை",
       "river_en": "Hurulu Wewa Spill Canal - Girigori's Bridge",
       "river_si": "Hurulu Wewa Spill Canal - Girigori's Bridge",
       "river_ta": "Hurulu Wewa Spill Canal - Girigori's Bridge",
       "station_en": "Hurulu Wewa Spill Canal - Girigori's Bridge",
       "station_si": "Hurulu Wewa Spill Canal - Girigori's Bridge",
-      "station_ta": "Hurulu Wewa Spill Canal - Girigori's Bridge"
+      "station_ta": "Hurulu Wewa Spill Canal - Girigori's Bridge",
+      "basin_en": "Yan Oya Basin",
+      "basin_si": "යාන් ඔය ද්‍රෝණිය",
+      "basin_ta": "யான் ஓயா படுகை"
     }
   },
   "Hurulu Wewa Spill Canal - Girigori's Bridge": {
@@ -2324,29 +2374,29 @@
     "unitId": "IB6",
     "deviceKey": "4708j8ynvpk4",
     "basin": "yan_oya",
+    "isTributary": true,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.28,
-      "longitude": 81.88000000000001
+      "latitude": 8.216,
+      "longitude": 80.716
     },
-    "district": "Yan_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Hurulu Wewa Spill Canal - Girigori's Bridge, Sri Lanka",
-      "si": "Hurulu Wewa Spill Canal - Girigori's Bridge, ශ්‍රී ලංකාව",
-      "ta": "Hurulu Wewa Spill Canal - Girigori's Bridge, இலங்கை",
+      "en": "Hurulu Wewa Spill Canal - Girigori's Bridge (Yan Oya Basin), Sri Lanka",
+      "si": "Hurulu Wewa Spill Canal - Girigori's Bridge (යාන් ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Hurulu Wewa Spill Canal - Girigori's Bridge (யான் ஓயா படுகை), இலங்கை",
       "river_en": "Hurulu Wewa Spill Canal - Girigori's Bridge",
       "river_si": "Hurulu Wewa Spill Canal - Girigori's Bridge",
       "river_ta": "Hurulu Wewa Spill Canal - Girigori's Bridge",
       "station_en": "Hurulu Wewa Spill Canal - Girigori's Bridge",
       "station_si": "Hurulu Wewa Spill Canal - Girigori's Bridge",
-      "station_ta": "Hurulu Wewa Spill Canal - Girigori's Bridge"
+      "station_ta": "Hurulu Wewa Spill Canal - Girigori's Bridge",
+      "basin_en": "Yan Oya Basin",
+      "basin_si": "යාන් ඔය ද්‍රෝණිය",
+      "basin_ta": "யான் ஓயா படுகை"
     }
   },
   "g439qrwbsog": {
@@ -2355,29 +2405,29 @@
     "unitId": "IB5",
     "deviceKey": "g439qrwbsog",
     "basin": "yan_oya",
+    "isTributary": true,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.32,
-      "longitude": 81.92
+      "latitude": 8.295,
+      "longitude": 80.755
     },
-    "district": "Yan_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Ilukwewa Anicut, Sri Lanka",
-      "si": "Ilukwewa Anicut, ශ්‍රී ලංකාව",
-      "ta": "Ilukwewa Anicut, இலங்கை",
+      "en": "Ilukwewa Anicut (Yan Oya Basin), Sri Lanka",
+      "si": "Ilukwewa Anicut (යාන් ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Ilukwewa Anicut (யான் ஓயா படுகை), இலங்கை",
       "river_en": "Ilukwewa Anicut",
       "river_si": "Ilukwewa Anicut",
       "river_ta": "Ilukwewa Anicut",
       "station_en": "Ilukwewa Anicut",
       "station_si": "Ilukwewa Anicut",
-      "station_ta": "Ilukwewa Anicut"
+      "station_ta": "Ilukwewa Anicut",
+      "basin_en": "Yan Oya Basin",
+      "basin_si": "යාන් ඔය ද්‍රෝණිය",
+      "basin_ta": "யான் ஓயா படுகை"
     }
   },
   "Ilukwewa Anicut": {
@@ -2386,29 +2436,29 @@
     "unitId": "IB5",
     "deviceKey": "g439qrwbsog",
     "basin": "yan_oya",
+    "isTributary": true,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.32,
-      "longitude": 81.92
+      "latitude": 8.295,
+      "longitude": 80.755
     },
-    "district": "Yan_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Ilukwewa Anicut, Sri Lanka",
-      "si": "Ilukwewa Anicut, ශ්‍රී ලංකාව",
-      "ta": "Ilukwewa Anicut, இலங்கை",
+      "en": "Ilukwewa Anicut (Yan Oya Basin), Sri Lanka",
+      "si": "Ilukwewa Anicut (යාන් ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Ilukwewa Anicut (யான் ஓயா படுகை), இலங்கை",
       "river_en": "Ilukwewa Anicut",
       "river_si": "Ilukwewa Anicut",
       "river_ta": "Ilukwewa Anicut",
       "station_en": "Ilukwewa Anicut",
       "station_si": "Ilukwewa Anicut",
-      "station_ta": "Ilukwewa Anicut"
+      "station_ta": "Ilukwewa Anicut",
+      "basin_en": "Yan Oya Basin",
+      "basin_si": "යාන් ඔය ද්‍රෝණිය",
+      "basin_ta": "யான் ஓயா படுகை"
     }
   },
   "tdys76ez7n4": {
@@ -2417,29 +2467,29 @@
     "unitId": "IB7",
     "deviceKey": "tdys76ez7n4",
     "basin": "malwathu_oya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.36,
-      "longitude": 81.96000000000001
+      "latitude": 8.8663,
+      "longitude": 80.0397
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Mannar",
+    "province": "Northern",
     "i18n": {
-      "en": "Giant's Tank Inlet Channel, Sri Lanka",
-      "si": "Giant's Tank Inlet Channel, ශ්‍රී ලංකාව",
-      "ta": "Giant's Tank Inlet Channel, இலங்கை",
+      "en": "Giant's Tank Inlet Channel (Malwathu Oya Basin), Sri Lanka",
+      "si": "Giant's Tank Inlet Channel (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Giant's Tank Inlet Channel (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Giant's Tank Inlet Channel",
       "river_si": "Giant's Tank Inlet Channel",
       "river_ta": "Giant's Tank Inlet Channel",
       "station_en": "Giant's Tank Inlet Channel",
       "station_si": "Giant's Tank Inlet Channel",
-      "station_ta": "Giant's Tank Inlet Channel"
+      "station_ta": "Giant's Tank Inlet Channel",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "Giant's Tank Inlet Channel": {
@@ -2448,29 +2498,29 @@
     "unitId": "IB7",
     "deviceKey": "tdys76ez7n4",
     "basin": "malwathu_oya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.36,
-      "longitude": 81.96000000000001
+      "latitude": 8.8663,
+      "longitude": 80.0397
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Mannar",
+    "province": "Northern",
     "i18n": {
-      "en": "Giant's Tank Inlet Channel, Sri Lanka",
-      "si": "Giant's Tank Inlet Channel, ශ්‍රී ලංකාව",
-      "ta": "Giant's Tank Inlet Channel, இலங்கை",
+      "en": "Giant's Tank Inlet Channel (Malwathu Oya Basin), Sri Lanka",
+      "si": "Giant's Tank Inlet Channel (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Giant's Tank Inlet Channel (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Giant's Tank Inlet Channel",
       "river_si": "Giant's Tank Inlet Channel",
       "river_ta": "Giant's Tank Inlet Channel",
       "station_en": "Giant's Tank Inlet Channel",
       "station_si": "Giant's Tank Inlet Channel",
-      "station_ta": "Giant's Tank Inlet Channel"
+      "station_ta": "Giant's Tank Inlet Channel",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "28e918n0eqf4": {
@@ -2479,29 +2529,29 @@
     "unitId": "IE1",
     "deviceKey": "28e918n0eqf4",
     "basin": "malwathu_oya",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.4,
-      "longitude": 82.0
+      "latitude": 8.38,
+      "longitude": 80.32
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Galgumuwa, Sri Lanka",
-      "si": "Galgumuwa, ශ්‍රී ලංකාව",
-      "ta": "Galgumuwa, இலங்கை",
+      "en": "Galgumuwa (Malwathu Oya Basin), Sri Lanka",
+      "si": "Galgumuwa (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Galgumuwa (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Galgumuwa",
       "river_si": "Galgumuwa",
       "river_ta": "Galgumuwa",
       "station_en": "Galgumuwa",
       "station_si": "Galgumuwa",
-      "station_ta": "Galgumuwa"
+      "station_ta": "Galgumuwa",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "Galgumuwa": {
@@ -2510,29 +2560,29 @@
     "unitId": "IE1",
     "deviceKey": "28e918n0eqf4",
     "basin": "malwathu_oya",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.4,
-      "longitude": 82.0
+      "latitude": 8.38,
+      "longitude": 80.32
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Galgumuwa, Sri Lanka",
-      "si": "Galgumuwa, ශ්‍රී ලංකාව",
-      "ta": "Galgumuwa, இலங்கை",
+      "en": "Galgumuwa (Malwathu Oya Basin), Sri Lanka",
+      "si": "Galgumuwa (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Galgumuwa (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Galgumuwa",
       "river_si": "Galgumuwa",
       "river_ta": "Galgumuwa",
       "station_en": "Galgumuwa",
       "station_si": "Galgumuwa",
-      "station_ta": "Galgumuwa"
+      "station_ta": "Galgumuwa",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "66ismfi8w084": {
@@ -2541,29 +2591,29 @@
     "unitId": "IB2",
     "deviceKey": "66ismfi8w084",
     "basin": "malwathu_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.44,
-      "longitude": 82.04
+      "latitude": 8.41,
+      "longitude": 80.42
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Medawala - Siyabaladamana Bridge, Sri Lanka",
-      "si": "Medawala - Siyabaladamana Bridge, ශ්‍රී ලංකාව",
-      "ta": "Medawala - Siyabaladamana Bridge, இலங்கை",
+      "en": "Medawala - Siyabaladamana Bridge (Malwathu Oya Basin), Sri Lanka",
+      "si": "Medawala - Siyabaladamana Bridge (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Medawala - Siyabaladamana Bridge (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Medawala - Siyabaladamana Bridge",
       "river_si": "Medawala - Siyabaladamana Bridge",
       "river_ta": "Medawala - Siyabaladamana Bridge",
       "station_en": "Medawala - Siyabaladamana Bridge",
       "station_si": "Medawala - Siyabaladamana Bridge",
-      "station_ta": "Medawala - Siyabaladamana Bridge"
+      "station_ta": "Medawala - Siyabaladamana Bridge",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "Medawala - Siyabaladamana Bridge": {
@@ -2572,29 +2622,29 @@
     "unitId": "IB2",
     "deviceKey": "66ismfi8w084",
     "basin": "malwathu_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.44,
-      "longitude": 82.04
+      "latitude": 8.41,
+      "longitude": 80.42
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Medawala - Siyabaladamana Bridge, Sri Lanka",
-      "si": "Medawala - Siyabaladamana Bridge, ශ්‍රී ලංකාව",
-      "ta": "Medawala - Siyabaladamana Bridge, இலங்கை",
+      "en": "Medawala - Siyabaladamana Bridge (Malwathu Oya Basin), Sri Lanka",
+      "si": "Medawala - Siyabaladamana Bridge (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Medawala - Siyabaladamana Bridge (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Medawala - Siyabaladamana Bridge",
       "river_si": "Medawala - Siyabaladamana Bridge",
       "river_ta": "Medawala - Siyabaladamana Bridge",
       "station_en": "Medawala - Siyabaladamana Bridge",
       "station_si": "Medawala - Siyabaladamana Bridge",
-      "station_ta": "Medawala - Siyabaladamana Bridge"
+      "station_ta": "Medawala - Siyabaladamana Bridge",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "543z5hkkfb40": {
@@ -2603,29 +2653,29 @@
     "unitId": "IE9",
     "deviceKey": "543z5hkkfb40",
     "basin": "malwathu_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.48,
-      "longitude": 82.08000000000001
+      "latitude": 8.36,
+      "longitude": 80.39
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "German Bridge, Sri Lanka",
-      "si": "German Bridge, ශ්‍රී ලංකාව",
-      "ta": "German Bridge, இலங்கை",
+      "en": "German Bridge (Malwathu Oya Basin), Sri Lanka",
+      "si": "German Bridge (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "German Bridge (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "German Bridge",
       "river_si": "German Bridge",
       "river_ta": "German Bridge",
       "station_en": "German Bridge",
       "station_si": "German Bridge",
-      "station_ta": "German Bridge"
+      "station_ta": "German Bridge",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "German Bridge": {
@@ -2634,29 +2684,29 @@
     "unitId": "IE9",
     "deviceKey": "543z5hkkfb40",
     "basin": "malwathu_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.48,
-      "longitude": 82.08000000000001
+      "latitude": 8.36,
+      "longitude": 80.39
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "German Bridge, Sri Lanka",
-      "si": "German Bridge, ශ්‍රී ලංකාව",
-      "ta": "German Bridge, இலங்கை",
+      "en": "German Bridge (Malwathu Oya Basin), Sri Lanka",
+      "si": "German Bridge (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "German Bridge (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "German Bridge",
       "river_si": "German Bridge",
       "river_ta": "German Bridge",
       "station_en": "German Bridge",
       "station_si": "German Bridge",
-      "station_ta": "German Bridge"
+      "station_ta": "German Bridge",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "4ffolqpqp7uo": {
@@ -2665,29 +2715,29 @@
     "unitId": "IB8",
     "deviceKey": "4ffolqpqp7uo",
     "basin": "malwathu_oya",
+    "isTributary": true,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.52,
-      "longitude": 82.12
+      "latitude": 8.7666,
+      "longitude": 79.9833
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Mannar",
+    "province": "Northern",
     "i18n": {
-      "en": "Akathimurippu Inlet Canal, Sri Lanka",
-      "si": "Akathimurippu Inlet Canal, ශ්‍රී ලංකාව",
-      "ta": "Akathimurippu Inlet Canal, இலங்கை",
+      "en": "Akathimurippu Inlet Canal (Malwathu Oya Basin), Sri Lanka",
+      "si": "Akathimurippu Inlet Canal (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Akathimurippu Inlet Canal (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Akathimurippu Inlet Canal",
       "river_si": "Akathimurippu Inlet Canal",
       "river_ta": "Akathimurippu Inlet Canal",
       "station_en": "Akathimurippu Inlet Canal",
       "station_si": "Akathimurippu Inlet Canal",
-      "station_ta": "Akathimurippu Inlet Canal"
+      "station_ta": "Akathimurippu Inlet Canal",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "Akathimurippu Inlet Canal": {
@@ -2696,29 +2746,29 @@
     "unitId": "IB8",
     "deviceKey": "4ffolqpqp7uo",
     "basin": "malwathu_oya",
+    "isTributary": true,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.52,
-      "longitude": 82.12
+      "latitude": 8.7666,
+      "longitude": 79.9833
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Mannar",
+    "province": "Northern",
     "i18n": {
-      "en": "Akathimurippu Inlet Canal, Sri Lanka",
-      "si": "Akathimurippu Inlet Canal, ශ්‍රී ලංකාව",
-      "ta": "Akathimurippu Inlet Canal, இலங்கை",
+      "en": "Akathimurippu Inlet Canal (Malwathu Oya Basin), Sri Lanka",
+      "si": "Akathimurippu Inlet Canal (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Akathimurippu Inlet Canal (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Akathimurippu Inlet Canal",
       "river_si": "Akathimurippu Inlet Canal",
       "river_ta": "Akathimurippu Inlet Canal",
       "station_en": "Akathimurippu Inlet Canal",
       "station_si": "Akathimurippu Inlet Canal",
-      "station_ta": "Akathimurippu Inlet Canal"
+      "station_ta": "Akathimurippu Inlet Canal",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "6d4vd2rhml0c": {
@@ -2727,29 +2777,29 @@
     "unitId": "IEA",
     "deviceKey": "6d4vd2rhml0c",
     "basin": "malwathu_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.56,
-      "longitude": 82.16000000000001
+      "latitude": 8.49,
+      "longitude": 80.26
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Sinhakanuwa Bridge, Sri Lanka",
-      "si": "Sinhakanuwa Bridge, ශ්‍රී ලංකාව",
-      "ta": "Sinhakanuwa Bridge, இலங்கை",
+      "en": "Sinhakanuwa Bridge (Malwathu Oya Basin), Sri Lanka",
+      "si": "Sinhakanuwa Bridge (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Sinhakanuwa Bridge (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Sinhakanuwa Bridge",
       "river_si": "Sinhakanuwa Bridge",
       "river_ta": "Sinhakanuwa Bridge",
       "station_en": "Sinhakanuwa Bridge",
       "station_si": "Sinhakanuwa Bridge",
-      "station_ta": "Sinhakanuwa Bridge"
+      "station_ta": "Sinhakanuwa Bridge",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "Sinhakanuwa Bridge": {
@@ -2758,29 +2808,29 @@
     "unitId": "IEA",
     "deviceKey": "6d4vd2rhml0c",
     "basin": "malwathu_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.56,
-      "longitude": 82.16000000000001
+      "latitude": 8.49,
+      "longitude": 80.26
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Sinhakanuwa Bridge, Sri Lanka",
-      "si": "Sinhakanuwa Bridge, ශ්‍රී ලංකාව",
-      "ta": "Sinhakanuwa Bridge, இலங்கை",
+      "en": "Sinhakanuwa Bridge (Malwathu Oya Basin), Sri Lanka",
+      "si": "Sinhakanuwa Bridge (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Sinhakanuwa Bridge (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Sinhakanuwa Bridge",
       "river_si": "Sinhakanuwa Bridge",
       "river_ta": "Sinhakanuwa Bridge",
       "station_en": "Sinhakanuwa Bridge",
       "station_si": "Sinhakanuwa Bridge",
-      "station_ta": "Sinhakanuwa Bridge"
+      "station_ta": "Sinhakanuwa Bridge",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "5bxvn1zzqm0w": {
@@ -2789,29 +2839,29 @@
     "unitId": "IEB",
     "deviceKey": "5bxvn1zzqm0w",
     "basin": "malwathu_oya",
+    "isTributary": true,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.6,
-      "longitude": 82.2
+      "latitude": 8.355,
+      "longitude": 80.475
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Eruwewa Spill Cannel, Sri Lanka",
-      "si": "Eruwewa Spill Cannel, ශ්‍රී ලංකාව",
-      "ta": "Eruwewa Spill Cannel, இலங்கை",
+      "en": "Eruwewa Spill Cannel (Malwathu Oya Basin), Sri Lanka",
+      "si": "Eruwewa Spill Cannel (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Eruwewa Spill Cannel (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Eruwewa Spill Cannel",
       "river_si": "Eruwewa Spill Cannel",
       "river_ta": "Eruwewa Spill Cannel",
       "station_en": "Eruwewa Spill Cannel",
       "station_si": "Eruwewa Spill Cannel",
-      "station_ta": "Eruwewa Spill Cannel"
+      "station_ta": "Eruwewa Spill Cannel",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "Eruwewa Spill Cannel": {
@@ -2820,29 +2870,29 @@
     "unitId": "IEB",
     "deviceKey": "5bxvn1zzqm0w",
     "basin": "malwathu_oya",
+    "isTributary": true,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.6,
-      "longitude": 82.2
+      "latitude": 8.355,
+      "longitude": 80.475
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Eruwewa Spill Cannel, Sri Lanka",
-      "si": "Eruwewa Spill Cannel, ශ්‍රී ලංකාව",
-      "ta": "Eruwewa Spill Cannel, இலங்கை",
+      "en": "Eruwewa Spill Cannel (Malwathu Oya Basin), Sri Lanka",
+      "si": "Eruwewa Spill Cannel (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Eruwewa Spill Cannel (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Eruwewa Spill Cannel",
       "river_si": "Eruwewa Spill Cannel",
       "river_ta": "Eruwewa Spill Cannel",
       "station_en": "Eruwewa Spill Cannel",
       "station_si": "Eruwewa Spill Cannel",
-      "station_ta": "Eruwewa Spill Cannel"
+      "station_ta": "Eruwewa Spill Cannel",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "2hvcljqmwl2c": {
@@ -2851,29 +2901,29 @@
     "unitId": "IEC",
     "deviceKey": "2hvcljqmwl2c",
     "basin": "malwathu_oya",
+    "isTributary": true,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.64,
-      "longitude": 82.24000000000001
+      "latitude": 8.4523,
+      "longitude": 80.5048
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Weli Oya Junction, Rambewa, Sri Lanka",
-      "si": "Weli Oya Junction, Rambewa, ශ්‍රී ලංකාව",
-      "ta": "Weli Oya Junction, Rambewa, இலங்கை",
+      "en": "Weli Oya Junction, Rambewa (Malwathu Oya Basin), Sri Lanka",
+      "si": "Weli Oya Junction, Rambewa (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Weli Oya Junction, Rambewa (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Weli Oya Junction, Rambewa",
       "river_si": "Weli Oya Junction, Rambewa",
       "river_ta": "Weli Oya Junction, Rambewa",
       "station_en": "Weli Oya Junction, Rambewa",
       "station_si": "Weli Oya Junction, Rambewa",
-      "station_ta": "Weli Oya Junction, Rambewa"
+      "station_ta": "Weli Oya Junction, Rambewa",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "Weli Oya Junction, Rambewa": {
@@ -2882,29 +2932,29 @@
     "unitId": "IEC",
     "deviceKey": "2hvcljqmwl2c",
     "basin": "malwathu_oya",
+    "isTributary": true,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.64,
-      "longitude": 82.24000000000001
+      "latitude": 8.4523,
+      "longitude": 80.5048
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Anuradhapura",
+    "province": "North Central",
     "i18n": {
-      "en": "Weli Oya Junction, Rambewa, Sri Lanka",
-      "si": "Weli Oya Junction, Rambewa, ශ්‍රී ලංකාව",
-      "ta": "Weli Oya Junction, Rambewa, இலங்கை",
+      "en": "Weli Oya Junction, Rambewa (Malwathu Oya Basin), Sri Lanka",
+      "si": "Weli Oya Junction, Rambewa (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Weli Oya Junction, Rambewa (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Weli Oya Junction, Rambewa",
       "river_si": "Weli Oya Junction, Rambewa",
       "river_ta": "Weli Oya Junction, Rambewa",
       "station_en": "Weli Oya Junction, Rambewa",
       "station_si": "Weli Oya Junction, Rambewa",
-      "station_ta": "Weli Oya Junction, Rambewa"
+      "station_ta": "Weli Oya Junction, Rambewa",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "3cy11nem68ys": {
@@ -2913,29 +2963,29 @@
     "unitId": "IED",
     "deviceKey": "3cy11nem68ys",
     "basin": "malwathu_oya",
+    "isTributary": true,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.68,
-      "longitude": 82.28
+      "latitude": 8.69,
+      "longitude": 80.495
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Vavuniya",
+    "province": "Northern",
     "i18n": {
-      "en": "Boo Oya Bridge, Poonawa, Vavuniya, Sri Lanka",
-      "si": "Boo Oya Bridge, Poonawa, Vavuniya, ශ්‍රී ලංකාව",
-      "ta": "Boo Oya Bridge, Poonawa, Vavuniya, இலங்கை",
+      "en": "Boo Oya Bridge, Poonawa, Vavuniya (Malwathu Oya Basin), Sri Lanka",
+      "si": "Boo Oya Bridge, Poonawa, Vavuniya (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Boo Oya Bridge, Poonawa, Vavuniya (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Boo Oya Bridge, Poonawa, Vavuniya",
       "river_si": "Boo Oya Bridge, Poonawa, Vavuniya",
       "river_ta": "Boo Oya Bridge, Poonawa, Vavuniya",
       "station_en": "Boo Oya Bridge, Poonawa, Vavuniya",
       "station_si": "Boo Oya Bridge, Poonawa, Vavuniya",
-      "station_ta": "Boo Oya Bridge, Poonawa, Vavuniya"
+      "station_ta": "Boo Oya Bridge, Poonawa, Vavuniya",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "Boo Oya Bridge, Poonawa, Vavuniya": {
@@ -2944,29 +2994,29 @@
     "unitId": "IED",
     "deviceKey": "3cy11nem68ys",
     "basin": "malwathu_oya",
+    "isTributary": true,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.68,
-      "longitude": 82.28
+      "latitude": 8.69,
+      "longitude": 80.495
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Vavuniya",
+    "province": "Northern",
     "i18n": {
-      "en": "Boo Oya Bridge, Poonawa, Vavuniya, Sri Lanka",
-      "si": "Boo Oya Bridge, Poonawa, Vavuniya, ශ්‍රී ලංකාව",
-      "ta": "Boo Oya Bridge, Poonawa, Vavuniya, இலங்கை",
+      "en": "Boo Oya Bridge, Poonawa, Vavuniya (Malwathu Oya Basin), Sri Lanka",
+      "si": "Boo Oya Bridge, Poonawa, Vavuniya (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Boo Oya Bridge, Poonawa, Vavuniya (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Boo Oya Bridge, Poonawa, Vavuniya",
       "river_si": "Boo Oya Bridge, Poonawa, Vavuniya",
       "river_ta": "Boo Oya Bridge, Poonawa, Vavuniya",
       "station_en": "Boo Oya Bridge, Poonawa, Vavuniya",
       "station_si": "Boo Oya Bridge, Poonawa, Vavuniya",
-      "station_ta": "Boo Oya Bridge, Poonawa, Vavuniya"
+      "station_ta": "Boo Oya Bridge, Poonawa, Vavuniya",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "fx3y8o667co": {
@@ -2975,29 +3025,29 @@
     "unitId": "IEE",
     "deviceKey": "fx3y8o667co",
     "basin": "malwathu_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.719999999999999,
-      "longitude": 82.32000000000001
+      "latitude": 8.745,
+      "longitude": 80.285
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Vavuniya",
+    "province": "Northern",
     "i18n": {
-      "en": "Malwathu Oya Bridge - Veappankulam, Sri Lanka",
-      "si": "Malwathu Oya Bridge - Veappankulam, ශ්‍රී ලංකාව",
-      "ta": "Malwathu Oya Bridge - Veappankulam, இலங்கை",
+      "en": "Malwathu Oya Bridge - Veappankulam (Malwathu Oya Basin), Sri Lanka",
+      "si": "Malwathu Oya Bridge - Veappankulam (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Malwathu Oya Bridge - Veappankulam (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Malwathu Oya Bridge - Veappankulam",
       "river_si": "Malwathu Oya Bridge - Veappankulam",
       "river_ta": "Malwathu Oya Bridge - Veappankulam",
       "station_en": "Malwathu Oya Bridge - Veappankulam",
       "station_si": "Malwathu Oya Bridge - Veappankulam",
-      "station_ta": "Malwathu Oya Bridge - Veappankulam"
+      "station_ta": "Malwathu Oya Bridge - Veappankulam",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "Malwathu Oya Bridge - Veappankulam": {
@@ -3006,29 +3056,29 @@
     "unitId": "IEE",
     "deviceKey": "fx3y8o667co",
     "basin": "malwathu_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.719999999999999,
-      "longitude": 82.32000000000001
+      "latitude": 8.745,
+      "longitude": 80.285
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Vavuniya",
+    "province": "Northern",
     "i18n": {
-      "en": "Malwathu Oya Bridge - Veappankulam, Sri Lanka",
-      "si": "Malwathu Oya Bridge - Veappankulam, ශ්‍රී ලංකාව",
-      "ta": "Malwathu Oya Bridge - Veappankulam, இலங்கை",
+      "en": "Malwathu Oya Bridge - Veappankulam (Malwathu Oya Basin), Sri Lanka",
+      "si": "Malwathu Oya Bridge - Veappankulam (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Malwathu Oya Bridge - Veappankulam (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Malwathu Oya Bridge - Veappankulam",
       "river_si": "Malwathu Oya Bridge - Veappankulam",
       "river_ta": "Malwathu Oya Bridge - Veappankulam",
       "station_en": "Malwathu Oya Bridge - Veappankulam",
       "station_si": "Malwathu Oya Bridge - Veappankulam",
-      "station_ta": "Malwathu Oya Bridge - Veappankulam"
+      "station_ta": "Malwathu Oya Bridge - Veappankulam",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "1gklguljyqck": {
@@ -3037,29 +3087,29 @@
     "unitId": "IEF",
     "deviceKey": "1gklguljyqck",
     "basin": "malwathu_oya",
+    "isTributary": true,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.76,
-      "longitude": 82.36
+      "latitude": 8.585,
+      "longitude": 79.955
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Mannar",
+    "province": "Northern",
     "i18n": {
-      "en": "Kallaru Bridge - Marichukatti, Sri Lanka",
-      "si": "Kallaru Bridge - Marichukatti, ශ්‍රී ලංකාව",
-      "ta": "Kallaru Bridge - Marichukatti, இலங்கை",
+      "en": "Kallaru Bridge - Marichukatti (Malwathu Oya Basin), Sri Lanka",
+      "si": "Kallaru Bridge - Marichukatti (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Kallaru Bridge - Marichukatti (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Kallaru Bridge - Marichukatti",
       "river_si": "Kallaru Bridge - Marichukatti",
       "river_ta": "Kallaru Bridge - Marichukatti",
       "station_en": "Kallaru Bridge - Marichukatti",
       "station_si": "Kallaru Bridge - Marichukatti",
-      "station_ta": "Kallaru Bridge - Marichukatti"
+      "station_ta": "Kallaru Bridge - Marichukatti",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "Kallaru Bridge - Marichukatti": {
@@ -3068,29 +3118,29 @@
     "unitId": "IEF",
     "deviceKey": "1gklguljyqck",
     "basin": "malwathu_oya",
+    "isTributary": true,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.76,
-      "longitude": 82.36
+      "latitude": 8.585,
+      "longitude": 79.955
     },
-    "district": "Malwathu_oya",
-    "province": "Sri Lanka",
+    "district": "Mannar",
+    "province": "Northern",
     "i18n": {
-      "en": "Kallaru Bridge - Marichukatti, Sri Lanka",
-      "si": "Kallaru Bridge - Marichukatti, ශ්‍රී ලංකාව",
-      "ta": "Kallaru Bridge - Marichukatti, இலங்கை",
+      "en": "Kallaru Bridge - Marichukatti (Malwathu Oya Basin), Sri Lanka",
+      "si": "Kallaru Bridge - Marichukatti (මල්වතු ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Kallaru Bridge - Marichukatti (மல்வத்து ஓயா படுகை), இலங்கை",
       "river_en": "Kallaru Bridge - Marichukatti",
       "river_si": "Kallaru Bridge - Marichukatti",
       "river_ta": "Kallaru Bridge - Marichukatti",
       "station_en": "Kallaru Bridge - Marichukatti",
       "station_si": "Kallaru Bridge - Marichukatti",
-      "station_ta": "Kallaru Bridge - Marichukatti"
+      "station_ta": "Kallaru Bridge - Marichukatti",
+      "basin_en": "Malwathu Oya Basin",
+      "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
+      "basin_ta": "மல்வத்து ஓயா படுகை"
     }
   },
   "65w743281ukg": {
@@ -3099,29 +3149,29 @@
     "unitId": "IE3",
     "deviceKey": "65w743281ukg",
     "basin": "mi_oya",
+    "isTributary": true,
     "maxLevel": 4,
-    "thresholds": {
-      "alert": 2.0,
-      "minor": 2.8,
-      "major": 3.4,
-      "critical": 3.8
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.8,
-      "longitude": 82.4
+      "latitude": 7.944,
+      "longitude": 80.131
     },
-    "district": "Mi_oya",
-    "province": "Sri Lanka",
+    "district": "Puttalam",
+    "province": "North Western",
     "i18n": {
-      "en": "Inginimitiya Deduru RB Canal, Sri Lanka",
-      "si": "Inginimitiya Deduru RB Canal, ශ්‍රී ලංකාව",
-      "ta": "Inginimitiya Deduru RB Canal, இலங்கை",
+      "en": "Inginimitiya Deduru RB Canal (Mi Oya Basin), Sri Lanka",
+      "si": "Inginimitiya Deduru RB Canal (මී ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Inginimitiya Deduru RB Canal (மீ ஓயா படுகை), இலங்கை",
       "river_en": "Inginimitiya Deduru RB Canal",
       "river_si": "Inginimitiya Deduru RB Canal",
       "river_ta": "Inginimitiya Deduru RB Canal",
       "station_en": "Inginimitiya Deduru RB Canal",
       "station_si": "Inginimitiya Deduru RB Canal",
-      "station_ta": "Inginimitiya Deduru RB Canal"
+      "station_ta": "Inginimitiya Deduru RB Canal",
+      "basin_en": "Mi Oya Basin",
+      "basin_si": "මී ඔය ද්‍රෝණිය",
+      "basin_ta": "மீ ஓயா படுகை"
     }
   },
   "Inginimitiya Deduru RB Canal": {
@@ -3130,29 +3180,29 @@
     "unitId": "IE3",
     "deviceKey": "65w743281ukg",
     "basin": "mi_oya",
+    "isTributary": true,
     "maxLevel": 4,
-    "thresholds": {
-      "alert": 2.0,
-      "minor": 2.8,
-      "major": 3.4,
-      "critical": 3.8
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.8,
-      "longitude": 82.4
+      "latitude": 7.944,
+      "longitude": 80.131
     },
-    "district": "Mi_oya",
-    "province": "Sri Lanka",
+    "district": "Puttalam",
+    "province": "North Western",
     "i18n": {
-      "en": "Inginimitiya Deduru RB Canal, Sri Lanka",
-      "si": "Inginimitiya Deduru RB Canal, ශ්‍රී ලංකාව",
-      "ta": "Inginimitiya Deduru RB Canal, இலங்கை",
+      "en": "Inginimitiya Deduru RB Canal (Mi Oya Basin), Sri Lanka",
+      "si": "Inginimitiya Deduru RB Canal (මී ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Inginimitiya Deduru RB Canal (மீ ஓயா படுகை), இலங்கை",
       "river_en": "Inginimitiya Deduru RB Canal",
       "river_si": "Inginimitiya Deduru RB Canal",
       "river_ta": "Inginimitiya Deduru RB Canal",
       "station_en": "Inginimitiya Deduru RB Canal",
       "station_si": "Inginimitiya Deduru RB Canal",
-      "station_ta": "Inginimitiya Deduru RB Canal"
+      "station_ta": "Inginimitiya Deduru RB Canal",
+      "basin_en": "Mi Oya Basin",
+      "basin_si": "මී ඔය ද්‍රෝණිය",
+      "basin_ta": "மீ ஓயா படுகை"
     }
   },
   "5jkxrru3evc4": {
@@ -3161,29 +3211,29 @@
     "unitId": "IE5",
     "deviceKey": "5jkxrru3evc4",
     "basin": "mi_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.84,
-      "longitude": 82.44000000000001
+      "latitude": 8.105,
+      "longitude": 80.013
     },
-    "district": "Mi_oya",
-    "province": "Sri Lanka",
+    "district": "Puttalam",
+    "province": "North Western",
     "i18n": {
-      "en": "Pahariya, Sri Lanka",
-      "si": "Pahariya, ශ්‍රී ලංකාව",
-      "ta": "Pahariya, இலங்கை",
+      "en": "Pahariya (Mi Oya Basin), Sri Lanka",
+      "si": "Pahariya (මී ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Pahariya (மீ ஓயா படுகை), இலங்கை",
       "river_en": "Pahariya",
       "river_si": "Pahariya",
       "river_ta": "Pahariya",
       "station_en": "Pahariya",
       "station_si": "Pahariya",
-      "station_ta": "Pahariya"
+      "station_ta": "Pahariya",
+      "basin_en": "Mi Oya Basin",
+      "basin_si": "මී ඔය ද්‍රෝණිය",
+      "basin_ta": "மீ ஓயா படுகை"
     }
   },
   "Pahariya": {
@@ -3192,29 +3242,29 @@
     "unitId": "IE5",
     "deviceKey": "5jkxrru3evc4",
     "basin": "mi_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.84,
-      "longitude": 82.44000000000001
+      "latitude": 8.105,
+      "longitude": 80.013
     },
-    "district": "Mi_oya",
-    "province": "Sri Lanka",
+    "district": "Puttalam",
+    "province": "North Western",
     "i18n": {
-      "en": "Pahariya, Sri Lanka",
-      "si": "Pahariya, ශ්‍රී ලංකාව",
-      "ta": "Pahariya, இலங்கை",
+      "en": "Pahariya (Mi Oya Basin), Sri Lanka",
+      "si": "Pahariya (මී ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Pahariya (மீ ஓயா படுகை), இலங்கை",
       "river_en": "Pahariya",
       "river_si": "Pahariya",
       "river_ta": "Pahariya",
       "station_en": "Pahariya",
       "station_si": "Pahariya",
-      "station_ta": "Pahariya"
+      "station_ta": "Pahariya",
+      "basin_en": "Mi Oya Basin",
+      "basin_si": "මී ඔය ද්‍රෝණිය",
+      "basin_ta": "மீ ஓயா படுகை"
     }
   },
   "5wpq0tpv14ow": {
@@ -3223,29 +3273,29 @@
     "unitId": "IE6",
     "deviceKey": "5wpq0tpv14ow",
     "basin": "mi_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.879999999999999,
-      "longitude": 82.48
+      "latitude": 8.18,
+      "longitude": 79.88
     },
-    "district": "Mi_oya",
-    "province": "Sri Lanka",
+    "district": "Puttalam",
+    "province": "North Western",
     "i18n": {
-      "en": "Wanathawilluwa Mannar Bridge, Sri Lanka",
-      "si": "Wanathawilluwa Mannar Bridge, ශ්‍රී ලංකාව",
-      "ta": "Wanathawilluwa Mannar Bridge, இலங்கை",
+      "en": "Wanathawilluwa Mannar Bridge (Mi Oya Basin), Sri Lanka",
+      "si": "Wanathawilluwa Mannar Bridge (මී ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Wanathawilluwa Mannar Bridge (மீ ஓயா படுகை), இலங்கை",
       "river_en": "Wanathawilluwa Mannar Bridge",
       "river_si": "Wanathawilluwa Mannar Bridge",
       "river_ta": "Wanathawilluwa Mannar Bridge",
       "station_en": "Wanathawilluwa Mannar Bridge",
       "station_si": "Wanathawilluwa Mannar Bridge",
-      "station_ta": "Wanathawilluwa Mannar Bridge"
+      "station_ta": "Wanathawilluwa Mannar Bridge",
+      "basin_en": "Mi Oya Basin",
+      "basin_si": "මී ඔය ද්‍රෝණිය",
+      "basin_ta": "மீ ஓயா படுகை"
     }
   },
   "Wanathawilluwa Mannar Bridge": {
@@ -3254,29 +3304,29 @@
     "unitId": "IE6",
     "deviceKey": "5wpq0tpv14ow",
     "basin": "mi_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.879999999999999,
-      "longitude": 82.48
+      "latitude": 8.18,
+      "longitude": 79.88
     },
-    "district": "Mi_oya",
-    "province": "Sri Lanka",
+    "district": "Puttalam",
+    "province": "North Western",
     "i18n": {
-      "en": "Wanathawilluwa Mannar Bridge, Sri Lanka",
-      "si": "Wanathawilluwa Mannar Bridge, ශ්‍රී ලංකාව",
-      "ta": "Wanathawilluwa Mannar Bridge, இலங்கை",
+      "en": "Wanathawilluwa Mannar Bridge (Mi Oya Basin), Sri Lanka",
+      "si": "Wanathawilluwa Mannar Bridge (මී ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Wanathawilluwa Mannar Bridge (மீ ஓயா படுகை), இலங்கை",
       "river_en": "Wanathawilluwa Mannar Bridge",
       "river_si": "Wanathawilluwa Mannar Bridge",
       "river_ta": "Wanathawilluwa Mannar Bridge",
       "station_en": "Wanathawilluwa Mannar Bridge",
       "station_si": "Wanathawilluwa Mannar Bridge",
-      "station_ta": "Wanathawilluwa Mannar Bridge"
+      "station_ta": "Wanathawilluwa Mannar Bridge",
+      "basin_en": "Mi Oya Basin",
+      "basin_si": "මී ඔය ද්‍රෝණිය",
+      "basin_ta": "மீ ஓயா படுகை"
     }
   },
   "5qp65kzxgpc8": {
@@ -3285,29 +3335,29 @@
     "unitId": "IE7",
     "deviceKey": "5qp65kzxgpc8",
     "basin": "mi_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.92,
-      "longitude": 82.52000000000001
+      "latitude": 8.035,
+      "longitude": 79.825
     },
-    "district": "Mi_oya",
-    "province": "Sri Lanka",
+    "district": "Puttalam",
+    "province": "North Western",
     "i18n": {
-      "en": "Puttalam Lagoon, Sri Lanka",
-      "si": "Puttalam Lagoon, ශ්‍රී ලංකාව",
-      "ta": "Puttalam Lagoon, இலங்கை",
+      "en": "Puttalam Lagoon (Mi Oya Basin), Sri Lanka",
+      "si": "Puttalam Lagoon (මී ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Puttalam Lagoon (மீ ஓயா படுகை), இலங்கை",
       "river_en": "Puttalam Lagoon",
       "river_si": "Puttalam Lagoon",
       "river_ta": "Puttalam Lagoon",
       "station_en": "Puttalam Lagoon",
       "station_si": "Puttalam Lagoon",
-      "station_ta": "Puttalam Lagoon"
+      "station_ta": "Puttalam Lagoon",
+      "basin_en": "Mi Oya Basin",
+      "basin_si": "මී ඔය ද්‍රෝණිය",
+      "basin_ta": "மீ ஓயா படுகை"
     }
   },
   "Puttalam Lagoon": {
@@ -3316,29 +3366,29 @@
     "unitId": "IE7",
     "deviceKey": "5qp65kzxgpc8",
     "basin": "mi_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.92,
-      "longitude": 82.52000000000001
+      "latitude": 8.035,
+      "longitude": 79.825
     },
-    "district": "Mi_oya",
-    "province": "Sri Lanka",
+    "district": "Puttalam",
+    "province": "North Western",
     "i18n": {
-      "en": "Puttalam Lagoon, Sri Lanka",
-      "si": "Puttalam Lagoon, ශ්‍රී ලංකාව",
-      "ta": "Puttalam Lagoon, இலங்கை",
+      "en": "Puttalam Lagoon (Mi Oya Basin), Sri Lanka",
+      "si": "Puttalam Lagoon (මී ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Puttalam Lagoon (மீ ஓயா படுகை), இலங்கை",
       "river_en": "Puttalam Lagoon",
       "river_si": "Puttalam Lagoon",
       "river_ta": "Puttalam Lagoon",
       "station_en": "Puttalam Lagoon",
       "station_si": "Puttalam Lagoon",
-      "station_ta": "Puttalam Lagoon"
+      "station_ta": "Puttalam Lagoon",
+      "basin_en": "Mi Oya Basin",
+      "basin_si": "මී ඔය ද්‍රෝණිය",
+      "basin_ta": "மீ ஓயா படுகை"
     }
   },
   "4p2fzl62po6c": {
@@ -3347,29 +3397,29 @@
     "unitId": "IE8",
     "deviceKey": "4p2fzl62po6c",
     "basin": "mi_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.96,
-      "longitude": 82.56
+      "latitude": 8.055,
+      "longitude": 79.875
     },
-    "district": "Mi_oya",
-    "province": "Sri Lanka",
+    "district": "Puttalam",
+    "province": "North Western",
     "i18n": {
-      "en": "Puttalam - Anuradhapura Road Mie-Oya Bridge, Sri Lanka",
-      "si": "Puttalam - Anuradhapura Road Mie-Oya Bridge, ශ්‍රී ලංකාව",
-      "ta": "Puttalam - Anuradhapura Road Mie-Oya Bridge, இலங்கை",
+      "en": "Puttalam - Anuradhapura Road Mie-Oya Bridge (Mi Oya Basin), Sri Lanka",
+      "si": "Puttalam - Anuradhapura Road Mie-Oya Bridge (මී ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Puttalam - Anuradhapura Road Mie-Oya Bridge (மீ ஓயா படுகை), இலங்கை",
       "river_en": "Puttalam - Anuradhapura Road Mie-Oya Bridge",
       "river_si": "Puttalam - Anuradhapura Road Mie-Oya Bridge",
       "river_ta": "Puttalam - Anuradhapura Road Mie-Oya Bridge",
       "station_en": "Puttalam - Anuradhapura Road Mie-Oya Bridge",
       "station_si": "Puttalam - Anuradhapura Road Mie-Oya Bridge",
-      "station_ta": "Puttalam - Anuradhapura Road Mie-Oya Bridge"
+      "station_ta": "Puttalam - Anuradhapura Road Mie-Oya Bridge",
+      "basin_en": "Mi Oya Basin",
+      "basin_si": "මී ඔය ද්‍රෝණිය",
+      "basin_ta": "மீ ஓயா படுகை"
     }
   },
   "Puttalam - Anuradhapura Road Mie-Oya Bridge": {
@@ -3378,29 +3428,29 @@
     "unitId": "IE8",
     "deviceKey": "4p2fzl62po6c",
     "basin": "mi_oya",
+    "isTributary": false,
     "maxLevel": 10,
-    "thresholds": {
-      "alert": 5.0,
-      "minor": 7.0,
-      "major": 8.5,
-      "critical": 9.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 8.96,
-      "longitude": 82.56
+      "latitude": 8.055,
+      "longitude": 79.875
     },
-    "district": "Mi_oya",
-    "province": "Sri Lanka",
+    "district": "Puttalam",
+    "province": "North Western",
     "i18n": {
-      "en": "Puttalam - Anuradhapura Road Mie-Oya Bridge, Sri Lanka",
-      "si": "Puttalam - Anuradhapura Road Mie-Oya Bridge, ශ්‍රී ලංකාව",
-      "ta": "Puttalam - Anuradhapura Road Mie-Oya Bridge, இலங்கை",
+      "en": "Puttalam - Anuradhapura Road Mie-Oya Bridge (Mi Oya Basin), Sri Lanka",
+      "si": "Puttalam - Anuradhapura Road Mie-Oya Bridge (මී ඔය ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Puttalam - Anuradhapura Road Mie-Oya Bridge (மீ ஓயா படுகை), இலங்கை",
       "river_en": "Puttalam - Anuradhapura Road Mie-Oya Bridge",
       "river_si": "Puttalam - Anuradhapura Road Mie-Oya Bridge",
       "river_ta": "Puttalam - Anuradhapura Road Mie-Oya Bridge",
       "station_en": "Puttalam - Anuradhapura Road Mie-Oya Bridge",
       "station_si": "Puttalam - Anuradhapura Road Mie-Oya Bridge",
-      "station_ta": "Puttalam - Anuradhapura Road Mie-Oya Bridge"
+      "station_ta": "Puttalam - Anuradhapura Road Mie-Oya Bridge",
+      "basin_en": "Mi Oya Basin",
+      "basin_si": "මී ඔය ද්‍රෝණිය",
+      "basin_ta": "மீ ஓயா படுகை"
     }
   },
   "5z10uc2ex58o": {
@@ -3409,13 +3459,10 @@
     "unitId": "IEY",
     "deviceKey": "5z10uc2ex58o",
     "basin": "badulu_oya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
       "latitude": 6.968,
       "longitude": 81.042
@@ -3423,15 +3470,18 @@
     "district": "Badulla",
     "province": "Uva",
     "i18n": {
-      "en": "Hali-Ela Bridge, Sri Lanka",
-      "si": "Hali-Ela Bridge, ශ්‍රී ලංකාව",
-      "ta": "Hali-Ela Bridge, இலங்கை",
-      "river_en": "Hali-Ela Bridge",
-      "river_si": "Hali-Ela Bridge",
-      "river_ta": "Hali-Ela Bridge",
+      "en": "Badulu Oya — Hali-Ela Bridge, Sri Lanka",
+      "si": "බදුලු ඔය — හාලිඇල පාලම, ශ්‍රී ලංකාව",
+      "ta": "பதுளை ஓயா — ஹாலி-எல பாலம், இலங்கை",
+      "river_en": "Badulu Oya",
+      "river_si": "බදුලු ඔය",
+      "river_ta": "பதுளை ஓயா",
       "station_en": "Hali-Ela Bridge",
-      "station_si": "Hali-Ela Bridge",
-      "station_ta": "Hali-Ela Bridge"
+      "station_si": "හාලිඇල පාලම",
+      "station_ta": "ஹாலி-எல பாலம்",
+      "basin_en": "Badulu Oya Basin",
+      "basin_si": "බදුලු ඔය ද්‍රෝණිය",
+      "basin_ta": "பதுளை ஓயா படுகை"
     }
   },
   "Hali-Ela Bridge": {
@@ -3440,13 +3490,10 @@
     "unitId": "IEY",
     "deviceKey": "5z10uc2ex58o",
     "basin": "badulu_oya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
       "latitude": 6.968,
       "longitude": 81.042
@@ -3454,15 +3501,18 @@
     "district": "Badulla",
     "province": "Uva",
     "i18n": {
-      "en": "Hali-Ela Bridge, Sri Lanka",
-      "si": "Hali-Ela Bridge, ශ්‍රී ලංකාව",
-      "ta": "Hali-Ela Bridge, இலங்கை",
-      "river_en": "Hali-Ela Bridge",
-      "river_si": "Hali-Ela Bridge",
-      "river_ta": "Hali-Ela Bridge",
+      "en": "Badulu Oya — Hali-Ela Bridge, Sri Lanka",
+      "si": "බදුලු ඔය — හාලිඇල පාලම, ශ්‍රී ලංකාව",
+      "ta": "பதுளை ஓயா — ஹாலி-எல பாலம், இலங்கை",
+      "river_en": "Badulu Oya",
+      "river_si": "බදුලු ඔය",
+      "river_ta": "பதுளை ஓயா",
       "station_en": "Hali-Ela Bridge",
-      "station_si": "Hali-Ela Bridge",
-      "station_ta": "Hali-Ela Bridge"
+      "station_si": "හාලිඇල පාලම",
+      "station_ta": "ஹாலி-எல பாலம்",
+      "basin_en": "Badulu Oya Basin",
+      "basin_si": "බදුලු ඔය ද්‍රෝණිය",
+      "basin_ta": "பதுளை ஓயா படுகை"
     }
   },
   "c564rtzyyko": {
@@ -3471,29 +3521,29 @@
     "unitId": "IFO",
     "deviceKey": "c564rtzyyko",
     "basin": "mahakarachchi",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 9.04,
-      "longitude": 82.64
+      "latitude": 8.1371,
+      "longitude": 81.3262
     },
-    "district": "Mahakarachchi",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Kaddumurivu, Sri Lanka",
-      "si": "Kaddumurivu, ශ්‍රී ලංකාව",
-      "ta": "Kaddumurivu, இலங்கை",
+      "en": "Kaddumurivu (Mahakarachchi Basin), Sri Lanka",
+      "si": "Kaddumurivu (මහකරච්චි ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Kaddumurivu (மகாகரச்சி படுகை), இலங்கை",
       "river_en": "Kaddumurivu",
       "river_si": "Kaddumurivu",
       "river_ta": "Kaddumurivu",
       "station_en": "Kaddumurivu",
       "station_si": "Kaddumurivu",
-      "station_ta": "Kaddumurivu"
+      "station_ta": "Kaddumurivu",
+      "basin_en": "Mahakarachchi Basin",
+      "basin_si": "මහකරච්චි ද්‍රෝණිය",
+      "basin_ta": "மகாகரச்சி படுகை"
     }
   },
   "Kaddumurivu": {
@@ -3502,29 +3552,29 @@
     "unitId": "IFO",
     "deviceKey": "c564rtzyyko",
     "basin": "mahakarachchi",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 9.04,
-      "longitude": 82.64
+      "latitude": 8.1371,
+      "longitude": 81.3262
     },
-    "district": "Mahakarachchi",
-    "province": "Sri Lanka",
+    "district": "Batticaloa",
+    "province": "Eastern",
     "i18n": {
-      "en": "Kaddumurivu, Sri Lanka",
-      "si": "Kaddumurivu, ශ්‍රී ලංකාව",
-      "ta": "Kaddumurivu, இலங்கை",
+      "en": "Kaddumurivu (Mahakarachchi Basin), Sri Lanka",
+      "si": "Kaddumurivu (මහකරච්චි ද්‍රෝණිය), ශ්‍රී ලංකාව",
+      "ta": "Kaddumurivu (மகாகரச்சி படுகை), இலங்கை",
       "river_en": "Kaddumurivu",
       "river_si": "Kaddumurivu",
       "river_ta": "Kaddumurivu",
       "station_en": "Kaddumurivu",
       "station_si": "Kaddumurivu",
-      "station_ta": "Kaddumurivu"
+      "station_ta": "Kaddumurivu",
+      "basin_en": "Mahakarachchi Basin",
+      "basin_si": "මහකරච්චි ද්‍රෝණිය",
+      "basin_ta": "மகாகரச்சி படுகை"
     }
   },
   "3v3j8whpigsg": {
@@ -3533,29 +3583,29 @@
     "unitId": "I30",
     "deviceKey": "3v3j8whpigsg",
     "basin": "deduru_oya",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.6401,
-      "longitude": 80.245
+      "latitude": 7.802,
+      "longitude": 80.287
     },
     "district": "Kurunegala",
     "province": "North Western",
     "i18n": {
-      "en": "Ridibendiella Bridge, Sri Lanka",
-      "si": "Ridibendiella Bridge, ශ්‍රී ලංකාව",
-      "ta": "Ridibendiella Bridge, இலங்கை",
-      "river_en": "Ridibendiella Bridge",
-      "river_si": "Ridibendiella Bridge",
-      "river_ta": "Ridibendiella Bridge",
+      "en": "Deduru Oya — Ridibendiella Bridge, Sri Lanka",
+      "si": "දැදුරු ඔය — රිදීබැඳිඇල්ල පාලම, ශ්‍රී ලංකාව",
+      "ta": "தெதுரு ஓயா — ரிதீபெந்திஎல்ல பாலம், இலங்கை",
+      "river_en": "Deduru Oya",
+      "river_si": "දැදුරු ඔය",
+      "river_ta": "தெதுரு ஓயா",
       "station_en": "Ridibendiella Bridge",
-      "station_si": "Ridibendiella Bridge",
-      "station_ta": "Ridibendiella Bridge"
+      "station_si": "රිදීබැඳිඇල්ල පාලම",
+      "station_ta": "ரிதீபெந்திஎல்ல பாலம்",
+      "basin_en": "Deduru Oya Basin",
+      "basin_si": "දැදුරු ඔය ද්‍රෝණිය",
+      "basin_ta": "தெதுரு ஓயா படுகை"
     }
   },
   "Ridibendiella Bridge": {
@@ -3564,29 +3614,29 @@
     "unitId": "I30",
     "deviceKey": "3v3j8whpigsg",
     "basin": "deduru_oya",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
-      "latitude": 7.6401,
-      "longitude": 80.245
+      "latitude": 7.802,
+      "longitude": 80.287
     },
     "district": "Kurunegala",
     "province": "North Western",
     "i18n": {
-      "en": "Ridibendiella Bridge, Sri Lanka",
-      "si": "Ridibendiella Bridge, ශ්‍රී ලංකාව",
-      "ta": "Ridibendiella Bridge, இலங்கை",
-      "river_en": "Ridibendiella Bridge",
-      "river_si": "Ridibendiella Bridge",
-      "river_ta": "Ridibendiella Bridge",
+      "en": "Deduru Oya — Ridibendiella Bridge, Sri Lanka",
+      "si": "දැදුරු ඔය — රිදීබැඳිඇල්ල පාලම, ශ්‍රී ලංකාව",
+      "ta": "தெதுரு ஓயா — ரிதீபெந்திஎல்ல பாலம், இலங்கை",
+      "river_en": "Deduru Oya",
+      "river_si": "දැදුරු ඔය",
+      "river_ta": "தெதுரு ஓயா",
       "station_en": "Ridibendiella Bridge",
-      "station_si": "Ridibendiella Bridge",
-      "station_ta": "Ridibendiella Bridge"
+      "station_si": "රිදීබැඳිඇල්ල පාලම",
+      "station_ta": "ரிதீபெந்திஎல்ல பாலம்",
+      "basin_en": "Deduru Oya Basin",
+      "basin_si": "දැදුරු ඔය ද්‍රෝණිය",
+      "basin_ta": "தெதுரு ஓயா படுகை"
     }
   },
   "6p9gxoy9vww8": {
@@ -3595,13 +3645,10 @@
     "unitId": "I33",
     "deviceKey": "6p9gxoy9vww8",
     "basin": "deduru_oya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
       "latitude": 7.57,
       "longitude": 80.05
@@ -3609,15 +3656,18 @@
     "district": "Kurunegala",
     "province": "North Western",
     "i18n": {
-      "en": "Sengaloya Anicut Bridge, Sri Lanka",
-      "si": "Sengaloya Anicut Bridge, ශ්‍රී ලංකාව",
-      "ta": "Sengaloya Anicut Bridge, இலங்கை",
-      "river_en": "Sengaloya Anicut Bridge",
-      "river_si": "Sengaloya Anicut Bridge",
-      "river_ta": "Sengaloya Anicut Bridge",
+      "en": "Sengal Oya — Anicut Bridge, Sri Lanka",
+      "si": "සෙංගල් ඔය — අමුණ පාලම, ශ්‍රී ලංකාව",
+      "ta": "செங்கல் ஓயா — அணைக்கட்டு பாலம், இலங்கை",
+      "river_en": "Sengal Oya",
+      "river_si": "සෙංගල් ඔය",
+      "river_ta": "செங்கல் ஓயா",
       "station_en": "Sengaloya Anicut Bridge",
-      "station_si": "Sengaloya Anicut Bridge",
-      "station_ta": "Sengaloya Anicut Bridge"
+      "station_si": "සෙංගල් ඔය පාලම",
+      "station_ta": "செங்கல் ஓயா பாலம்",
+      "basin_en": "Deduru Oya Basin",
+      "basin_si": "දැදුරු ඔය ද්‍රෝණිය",
+      "basin_ta": "தெதுரு ஓயா படுகை"
     }
   },
   "Sengaloya Anicut Bridge": {
@@ -3626,13 +3676,10 @@
     "unitId": "I33",
     "deviceKey": "6p9gxoy9vww8",
     "basin": "deduru_oya",
+    "isTributary": true,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
       "latitude": 7.57,
       "longitude": 80.05
@@ -3640,15 +3687,18 @@
     "district": "Kurunegala",
     "province": "North Western",
     "i18n": {
-      "en": "Sengaloya Anicut Bridge, Sri Lanka",
-      "si": "Sengaloya Anicut Bridge, ශ්‍රී ලංකාව",
-      "ta": "Sengaloya Anicut Bridge, இலங்கை",
-      "river_en": "Sengaloya Anicut Bridge",
-      "river_si": "Sengaloya Anicut Bridge",
-      "river_ta": "Sengaloya Anicut Bridge",
+      "en": "Sengal Oya — Anicut Bridge, Sri Lanka",
+      "si": "සෙංගල් ඔය — අමුණ පාලම, ශ්‍රී ලංකාව",
+      "ta": "செங்கல் ஓயா — அணைக்கட்டு பாலம், இலங்கை",
+      "river_en": "Sengal Oya",
+      "river_si": "සෙංගල් ඔය",
+      "river_ta": "செங்கல் ஓயா",
       "station_en": "Sengaloya Anicut Bridge",
-      "station_si": "Sengaloya Anicut Bridge",
-      "station_ta": "Sengaloya Anicut Bridge"
+      "station_si": "සෙංගල් ඔය පාලම",
+      "station_ta": "செங்கல் ஓயா பாலம்",
+      "basin_en": "Deduru Oya Basin",
+      "basin_si": "දැදුරු ඔය ද්‍රෝණිය",
+      "basin_ta": "தெதுரு ஓயா படுகை"
     }
   },
   "3qptc8vf0fgg": {
@@ -3657,13 +3707,10 @@
     "unitId": "I34",
     "deviceKey": "3qptc8vf0fgg",
     "basin": "deduru_oya",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
       "latitude": 7.581,
       "longitude": 79.882
@@ -3671,15 +3718,18 @@
     "district": "Puttalam",
     "province": "North Western",
     "i18n": {
-      "en": "Deduru Oya Bridge, Sri Lanka",
-      "si": "Deduru Oya Bridge, ශ්‍රී ලංකාව",
-      "ta": "Deduru Oya Bridge, இலங்கை",
-      "river_en": "Deduru Oya Bridge",
-      "river_si": "Deduru Oya Bridge",
-      "river_ta": "Deduru Oya Bridge",
+      "en": "Deduru Oya — Deduru Oya Bridge, Sri Lanka",
+      "si": "දැදුරු ඔය — දැදුරු ඔය පාලම, ශ්‍රී ලංකාව",
+      "ta": "தெதுரு ஓயா — தெதுரு ஓயா பாலம், இலங்கை",
+      "river_en": "Deduru Oya",
+      "river_si": "දැදුරු ඔය",
+      "river_ta": "தெதுரு ஓயா",
       "station_en": "Deduru Oya Bridge",
-      "station_si": "Deduru Oya Bridge",
-      "station_ta": "Deduru Oya Bridge"
+      "station_si": "දැදුරු ඔය පාලම",
+      "station_ta": "தெதுரு ஓயா பாலம்",
+      "basin_en": "Deduru Oya Basin",
+      "basin_si": "දැදුරු ඔය ද්‍රෝණිය",
+      "basin_ta": "தெதுரு ஓயா படுகை"
     }
   },
   "Deduru Oya Bridge": {
@@ -3688,13 +3738,10 @@
     "unitId": "I34",
     "deviceKey": "3qptc8vf0fgg",
     "basin": "deduru_oya",
+    "isTributary": false,
     "maxLevel": 6,
-    "thresholds": {
-      "alert": 2.5,
-      "minor": 3.5,
-      "major": 4.5,
-      "critical": 5.5
-    },
+    "hasOfficialThresholds": false,
+    "thresholds": {},
     "coordinates": {
       "latitude": 7.581,
       "longitude": 79.882
@@ -3702,15 +3749,18 @@
     "district": "Puttalam",
     "province": "North Western",
     "i18n": {
-      "en": "Deduru Oya Bridge, Sri Lanka",
-      "si": "Deduru Oya Bridge, ශ්‍රී ලංකාව",
-      "ta": "Deduru Oya Bridge, இலங்கை",
-      "river_en": "Deduru Oya Bridge",
-      "river_si": "Deduru Oya Bridge",
-      "river_ta": "Deduru Oya Bridge",
+      "en": "Deduru Oya — Deduru Oya Bridge, Sri Lanka",
+      "si": "දැදුරු ඔය — දැදුරු ඔය පාලම, ශ්‍රී ලංකාව",
+      "ta": "தெதுரு ஓயா — தெதுரு ஓயா பாலம், இலங்கை",
+      "river_en": "Deduru Oya",
+      "river_si": "දැදුරු ඔය",
+      "river_ta": "தெதுரு ஓயா",
       "station_en": "Deduru Oya Bridge",
-      "station_si": "Deduru Oya Bridge",
-      "station_ta": "Deduru Oya Bridge"
+      "station_si": "දැදුරු ඔය පාලම",
+      "station_ta": "தெதுரு ஓயா பாலம்",
+      "basin_en": "Deduru Oya Basin",
+      "basin_si": "දැදුරු ඔය ද්‍රෝණිය",
+      "basin_ta": "தெதுரு ஓயா படுகை"
     }
   },
   "1914pvgcfeqs": {
@@ -3719,11 +3769,13 @@
     "unitId": "KAC",
     "deviceKey": "1914pvgcfeqs",
     "basin": "mahaweli_river",
+    "isTributary": false,
     "maxLevel": 12,
+    "hasOfficialThresholds": true,
     "thresholds": {
-      "alert": 5,
-      "minor": 6,
-      "major": 8
+      "alert": 5.0,
+      "minor": 6.0,
+      "major": 8.0
     },
     "coordinates": {
       "latitude": 7.2608,
@@ -3740,7 +3792,10 @@
       "river_ta": "மகாவலி ஆறு",
       "station_en": "Peradeniya Station",
       "station_si": "පේරාදෙණිය මධ්‍යස්ථානය",
-      "station_ta": "பேராதனை நிலையம்"
+      "station_ta": "பேராதனை நிலையம்",
+      "basin_en": "Mahaweli Ganga Basin",
+      "basin_si": "මහවැලි ගං ද්‍රෝණිය",
+      "basin_ta": "மகாவலி கங்கை படுகை"
     }
   },
   "Mahaweli River Peradeniya": {
@@ -3749,11 +3804,13 @@
     "unitId": "KAC",
     "deviceKey": "1914pvgcfeqs",
     "basin": "mahaweli_river",
+    "isTributary": false,
     "maxLevel": 12,
+    "hasOfficialThresholds": true,
     "thresholds": {
-      "alert": 5,
-      "minor": 6,
-      "major": 8
+      "alert": 5.0,
+      "minor": 6.0,
+      "major": 8.0
     },
     "coordinates": {
       "latitude": 7.2608,
@@ -3770,7 +3827,165 @@
       "river_ta": "மகாவலி ஆறு",
       "station_en": "Peradeniya Station",
       "station_si": "පේරාදෙණිය මධ්‍යස්ථානය",
-      "station_ta": "பேராதனை நிலையம்"
+      "station_ta": "பேராதனை நிலையம்",
+      "basin_en": "Mahaweli Ganga Basin",
+      "basin_si": "මහවැලි ගං ද්‍රෝණිය",
+      "basin_ta": "மகாவலி கங்கை படுகை"
+    }
+  },
+  "Galatura Oya (Ayagama)": {
+    "id": "6nb2troqa5c0",
+    "location": "Galathura Oya (Ayagama)",
+    "unitId": "ID4",
+    "deviceKey": "6nb2troqa5c0",
+    "basin": "ratnapura",
+    "isTributary": true,
+    "maxLevel": 12,
+    "hasOfficialThresholds": false,
+    "thresholds": {},
+    "coordinates": {
+      "latitude": 6.6492,
+      "longitude": 80.2979
+    },
+    "district": "Ratnapura",
+    "province": "Sabaragamuwa",
+    "i18n": {
+      "en": "Galatura Oya — Ayagama Station, Sri Lanka",
+      "si": "ගලතුර ඔය — අයගම මධ්‍යස්ථානය, ශ්‍රී ලංකාව",
+      "ta": "கலதுர ஓயா — அயகம நிலையம், இலங்கை",
+      "river_en": "Galatura Oya",
+      "river_si": "ගලතුර ඔය",
+      "river_ta": "கலதுர ஓயா",
+      "station_en": "Ayagama Station",
+      "station_si": "අයගම මධ්‍යස්ථානය",
+      "station_ta": "அயகம நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
+    }
+  },
+  "Kuru Ganga (Kuruwita)": {
+    "id": "76k6cqo0ipwk",
+    "location": "Kuru Ganga (Kuruvita)",
+    "unitId": "ID3",
+    "deviceKey": "76k6cqo0ipwk",
+    "basin": "ratnapura",
+    "isTributary": true,
+    "maxLevel": 12,
+    "hasOfficialThresholds": false,
+    "thresholds": {},
+    "coordinates": {
+      "latitude": 6.7987,
+      "longitude": 80.3684
+    },
+    "district": "Ratnapura",
+    "province": "Sabaragamuwa",
+    "i18n": {
+      "en": "Kuru Ganga — Kuruwita Station, Sri Lanka",
+      "si": "කුරු ගඟ — කුරුවිට මධ්‍යස්ථානය, ශ්‍රී ලංකාව",
+      "ta": "குரு கங்கை — குருவிட்ட நிலையம், இலங்கை",
+      "river_en": "Kuru Ganga",
+      "river_si": "කුරු ගඟ",
+      "river_ta": "குரு கங்கை",
+      "station_en": "Kuruwita Station",
+      "station_si": "කුරුවිට මධ්‍යස්ථානය",
+      "station_ta": "குருவிட்ட நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
+    }
+  },
+  "Wee Ganga (Kahawatta)": {
+    "id": "5f4al4atv8ws",
+    "location": "Wey Ganga (Kahawaththa)",
+    "unitId": "ID7",
+    "deviceKey": "5f4al4atv8ws",
+    "basin": "ratnapura",
+    "isTributary": true,
+    "maxLevel": 12,
+    "hasOfficialThresholds": false,
+    "thresholds": {},
+    "coordinates": {
+      "latitude": 6.5817,
+      "longitude": 80.5736
+    },
+    "district": "Ratnapura",
+    "province": "Sabaragamuwa",
+    "i18n": {
+      "en": "Wee Ganga — Kahawatta Station, Sri Lanka",
+      "si": "වී ගඟ — කහවත්ත මධ්‍යස්ථානය, ශ්‍රී ලංකාව",
+      "ta": "வீ கங்கை — கஹவத்த நிலையம், இலங்கை",
+      "river_en": "Wee Ganga",
+      "river_si": "වී ගඟ",
+      "river_ta": "வீ கங்கை",
+      "station_en": "Kahawatta Station",
+      "station_si": "කහවත්ත මධ්‍යස්ථානය",
+      "station_ta": "கஹவத்த நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
+    }
+  },
+  "Denawaka Ganga (Palmadulla)": {
+    "id": "1kp1hhh7zbu",
+    "location": "Denawaka Ganga (Pelmadulla)",
+    "unitId": "ID5",
+    "deviceKey": "1kp1hhh7zbu",
+    "basin": "ratnapura",
+    "isTributary": true,
+    "maxLevel": 12,
+    "hasOfficialThresholds": false,
+    "thresholds": {},
+    "coordinates": {
+      "latitude": 6.6215,
+      "longitude": 80.5455
+    },
+    "district": "Ratnapura",
+    "province": "Sabaragamuwa",
+    "i18n": {
+      "en": "Denawaka Ganga — Pelmadulla Station, Sri Lanka",
+      "si": "දෙනවක ගඟ — පැල්මඩුල්ල මධ්‍යස්ථානය, ශ්‍රී ලංකාව",
+      "ta": "தெனவக கங்கை — பெல்மடுல்ல நிலையம், இலங்கை",
+      "river_en": "Denawaka Ganga",
+      "river_si": "දෙනවක ගඟ",
+      "river_ta": "தெனவக கங்கை",
+      "station_en": "Pelmadulla Station",
+      "station_si": "පැල්මඩුල්ල මධ්‍යස්ථානය",
+      "station_ta": "பெல்மடுல்ல நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
+    }
+  },
+  "Kiriella Ganga (Elapatha)": {
+    "id": "2q6uiwmovjcw",
+    "location": "Niriella Ganga (Elapatha)",
+    "unitId": "ID8",
+    "deviceKey": "2q6uiwmovjcw",
+    "basin": "ratnapura",
+    "isTributary": true,
+    "maxLevel": 12,
+    "hasOfficialThresholds": false,
+    "thresholds": {},
+    "coordinates": {
+      "latitude": 6.6316,
+      "longitude": 80.3656
+    },
+    "district": "Ratnapura",
+    "province": "Sabaragamuwa",
+    "i18n": {
+      "en": "Niriella Ganga — Elapatha Station, Sri Lanka",
+      "si": "නිරිඇල්ල ගඟ — ඇලපාත මධ්‍යස්ථානය, ශ්‍රී ලංකාව",
+      "ta": "நிரியெல்ல கங்கை — எலபாத நிலையம், இலங்கை",
+      "river_en": "Niriella Ganga",
+      "river_si": "නිරිඇල්ල ගඟ",
+      "river_ta": "நிரியெல்ல கங்கை",
+      "station_en": "Elapatha Station",
+      "station_si": "ඇලපාත මධ්‍යස්ථානය",
+      "station_ta": "எலபாத நிலையம்",
+      "basin_en": "Kalu Ganga Basin",
+      "basin_si": "කළු ගං ද්‍රෝණිය",
+      "basin_ta": "களு கங்கை படுகை"
     }
   }
 }

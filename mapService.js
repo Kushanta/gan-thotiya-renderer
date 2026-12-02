@@ -68,33 +68,41 @@ async function getStationMapHTML(lat, lon, stationName, district, riverName) {
   const x0 = coords.xTile;
   const y0 = coords.yTile;
 
-  const [t00, t10, t01, t11] = await Promise.all([
-    downloadTile(zoom, x0, y0),
-    downloadTile(zoom, x0 + 1, y0),
-    downloadTile(zoom, x0, y0 + 1),
-    downloadTile(zoom, x0 + 1, y0 + 1)
-  ]);
+  // Fetch 3x3 tile grid centered around (x0, y0) to prevent any empty edges
+  const offsets = [-1, 0, 1];
+  const tilePromises = [];
+  for (const dy of offsets) {
+    for (const dx of offsets) {
+      tilePromises.push(downloadTile(zoom, x0 + dx, y0 + dy));
+    }
+  }
+  const tiles = await Promise.all(tilePromises);
 
-  if (!t00 || !t10 || !t01 || !t11) {
+  // Fallback gracefully if center tile failed
+  if (!tiles[4]) {
     return null;
   }
 
   const xPixel = (coords.xExact - x0) * 256;
   const yPixel = (coords.yExact - y0) * 256;
 
-  const containerW = 380;
-  const containerH = 370;
-  const left = Math.round(containerW / 2 - xPixel);
-  const top = Math.round(containerH / 2 - yPixel);
+  const containerW = 400;
+  const containerH = 452;
+  // Center tile (dx=0, dy=0) starts at (256, 256) inside the 768x768 3x3 grid
+  const left = Math.round(containerW / 2 - (xPixel + 256));
+  const top = Math.round(containerH / 2 - (yPixel + 256));
+
+  const tileImgs = tiles.map((src) =>
+    src
+      ? `<img src="${src}" style="width:256px;height:256px;display:block" />`
+      : `<div style="width:256px;height:256px;background:#e2e8f0"></div>`
+  ).join('');
 
   return `
-    <div style="position:relative;width:${containerW}px;height:${containerH}px;overflow:hidden;background:#e5e7eb;border-radius:0 0 16px 16px">
-      <!-- 2x2 OpenStreetMap Tiles Grid -->
-      <div style="position:absolute;left:${left}px;top:${top}px;width:512px;height:512px;display:grid;grid-template-columns:256px 256px;">
-        <img src="${t00}" style="width:256px;height:256px;display:block" />
-        <img src="${t10}" style="width:256px;height:256px;display:block" />
-        <img src="${t01}" style="width:256px;height:256px;display:block" />
-        <img src="${t11}" style="width:256px;height:256px;display:block" />
+    <div style="position:relative;width:${containerW}px;height:${containerH}px;overflow:hidden;background:#e5e7eb;border-radius:0 0 18px 18px">
+      <!-- 3x3 OpenStreetMap Tiles Grid -->
+      <div style="position:absolute;left:${left}px;top:${top}px;width:768px;height:768px;display:grid;grid-template-columns:256px 256px 256px;">
+        ${tileImgs}
       </div>
 
       <!-- Pulse Effect under Pin -->

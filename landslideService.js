@@ -226,6 +226,32 @@ function parseDatesFromReport(pdfText, tableDateStr, tableTimeStr, pdfUrl) {
   return { issued, validFrom: issued, validUntil, bulletinNo };
 }
 
+// Clean raw PDF text fragment into clean DS division names
+function cleanDsParts(rawText) {
+  if (!rawText) return [];
+  let text = String(rawText)
+    .replace(/[*•↓↑▪►]+/g, ' ')
+    .replace(/Divisional\s+Secretariat\s+Division\(?s?\)?\s*(\(DSD\))?/gi, '')
+    .replace(/\bDSD\b/gi, '')
+    .replace(/\band\s+surrounding\s+areas\.?/gi, '')
+    .replace(/\bsurrounding\s+areas\.?/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!text || /^no\s+warning|none|-+$/i.test(text)) return [];
+
+  // Split by commas/semicolons/pipes AND " and "
+  const chunks = text.split(/[,;|/]+|\s+and\s+/i);
+  const out = [];
+  for (let c of chunks) {
+    c = c.replace(/^[\s\-–.:()]+|[\s\-–.:()]+$/g, '').trim();
+    if (c.length > 2 && c.length < 42 && !/^(and|or|all|ds|divisions?|secretariat|areas?|the|of|in)$/i.test(c)) {
+      if (!out.includes(c)) out.push(c);
+    }
+  }
+  return out;
+}
+
 // Parse Level 3 / Level 2 / Level 1 districts and DS divisions from PDF text
 function parseWarningsFromPdfText(pdfText) {
   const byDistrict = {}; // district -> { levelNum, levelKey, dsDivisions: [] }
@@ -271,12 +297,9 @@ function parseWarningsFromPdfText(pdfText) {
               dsDivisions: []
             };
           }
-          if (remainder && !/^no\s+warning|none|-+$/i.test(remainder)) {
-            const parts = remainder.split(/[,;•|/]+/).map(s => s.trim()).filter(s => s.length > 2 && !/^(and|ds|divisions?|secretariat)$/i.test(s));
-            for (const p of parts) {
-              if (!byDistrict[dist].dsDivisions.includes(p)) {
-                byDistrict[dist].dsDivisions.push(p);
-              }
+          for (const p of cleanDsParts(remainder)) {
+            if (!byDistrict[dist].dsDivisions.includes(p)) {
+              byDistrict[dist].dsDivisions.push(p);
             }
           }
           break;
@@ -292,12 +315,9 @@ function parseWarningsFromPdfText(pdfText) {
 
     // Continuation line of DS divisions under currentDistrict
     if (currentDistrict && !/^(issued|valid|note|page\s+\d|national\s+building|disaster\s+management|remarks|call\s+117)/i.test(lower)) {
-      const parts = line.split(/[,;•|/]+/).map(s => s.trim()).filter(s => s.length > 2 && !/^(and|or|all|ds|divisions?)$/i.test(s));
-      if (parts.length > 0 && parts.every(p => p.length < 40)) {
-        for (const p of parts) {
-          if (!byDistrict[currentDistrict].dsDivisions.includes(p)) {
-            byDistrict[currentDistrict].dsDivisions.push(p);
-          }
+      for (const p of cleanDsParts(line)) {
+        if (!byDistrict[currentDistrict].dsDivisions.includes(p)) {
+          byDistrict[currentDistrict].dsDivisions.push(p);
         }
       }
     }
@@ -342,11 +362,12 @@ async function getLatestLandslideReport(forceRefresh = false) {
   let tableDate = null;
   let tableTime = null;
   let reportTitle = 'NBRO / DMC Landslide Early Warning Bulletin';
+  let recent24hReports = [];
   let floodSupportFallback = { pdfUrl: null, byDistrict: {} };
 
   const fetchOpts = { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GanThotiyaBot/1.2)' } };
 
-  // 1. Fetch DMC Landslide Reports table
+  // 1. Fetch DMC Landslide Reports table (parse all rows on page 1 to detect reports issued in past 24h)
   try {
     const controller = new AbortController();
     const t = setTimeout(() => controller.abort(), 10000);
@@ -355,13 +376,26 @@ async function getLatestLandslideReport(forceRefresh = false) {
 
     if (res.ok) {
       const html = await res.text();
-      // Match the first table row with a PDF link in /images/dmcreports/
-      const rowMatch = html.match(/<tr[^>]*>[\s\S]*?<td[^>]*>([\s\S]*?)<\/td>[\s\S]*?<td[^>]*>(\d{4}-\d{2}-\d{2})<\/td>[\s\S]*?<td[^>]*>(\d{1,2}:\d{2})<\/td>[\s\S]*?href=["']([^"']*\/images\/dmcreports\/[^"']+\.pdf)["'][\s\S]*?<\/tr>/i);
-      if (rowMatch) {
-        reportTitle = rowMatch[1].replace(/<[^>]+>/g, '').trim() || reportTitle;
-        tableDate = rowMatch[2].trim();
-        tableTime = rowMatch[3].trim();
-        pdfUrl = rowMatch[4].startsWith('http') ? rowMatch[4] : `https://www.dmc.gov.lk${rowMatch[4].startsWith('/') ? '' : '/'}${rowMatch[4]}`;
+      const rowRegex = /<tr[^>]*>[\s\S]*?<td[^>]*>([\s\S]*?)<\/td>[\s\S]*?<td[^>]*>(\d{4}-\d{2}-\d{2})<\/td>[\s\S]*?<td[^>]*>(\d{1,2}:\d{2})<\/td>[\s\S]*?href=["']([^"']*\/images\/dmcreports\/[^"']+\.pdf)["'][\s\S]*?<\/tr>/gi;
+      const allRows = [];
+      let rm;
+      while ((rm = rowRegex.exec(html)) !== null) {
+        const rTitle = rm[1].replace(/<[^>]+>/g, '').trim() || 'NBRO / DMC Landslide Early Warning';
+        const rDate = rm[2].trim();
+        const rTime = rm[3].trim();
+        const rUrl = rm[4].startsWith('http') ? rm[4] : `https://www.dmc.gov.lk${rm[4].startsWith('/') ? '' : '/'}${rm[4]}`;
+        const dm = rDate.match(/(\d{4})-(\d{2})-(\d{2})/);
+        const tm = rTime.match(/(\d{1,2}):(\d{2})/);
+        const rIssued = dm ? makeColomboDateObj(dm[1], dm[2], dm[3], tm ? Number(tm[1]) : 16, tm ? Number(tm[2]) : 0) : null;
+        allRows.push({ title: rTitle, date: rDate, time: rTime, pdfUrl: rUrl, issued: rIssued });
+      }
+
+      if (allRows.length > 0) {
+        reportTitle = allRows[0].title;
+        tableDate = allRows[0].date;
+        tableTime = allRows[0].time;
+        pdfUrl = allRows[0].pdfUrl;
+        recent24hReports = allRows.filter(r => r.issued && (now - r.issued.utcMs) <= 24 * 3600 * 1000 && (now - r.issued.utcMs) >= -3600 * 1000);
       } else {
         const hrefMatch = html.match(/href=["']([^"']*\/images\/dmcreports\/[^"']+\.pdf)["']/i);
         if (hrefMatch) {
@@ -452,6 +486,7 @@ async function getLatestLandslideReport(forceRefresh = false) {
     byDistrict: parsedByDistrict,
     activeAffectedMap: affectedMap,
     lastReportAffectedMap,
+    recent24hReports,
     fetchedAt: new Date(now).toISOString()
   };
 
@@ -498,10 +533,42 @@ async function getDistrictLandslideStatus(districtInput, forceRefresh = false) {
   };
 }
 
+// Get summary of all Landslide bulletins issued in the past 24 hours + latest national breakdown
+async function getRecent24hLandslideSummary(forceRefresh = false) {
+  const report = await getLatestLandslideReport(forceRefresh);
+  const byDistSummary = Object.entries(report.byDistrict || {}).map(([dist, info]) => ({
+    district: dist,
+    levelNum: info.levelNum,
+    dsDivisions: info.dsDivisions
+  })).sort((a, b) => b.levelNum - a.levelNum);
+
+  const topDistrict = byDistSummary.length > 0 ? byDistSummary[0].district : 'Ratnapura';
+
+  return {
+    sourceAvailable: report.sourceAvailable,
+    hasRecent24hReports: (report.recent24hReports || []).length > 0,
+    recent24hReports: report.recent24hReports || [],
+    latestReport: {
+      title: report.reportTitle,
+      bulletinNo: report.bulletinNo,
+      issued: report.issued,
+      validUntil: report.validUntil,
+      isExpired: report.isExpired,
+      overallLevelNum: report.overallLevelNum,
+      overallLevelKey: report.overallLevelKey,
+      pdfUrl: report.pdfUrl,
+      pdfFilename: report.pdfFilename,
+      districts: byDistSummary
+    },
+    topDistrict
+  };
+}
+
 module.exports = {
   DISTRICTS_25,
   DISTRICT_TO_PROVINCE,
   normalizeDistrictName,
   getLatestLandslideReport,
-  getDistrictLandslideStatus
+  getDistrictLandslideStatus,
+  getRecent24hLandslideSummary
 };

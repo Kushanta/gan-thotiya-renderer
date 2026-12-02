@@ -1,7 +1,7 @@
 const http = require('http');
 const url = require('url');
 const { renderDashboardImage, renderAdvisoryImage, renderLandslideAdvisoryImage } = require('./renderer');
-const { getLatestLandslideReport, getDistrictLandslideStatus } = require('./landslideService');
+const { getLatestLandslideReport, getDistrictLandslideStatus, getRecent24hLandslideSummary } = require('./landslideService');
 const stations = require('./stations.json');
 
 const PORT = process.env.PORT || 5050;
@@ -110,6 +110,21 @@ const server = http.createServer(async (req, res) => {
       console.log(`[${new Date().toISOString()}] ✅ Advisory map rendered (${imageBuffer.length} bytes in ${elapsed}ms)`);
     } catch (err) {
       console.error(`[${new Date().toISOString()}] ❌ Advisory render error:`, err);
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  // Past 24h Landslide Bulletins & National Summary: /api/landslide/recent
+  if (pathname === '/api/landslide/recent') {
+    const query = parsedUrl.query;
+    const force = query.force === '1' || query.force === 'true';
+    try {
+      const summary = await getRecent24hLandslideSummary(force);
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' });
+      res.end(JSON.stringify(summary));
+    } catch (err) {
       res.writeHead(500, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ error: err.message }));
     }

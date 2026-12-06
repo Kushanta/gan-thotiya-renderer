@@ -411,7 +411,11 @@ body {
 
       <svg viewBox="0 0 760 380" style="flex:1;min-height:0;width:100%;margin-top:8px">
         <defs>
-          <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3B82F6" stop-opacity=".32"></stop><stop offset="1%" stop-color="#3B82F6" stop-opacity="0"></stop></linearGradient>
+          <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2563EB" stop-opacity="0.48"></stop>
+            <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.28"></stop>
+            <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.08"></stop>
+          </linearGradient>
         </defs>
 
         <!-- Dynamic Y Grid Lines & Labels -->

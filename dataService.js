@@ -84,7 +84,121 @@ const riverCache = new Map();   // 5 min TTL
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
-// Fetch live weather telemetry from Open-Meteo (3 retries, 10s timeout)
+// Map met.no symbol_code or wttr weatherCode to trilingual condition
+function mapSymbolToCondition(symbolCode) {
+  const s = String(symbolCode || '').toLowerCase();
+  if (s.includes('thunder')) return getWeatherConditionLabel(95);
+  if (s.includes('heavyrain') || s.includes('rain')) return getWeatherConditionLabel(63);
+  if (s.includes('lightrain') || s.includes('drizzle') || s.includes('sleet')) return getWeatherConditionLabel(53);
+  if (s.includes('fog')) return getWeatherConditionLabel(45);
+  if (s.includes('cloudy') && !s.includes('partly')) return getWeatherConditionLabel(3);
+  if (s.includes('partly') || s.includes('fair')) return getWeatherConditionLabel(2);
+  if (s.includes('clear')) return getWeatherConditionLabel(0);
+  return getWeatherConditionLabel(null);
+}
+
+function mapWttrCodeToWmo(code) {
+  const c = Number(code);
+  if ([200, 386, 389, 392, 395].includes(c)) return 95;
+  if ([296, 299, 302, 305, 308, 353, 356, 359].includes(c)) return 63;
+  if ([176, 263, 266, 293].includes(c)) return 53;
+  if ([143, 248, 260].includes(c)) return 45;
+  if (c === 122 || c === 119) return 3;
+  if (c === 116) return 2;
+  if (c === 113) return 0;
+  return 2;
+}
+
+async function fetchMetNoWeather(lat, lng) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const url = `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat.toFixed(4)}&lon=${lng.toFixed(4)}`;
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'GanThotiyaBot/1.4 (+https://gan-thotiya-renderer.onrender.com)' },
+      signal: controller.signal
+    });
+    if (!res.ok) throw new Error(`met.no status ${res.status}`);
+    const data = await res.json();
+    const ts = data && data.properties && Array.isArray(data.properties.timeseries) ? data.properties.timeseries : [];
+    if (!ts.length) throw new Error('met.no empty timeseries');
+
+    const cur = ts[0].data || {};
+    const inst = cur.instant && cur.instant.details ? cur.instant.details : {};
+    if (inst.air_temperature === undefined || inst.relative_humidity === undefined || inst.air_pressure_at_sea_level === undefined) {
+      throw new Error('met.no missing core fields');
+    }
+
+    const windDeg = inst.wind_from_direction !== undefined ? Math.round(inst.wind_from_direction) : 0;
+    const windKmh = inst.wind_speed !== undefined ? (Number(inst.wind_speed) * 3.6).toFixed(1) : '--';
+    const next1 = cur.next_1_hours || {};
+    const rain1h = next1.details && next1.details.precipitation_amount !== undefined ? Number(next1.details.precipitation_amount) : 0;
+    const symbolCode = (next1.summary && next1.summary.symbol_code) ||
+      (cur.next_6_hours && cur.next_6_hours.summary && cur.next_6_hours.summary.symbol_code) || '';
+
+    // Estimate recent 24h precipitation across available hourly blocks when wttr/OM unavailable
+    let estRain = 0;
+    for (let i = 0; i < Math.min(24, ts.length); i++) {
+      const n1 = ts[i].data && ts[i].data.next_1_hours && ts[i].data.next_1_hours.details;
+      if (n1 && n1.precipitation_amount !== undefined) estRain += Number(n1.precipitation_amount) || 0;
+    }
+
+    return {
+      temperature: Number(inst.air_temperature).toFixed(1),
+      humidity: Math.round(inst.relative_humidity),
+      pressure: Math.round(inst.air_pressure_at_sea_level),
+      currentRain: Math.max(0, rain1h).toFixed(1),
+      windSpeed: windKmh,
+      windDirection: windDeg,
+      windCompass: getCompassDirection(windDeg),
+      rainfall24h: (Math.round(Math.max(0, estRain) * 10) / 10).toFixed(1),
+      weatherCode: null,
+      condition: mapSymbolToCondition(symbolCode),
+      isFallback: false
+    };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function fetchWttrWeather(lat, lng) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const url = `https://wttr.in/${lat.toFixed(4)},${lng.toFixed(4)}?format=j1`;
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'GanThotiyaBot/1.4 (+https://gan-thotiya-renderer.onrender.com)' },
+      signal: controller.signal
+    });
+    if (!res.ok) throw new Error(`wttr.in status ${res.status}`);
+    const data = await res.json();
+    const cur = Array.isArray(data.current_condition) ? data.current_condition[0] : null;
+    if (!cur || cur.temp_C === undefined) throw new Error('wttr.in missing current_condition');
+
+    const hourly = data.weather && data.weather[0] && Array.isArray(data.weather[0].hourly) ? data.weather[0].hourly : [];
+    const rain24h = Math.round(hourly.reduce((sum, h) => sum + (parseFloat(h.precipMM) || 0), 0) * 10) / 10;
+    const windDeg = cur.winddirDegree !== undefined ? Math.round(Number(cur.winddirDegree)) : 0;
+    const wmoCode = mapWttrCodeToWmo(cur.weatherCode);
+
+    return {
+      temperature: Number(cur.temp_C).toFixed(1),
+      humidity: Math.round(Number(cur.humidity || 0)),
+      pressure: Math.round(Number(cur.pressure || 1010)),
+      currentRain: Math.max(0, parseFloat(cur.precipMM) || 0).toFixed(1),
+      windSpeed: cur.windspeedKmph !== undefined ? Number(cur.windspeedKmph).toFixed(1) : '--',
+      windDirection: windDeg,
+      windCompass: getCompassDirection(windDeg),
+      rainfall24h: Math.max(0, rain24h).toFixed(1),
+      weatherCode: wmoCode,
+      condition: getWeatherConditionLabel(wmoCode),
+      isFallback: false
+    };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+// Fetch live weather telemetry (Open-Meteo primary -> wttr.in / met.no fallback on 429 or error)
 async function fetchOpenMeteoData(lat, lng) {
   const cacheKey = `${lat.toFixed(3)},${lng.toFixed(3)}`;
   const now = Date.now();
@@ -97,17 +211,21 @@ async function fetchOpenMeteoData(lat, lng) {
 
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,surface_pressure,rain,precipitation,weather_code,wind_speed_10m,wind_direction_10m&hourly=precipitation&past_hours=24&forecast_hours=1&timezone=Asia%2FColombo`;
 
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let attempt = 1; attempt <= 2; attempt++) {
     try {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 10000);
+      const timeout = setTimeout(() => controller.abort(), 7000);
 
       const res = await fetch(url, {
-        headers: { 'User-Agent': 'GanThotiyaBot/1.2' },
+        headers: { 'User-Agent': 'GanThotiyaBot/1.4' },
         signal: controller.signal
       });
       clearTimeout(timeout);
 
+      if (res.status === 429) {
+        console.warn('⚠️ Open-Meteo returned 429 rate-limit; switching to fallback providers');
+        break;
+      }
       if (!res.ok) throw new Error(`Open-Meteo status ${res.status}`);
       const data = await res.json();
 
@@ -153,9 +271,36 @@ async function fetchOpenMeteoData(lat, lng) {
       console.log(`✅ Open-Meteo OK [attempt ${attempt}] (${cacheKey}): ${temp}°C, ${hum}%, ${press}hPa, rain=${currentRain}mm/h`);
       return result;
     } catch (err) {
-      console.warn(`⚠️ Open-Meteo attempt ${attempt}/3 failed: ${err.message}`);
-      if (attempt < 3) await sleep(1200 * attempt);
+      console.warn(`⚠️ Open-Meteo attempt ${attempt}/2 failed: ${err.message}`);
+      if (attempt < 2) await sleep(800);
     }
+  }
+
+  // Try wttr.in & met.no in parallel when Open-Meteo fails/rate-limits
+  try {
+    const [wttrRes, metRes] = await Promise.allSettled([
+      fetchWttrWeather(lat, lng),
+      fetchMetNoWeather(lat, lng)
+    ]);
+    const wttr = wttrRes.status === 'fulfilled' ? wttrRes.value : null;
+    const met = metRes.status === 'fulfilled' ? metRes.value : null;
+    const chosen = wttr || met;
+    if (chosen) {
+      if (met && wttr) {
+        // Combine met.no high-precision instant readings with wttr.in 24h accumulated rainfall
+        chosen.temperature = met.temperature;
+        chosen.humidity = met.humidity;
+        chosen.pressure = met.pressure;
+        chosen.windSpeed = met.windSpeed;
+        chosen.windDirection = met.windDirection;
+        chosen.windCompass = met.windCompass;
+      }
+      weatherCache.set(cacheKey, { time: now, data: chosen });
+      console.log(`✅ Weather fallback OK (${cacheKey}): ${chosen.temperature}°C, ${chosen.humidity}%, 24h=${chosen.rainfall24h}mm`);
+      return chosen;
+    }
+  } catch (fbErr) {
+    console.warn(`⚠️ Weather fallbacks failed: ${fbErr.message}`);
   }
 
   if (weatherCache.has(cacheKey)) {
@@ -163,7 +308,7 @@ async function fetchOpenMeteoData(lat, lng) {
     return { ...weatherCache.get(cacheKey).data, isFallback: true };
   }
 
-  console.error('❌ Open-Meteo unavailable, using unavailable markers');
+  console.error('❌ All weather providers unavailable, using unavailable markers');
   return {
     temperature: "--",
     humidity: "--",

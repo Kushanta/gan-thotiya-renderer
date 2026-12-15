@@ -4,6 +4,14 @@
  * in Sinhala (si), English (en), and Tamil (ta).
  */
 
+const { parseColomboDateParts } = require('./dataService');
+
+const SHORT_MONTHS = {
+  si: ['ජන', 'පෙබ', 'මාර්', 'අප්‍රේ', 'මැයි', 'ජූනි', 'ජූලි', 'අගෝ', 'සැප්', 'ඔක්', 'නොවැ', 'දෙසැ'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  ta: ['ஜன', 'பிப்', 'மார்', 'ஏப்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆக', 'செப்', 'அக்', 'நவ', 'டிச']
+};
+
 function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -27,24 +35,25 @@ function getLocalizedStationLabel(station, lang) {
   return river || station.location || '';
 }
 
-function formatA4Timestamp(lang) {
-  const now = new Date();
-  const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Colombo' });
-  const parts = new Intl.DateTimeFormat('en-GB', { year: 'numeric', month: 'numeric', day: '2-digit', timeZone: 'Asia/Colombo' }).formatToParts(now);
-  const year = parts.find(p => p.type === 'year')?.value || '';
-  const monthIdx = Math.max(0, (parseInt(parts.find(p => p.type === 'month')?.value || '1', 10) || 1) - 1);
-  const day = parts.find(p => p.type === 'day')?.value || '';
+function formatA4Timestamp(lang, updatedAt) {
+  const p = parseColomboDateParts(updatedAt);
+  const timeStr = `${String(p.hour).padStart(2, '0')}:${String(p.minute).padStart(2, '0')}`;
+  const day = String(p.day).padStart(2, '0');
+  const mName = (SHORT_MONTHS[lang] || SHORT_MONTHS.en)[p.monthIdx] || '';
 
   if (lang === 'si') {
-    const siMonths = ['ජන', 'පෙබ', 'මාර්', 'අප්‍රේ', 'මැයි', 'ජූනි', 'ජූලි', 'අගෝ', 'සැප්', 'ඔක්', 'නොවැ', 'දෙසැ'];
-    return `${year} ${siMonths[monthIdx]} ${day} · ${timeStr} IST`;
+    return `${p.year} ${mName} ${day} · ${timeStr} IST`;
   }
-  if (lang === 'ta') {
-    const taMonths = ['ஜன', 'பிப்', 'மார்', 'ஏப்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆக', 'செப்', 'அக்', 'நவ', 'டிச'];
-    return `${day} ${taMonths[monthIdx]} ${year} · ${timeStr} IST`;
+  return `${day} ${mName} ${p.year} · ${timeStr} IST`;
+}
+
+function formatPointDateTime(ptDate, fallbackLabel, lang) {
+  if (!ptDate || ptDate.monthIdx === undefined || ptDate.day === undefined) {
+    return fallbackLabel || '--';
   }
-  const enMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  return `${day} ${enMonths[monthIdx]} ${year} · ${timeStr} IST`;
+  const mName = (SHORT_MONTHS[lang] || SHORT_MONTHS.en)[ptDate.monthIdx] || '';
+  const day = String(ptDate.day).padStart(2, '0');
+  return `${mName} ${day} · ${ptDate.hhmm || fallbackLabel || '--'}`;
 }
 
 function buildA4Shell(lang, title, innerHtml) {
@@ -253,29 +262,32 @@ function generateWaterLevelA4HTML(telemetry, rawLang = 'si') {
   const lvl = parseFloat(r.current);
   const validLevel = !isNaN(lvl);
   const stationLabel = getLocalizedStationLabel(st, lang);
-  const timestampStr = formatA4Timestamp(lang);
+  const timestampStr = formatA4Timestamp(lang, r.updatedAt);
 
   const rawHistory = Array.isArray(r.history) ? r.history.map(Number).filter(v => !isNaN(v)) : [];
   const rawLabels = Array.isArray(r.timeLabels) ? r.timeLabels : [];
+  const rawDates = Array.isArray(r.pointDates) ? r.pointDates : [];
   const pairCount = Math.min(rawHistory.length, rawLabels.length);
   const series = pairCount > 0 ? rawHistory.slice(-pairCount) : rawHistory;
   const labels = pairCount > 0 ? rawLabels.slice(-pairCount) : series.map((_, i) => `${String(i).padStart(2, '0')}:00`);
+  const dates = pairCount > 0 && rawDates.length >= pairCount ? rawDates.slice(-pairCount) : [];
 
   const gridCount = Math.min(24, series.length);
   const gridStart = Math.max(0, series.length - gridCount);
   const gridSeries = series.slice(gridStart);
   const gridLabels = labels.slice(gridStart);
+  const gridDates = dates.slice(gridStart);
 
   // Min / Max / Change
   let minVal = null, minTime = '--', maxVal = null, maxTime = '--';
   for (let i = 0; i < series.length; i++) {
     const v = series[i];
-    const t = labels[i] || '--';
+    const t = formatPointDateTime(dates[i], labels[i], lang);
     if (minVal === null || v < minVal) { minVal = v; minTime = t; }
     if (maxVal === null || v > maxVal) { maxVal = v; maxTime = t; }
   }
   const firstVal = series.length > 0 ? series[0] : null;
-  const firstTime = labels.length > 0 ? labels[0] : '--';
+  const firstTime = series.length > 0 ? formatPointDateTime(dates[0], labels[0], lang) : '--';
   const lastVal = series.length > 0 ? series[series.length - 1] : (validLevel ? lvl : null);
   const changeVal = (firstVal !== null && lastVal !== null) ? (lastVal - firstVal) : null;
   const recentBase = series.length >= 4 ? series[series.length - 4] : firstVal;
@@ -390,8 +402,8 @@ function generateWaterLevelA4HTML(telemetry, rawLang = 'si') {
   }
 
   const hourlyGridHtml = gridSeries.map((val, idx) => {
-    const t = gridLabels[idx] || '--';
-    return `<div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 10px;background:#F7F9FC;border-radius:8px"><span style="color:#5F6B7A">${escapeHtml(t)}</span><b>${val.toFixed(2)}</b></div>`;
+    const dtLabel = formatPointDateTime(gridDates[idx], gridLabels[idx], lang);
+    return `<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:5px 8px;background:#F7F9FC;border-radius:8px;white-space:nowrap"><span style="color:#5F6B7A">${escapeHtml(dtLabel)}</span><b style="font-size:12px">${val.toFixed(2)}</b></div>`;
   }).join('');
 
   // Localized headings
@@ -432,7 +444,6 @@ function generateWaterLevelA4HTML(telemetry, rawLang = 'si') {
   const lowStr = minVal !== null ? minVal.toFixed(2) : '--';
   const highStr = maxVal !== null ? maxVal.toFixed(2) : '--';
   const centerNum = validLevel ? lvl.toFixed(2) : '--';
-
   const noHourlyMsg = lang === 'si'
     ? 'පැයෙන් පැය දත්ත දැනට නොමැත'
     : (lang === 'ta' ? 'மணிநேரத் தரவு தற்போது இல்லை' : 'No hourly data available');
@@ -475,9 +486,9 @@ ${buildA4Header(subTitle, lblReportDate, timestampStr)}
 </div>
 
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
-  <div class="card" style="padding:12px 14px"><div class="h">${escapeHtml(lblLowest)}</div><div style="font-size:20px;font-weight:800;margin-top:6px">${lowStr} <span style="font-size:12px;color:#475467">m · ${escapeHtml(minTime)}</span></div></div>
-  <div class="card" style="padding:12px 14px"><div class="h">${escapeHtml(lblHighest)}</div><div style="font-size:20px;font-weight:800;margin-top:6px">${highStr} <span style="font-size:12px;color:#475467">m · ${escapeHtml(maxTime)}</span></div></div>
-  <div class="card" style="padding:12px 14px"><div class="h">${escapeHtml(lblChangeSince)}</div><div style="font-size:20px;font-weight:800;margin-top:6px">${changeStr} <span style="font-size:12px;color:#475467">m</span></div></div>
+  <div class="card" style="padding:12px 14px"><div class="h">${escapeHtml(lblLowest)}</div><div style="font-size:19px;font-weight:800;margin-top:6px;white-space:nowrap">${lowStr} <span style="font-size:11px;font-weight:600;color:#475467">m · ${escapeHtml(minTime)}</span></div></div>
+  <div class="card" style="padding:12px 14px"><div class="h">${escapeHtml(lblHighest)}</div><div style="font-size:19px;font-weight:800;margin-top:6px;white-space:nowrap">${highStr} <span style="font-size:11px;font-weight:600;color:#475467">m · ${escapeHtml(maxTime)}</span></div></div>
+  <div class="card" style="padding:12px 14px"><div class="h">${escapeHtml(lblChangeSince)}</div><div style="font-size:19px;font-weight:800;margin-top:6px;white-space:nowrap">${changeStr} <span style="font-size:11px;font-weight:600;color:#475467">m</span></div></div>
 </div>
 
 <div class="card" style="height:240px;display:flex;flex-direction:column">
@@ -685,7 +696,7 @@ function generateDataSourcesA4HTML(telemetry, rawLang = 'si') {
   const ls = telemetry.landslide || {};
 
   const stationLabel = getLocalizedStationLabel(st, lang);
-  const timestampStr = formatA4Timestamp(lang);
+  const timestampStr = formatA4Timestamp(lang, r.updatedAt);
 
   const lvlDisplay = r.current && r.current !== '--' ? `${r.current} m (${c.ringGauge})` : `-- (${c.ringGauge})`;
   const rain24Display = w.rainfall24h !== undefined && w.rainfall24h !== '--' ? `${w.rainfall24h} mm` : '-- mm';
@@ -715,10 +726,6 @@ function generateDataSourcesA4HTML(telemetry, rawLang = 'si') {
     <div class="sub" style="margin-top:6px"><b style="color:#344054">${escapeHtml(c.provProvidesLbl)}</b> ${escapeHtml(c.provProvides[i])}</div>
     <div class="sub" style="margin-top:4px"><b style="color:#344054">${escapeHtml(c.provFeedsLbl)}</b> ${escapeHtml(c.provFeeds[i])}</div>
   </div>`).join('');
-
-  const noHourlyMsg = lang === 'si'
-    ? 'පැයෙන් පැය දත්ත දැනට නොමැත'
-    : (lang === 'ta' ? 'மணிநேரத் தரவு தற்போது இல்லை' : 'No hourly data available');
 
   const body = `
 ${buildA4Header(c.subtitle, c.dateLabel, timestampStr)}

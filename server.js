@@ -79,7 +79,7 @@ async function handleStationRenderRoute(pathname, parsedUrl, res, prefix, label,
     res.writeHead(200, {
       'Content-Type': 'image/png',
       'Content-Length': imageBuffer.length,
-      'Cache-Control': 'public, max-age=300',
+      'Cache-Control': 'public, max-age=120',
       'X-Render-Time-Ms': elapsed.toString()
     });
     res.end(imageBuffer);
@@ -186,7 +186,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, {
         'Content-Type': 'image/png',
         'Content-Length': imageBuffer.length,
-        'Cache-Control': 'public, max-age=300',
+        'Cache-Control': 'public, max-age=120',
         'X-Render-Time-Ms': elapsed.toString()
       });
       res.end(imageBuffer);
@@ -269,7 +269,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, {
         'Content-Type': 'image/png',
         'Content-Length': imageBuffer.length,
-        'Cache-Control': 'public, max-age=300',
+        'Cache-Control': 'public, max-age=120',
         'X-Render-Time-Ms': elapsed.toString()
       });
       res.end(imageBuffer);

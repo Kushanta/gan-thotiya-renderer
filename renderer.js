@@ -65,7 +65,7 @@ async function renderDashboardImage(stationId, lang = 'si', forceRefresh = false
   // Check 5-minute cache
   if (!forceRefresh && memoryCache.has(cacheKey)) {
     const cached = memoryCache.get(cacheKey);
-    if (now - cached.timestamp < 300 * 1000) {
+    if (now - cached.timestamp < 120 * 1000) {
       return cached.buffer;
     }
   }
@@ -99,7 +99,7 @@ async function renderAdvisoryImage(lang = 'si', level = null, district = 'Ratnap
 
   if (!forceRefresh && memoryCache.has(cacheKey)) {
     const cached = memoryCache.get(cacheKey);
-    if (now - cached.timestamp < 300 * 1000) {
+    if (now - cached.timestamp < 120 * 1000) {
       return cached.buffer;
     }
   }
@@ -131,7 +131,7 @@ async function renderLandslideAdvisoryImage(district = 'Ratnapura', lang = 'si',
 
   if (!forceRefresh && memoryCache.has(cacheKey)) {
     const cached = memoryCache.get(cacheKey);
-    if (now - cached.timestamp < 300 * 1000) {
+    if (now - cached.timestamp < 120 * 1000) {
       return cached.buffer;
     }
   }
@@ -168,7 +168,7 @@ async function renderA4ReportImage(cachePrefix, stationId, lang, forceRefresh, h
 
   if (!forceRefresh && memoryCache.has(cacheKey)) {
     const cached = memoryCache.get(cacheKey);
-    if (now - cached.timestamp < 300 * 1000) {
+    if (now - cached.timestamp < 120 * 1000) {
       return cached.buffer;
     }
   }

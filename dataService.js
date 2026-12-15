@@ -324,13 +324,53 @@ async function fetchOpenMeteoData(lat, lng) {
   };
 }
 
+// Parse "YYYY-MM-DD HH:MM:SS" or ISO string into Colombo wall-clock parts
+function parseColomboDateParts(dateInput) {
+  if (dateInput && typeof dateInput === 'string') {
+    const m = dateInput.match(/(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})/);
+    if (m) {
+      return {
+        year: parseInt(m[1], 10),
+        monthIdx: Math.max(0, parseInt(m[2], 10) - 1),
+        day: parseInt(m[3], 10),
+        hour: parseInt(m[4], 10),
+        minute: parseInt(m[5], 10)
+      };
+    }
+  }
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    year: 'numeric', month: 'numeric', day: '2-digit', hour: '2-digit', minute: '2-digit',
+    hour12: false, timeZone: 'Asia/Colombo'
+  }).formatToParts(now);
+  const get = (t) => parseInt(parts.find(p => p.type === t)?.value || '0', 10);
+  return {
+    year: get('year'),
+    monthIdx: Math.max(0, get('month') - 1),
+    day: get('day'),
+    hour: get('hour') % 24,
+    minute: get('minute')
+  };
+}
+
+function makePointDateFromColomboDate(d) {
+  const hh = String(d.getUTCHours()).padStart(2, '0');
+  const mm = String(d.getUTCMinutes()).padStart(2, '0');
+  return {
+    year: d.getUTCFullYear(),
+    monthIdx: d.getUTCMonth(),
+    day: d.getUTCDate(),
+    hhmm: `${hh}:${mm}`
+  };
+}
+
 // Extract numeric water level points + labels from RiverNet chart endpoint response
+// Note: RiverNet chart timestamps (pt.t / pt.x) already encode Sri Lanka Time in their UTC fields.
 function parseRiverNetChartSeries(chartJson) {
   try {
     const res = chartJson && chartJson.results;
     if (!res) return null;
 
-    // RiverNet chart endpoint returns arrays in results.chartData / results.series / results.data
     let rawPoints = [];
     if (Array.isArray(res.chartData) && res.chartData.length > 0) {
       rawPoints = res.chartData[0].data || res.chartData;
@@ -342,17 +382,19 @@ function parseRiverNetChartSeries(chartJson) {
 
     if (!Array.isArray(rawPoints) || rawPoints.length < 2) return null;
 
-    // Normalize points to { ts, val }
+    // Normalize points to { ts, val } (Colombo-shifted epoch ms)
     const parsed = [];
     for (const pt of rawPoints) {
       if (Array.isArray(pt) && pt.length >= 2) {
-        const ts = Number(pt[0]);
+        const rawTs = Number(pt[0]);
+        const ts = rawTs > 1e14 ? rawTs / 1000 : rawTs;
         const val = parseFloat(pt[1]);
         if (!isNaN(ts) && !isNaN(val)) parsed.push({ ts, val });
       } else if (pt && typeof pt === 'object') {
         const val = parseFloat(pt.y ?? pt.value ?? pt.level);
-        const dtStr = pt.x ?? pt.datetime ?? pt.time ?? pt.timestamp;
-        const ts = typeof dtStr === 'number' ? dtStr : Date.parse(dtStr);
+        const dtStr = pt.t ?? pt.datetime ?? pt.time ?? pt.timestamp ?? pt.x;
+        const rawTs = typeof dtStr === 'number' ? dtStr : Date.parse(dtStr);
+        const ts = rawTs > 1e14 ? rawTs / 1000 : rawTs;
         if (!isNaN(ts) && !isNaN(val)) parsed.push({ ts, val });
       }
     }
@@ -360,34 +402,67 @@ function parseRiverNetChartSeries(chartJson) {
     if (parsed.length < 2) return null;
     parsed.sort((a, b) => a.ts - b.ts);
 
-    // Downsample evenly to 25 points for clean 24h trend chart
-    const count = 25;
+    // Sample 24 hourly marks up to the latest hour + latest live reading at index 24
+    const lastTs = parsed[parsed.length - 1].ts;
+    const endHourFloor = Math.floor(lastTs / 3600000) * 3600000;
     const history = [];
     const timeLabels = [];
-    for (let i = 0; i < count; i++) {
-      const idx = Math.min(parsed.length - 1, Math.round((i / (count - 1)) * (parsed.length - 1)));
-      const item = parsed[idx];
+    const pointDates = [];
+
+    const findClosest = (targetTs) => {
+      let lo = 0, hi = parsed.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (parsed[mid].ts < targetTs) lo = mid + 1;
+        else hi = mid;
+      }
+      if (lo > 0 && Math.abs(parsed[lo - 1].ts - targetTs) < Math.abs(parsed[lo].ts - targetTs)) {
+        return parsed[lo - 1];
+      }
+      return parsed[lo];
+    };
+
+    for (let i = 23; i >= 0; i--) {
+      const targetTs = endHourFloor - i * 3600000;
+      const item = findClosest(targetTs);
       history.push(Math.round(item.val * 100) / 100);
-      const d = new Date(item.ts > 1e14 ? item.ts / 1000 : item.ts);
-      const hrs = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Colombo' });
-      timeLabels.push(hrs.slice(0, 2) + ':00');
+      const snappedD = new Date(targetTs);
+      const pd = makePointDateFromColomboDate(snappedD);
+      timeLabels.push(pd.hhmm);
+      pointDates.push(pd);
     }
-    return { history, timeLabels, isRealHistory: true };
+
+    // 25th point = exact latest observation
+    const lastItem = parsed[parsed.length - 1];
+    const lastPd = makePointDateFromColomboDate(new Date(lastItem.ts));
+    history.push(Math.round(lastItem.val * 100) / 100);
+    timeLabels.push(lastPd.hhmm);
+    pointDates.push(lastPd);
+
+    return { history, timeLabels, pointDates, isRealHistory: true };
   } catch (e) {
     return null;
   }
 }
 
-// Build fallback hourly labels over past 24 hours in Asia/Colombo
-function build24hLabels() {
-  const now = new Date();
-  const labels = [];
-  for (let i = 24; i >= 0; i--) {
-    const t = new Date(now.getTime() - i * 3600 * 1000);
-    const hrs = t.toLocaleTimeString('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Asia/Colombo' }).slice(0, 2);
-    labels.push(`${hrs}:00`);
+// Build fallback hourly labels over past 24 hours anchored to updatedAt (Asia/Colombo)
+function build24hLabels(updatedAt) {
+  const p = parseColomboDateParts(updatedAt);
+  const anchorMs = Date.UTC(p.year, p.monthIdx, p.day, p.hour, p.minute, 0);
+  const anchorHourFloor = Math.floor(anchorMs / 3600000) * 3600000;
+  const timeLabels = [];
+  const pointDates = [];
+
+  for (let i = 23; i >= 0; i--) {
+    const pd = makePointDateFromColomboDate(new Date(anchorHourFloor - i * 3600000));
+    timeLabels.push(pd.hhmm);
+    pointDates.push(pd);
   }
-  return labels;
+  const lastPd = makePointDateFromColomboDate(new Date(anchorMs));
+  timeLabels.push(lastPd.hhmm);
+  pointDates.push(lastPd);
+
+  return { timeLabels, pointDates };
 }
 
 // Compute trend object in 3 languages
@@ -427,10 +502,10 @@ async function fetchRiverData(stationRecord, overrides = {}) {
     if (overrides.status) statusStr = overrides.status;
   }
 
-  // 2. Check 5-minute RiverNet memory cache
+  // 2. Check 2-minute RiverNet memory cache
   if (curLevel === null && riverCache.has(key)) {
     const cached = riverCache.get(key);
-    if (nowMs - cached.time < 5 * 60 * 1000) {
+    if (nowMs - cached.time < 2 * 60 * 1000) {
       return cached.data;
     }
   }
@@ -438,12 +513,13 @@ async function fetchRiverData(stationRecord, overrides = {}) {
   // 3. Fetch directly from RiverNet API (Title + Chart) for this station
   if (curLevel === null && key) {
     try {
-      const colomboMs = nowMs + (5.5 * 3600 * 1000);
-      const endUs = Math.floor(colomboMs * 1000);
+      const colomboMs = Math.floor(nowMs + (5.5 * 3600 * 1000));
+      const endUs = colomboMs * 1000;
       const startUs = endUs - (86400 * 1000000);
+      const startMs = colomboMs - (86400 * 1000);
 
       const titleUrl = `https://api.rivernet.lk/api/reports/river-level/title/minute/${startUs}/${endUs}?keys=${encodeURIComponent(key)}&last24HoursData=1&isPublic=1`;
-      const chartUrl = `https://api.rivernet.lk/api/reports/river-level/chart/${encodeURIComponent(stationRecord.basin || 'minute')}/${startUs}/${endUs}?keys=${encodeURIComponent(key)}&last24HoursData=1&isPublic=1`;
+      const chartUrl = `https://api.rivernet.lk/api/reports/river-level/chart/minute/${startMs}/${colomboMs}?keys=${encodeURIComponent(key)}&last24HoursData=1&isPublic=1`;
 
       const fetchOpts = { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json' } };
       const controller = new AbortController();
@@ -527,7 +603,9 @@ async function fetchRiverData(stationRecord, overrides = {}) {
     }
   }
 
-  const timeLabels = realSeries ? realSeries.timeLabels : build24hLabels();
+  const fallbackSeriesMeta = realSeries ? null : build24hLabels(liveUpdatedAt);
+  const timeLabels = realSeries ? realSeries.timeLabels : fallbackSeriesMeta.timeLabels;
+  const pointDates = realSeries ? realSeries.pointDates : fallbackSeriesMeta.pointDates;
   let history;
   let isRealHistory = false;
 
@@ -555,6 +633,7 @@ async function fetchRiverData(stationRecord, overrides = {}) {
     status: statusStr,
     history,
     timeLabels,
+    pointDates,
     isRealHistory,
     hasData: curLevel !== null,
     updatedAt: liveUpdatedAt,
@@ -639,11 +718,10 @@ async function getStationTelemetry(stationIdentifier, lang = 'si', overrides = {
     statusColor = '#0B6B3A'; statusBg = '#E8F7EE';
   }
 
-  // Format Colombo timestamp
-  const now = new Date();
-  const dateFormatted = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Colombo' });
-  const timeFormatted = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Colombo' });
-  const timestamp = `${dateFormatted} · ${timeFormatted} IST`;
+  // Format Colombo timestamp anchored to live RiverNet updatedAt when available
+  const enMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const tp = parseColomboDateParts(river.updatedAt);
+  const timestamp = `${String(tp.day).padStart(2, '0')} ${enMonths[tp.monthIdx]} ${tp.year} · ${String(tp.hour).padStart(2, '0')}:${String(tp.minute).padStart(2, '0')} IST`;
 
   return {
     station: stationRecord,
@@ -652,6 +730,7 @@ async function getStationTelemetry(stationIdentifier, lang = 'si', overrides = {
       current: river.currentLevel,
       hasData: river.hasData,
       isRealHistory: river.isRealHistory,
+      updatedAt: river.updatedAt,
       status: statusBadge,
       status_si: statusBadge_si,
       status_ta: statusBadge_ta,
@@ -659,7 +738,8 @@ async function getStationTelemetry(stationIdentifier, lang = 'si', overrides = {
       statusBg,
       trend: river.trend,
       history: river.history,
-      timeLabels: river.timeLabels
+      timeLabels: river.timeLabels,
+      pointDates: river.pointDates
     },
     weather,
     landslide,
@@ -671,5 +751,6 @@ async function getStationTelemetry(stationIdentifier, lang = 'si', overrides = {
 module.exports = {
   getStationTelemetry,
   getCompassDirection,
-  getNBROLandslideAlert
+  getNBROLandslideAlert,
+  parseColomboDateParts
 };

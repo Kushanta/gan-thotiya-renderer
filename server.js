@@ -7,9 +7,23 @@ const {
   renderDataSourcesA4Image,
   renderReportBundle,
   renderAdvisoryImage,
-  renderLandslideAdvisoryImage
+  renderLandslideAdvisoryImage,
+  renderWaterbodyCardImage
 } = require('./renderer');
 const { getLatestLandslideReport, getDistrictLandslideStatus, getRecent24hLandslideSummary } = require('./landslideService');
+const {
+  startBackgroundScheduler,
+  runSyncCycle,
+  listReservoirs,
+  listTanks,
+  getWaterbodyById,
+  listNotices,
+  getDataSourcesOverview,
+  getPendingSubscriberAlerts,
+  markAlertKeySent
+} = require('./reservoirService');
+const { addSubscription, removeSubscription, listSubscriptions } = require('./reservoirDb');
+const { generateWebDashboardHTML } = require('./webDashboardEngine');
 const stations = require('./stations.json');
 
 const PORT = process.env.PORT || 5050;
@@ -108,7 +122,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (req.method !== 'GET') {
+  if (req.method !== 'GET' && req.method !== 'POST' && req.method !== 'DELETE') {
     res.writeHead(405, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ error: 'Method Not Allowed' }));
     return;
@@ -319,6 +333,148 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // ===== NATIONAL RESERVOIR & TANK MONITORING WEB DASHBOARD PAGES =====
+  const dashboardTabMap = {
+    '/dashboard': 'reservoirs',
+    '/reservoirs': 'reservoirs',
+    '/tanks': 'tanks',
+    '/spill-gates': 'spill-gates',
+    '/releases': 'releases',
+    '/notices': 'notices',
+    '/history': 'history',
+    '/map': 'map'
+  };
+  if (dashboardTabMap[pathname]) {
+    const lang = (parsedUrl.query.lang || 'si').toLowerCase();
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=120' });
+    res.end(generateWebDashboardHTML({ initialTab: dashboardTabMap[pathname], initialLang: lang }));
+    return;
+  }
+  const profileMatch = pathname.match(/^\/(reservoirs|tanks)\/([^/]+)$/);
+  if (profileMatch) {
+    const lang = (parsedUrl.query.lang || 'si').toLowerCase();
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(generateWebDashboardHTML({
+      initialTab: profileMatch[1],
+      initialWaterbodyId: decodeURIComponent(profileMatch[2]),
+      initialLang: lang
+    }));
+    return;
+  }
+
+  // ===== RESERVOIR & TANK API ENDPOINTS =====
+  if (pathname === '/api/reservoirs') {
+    const data = listReservoirs(parsedUrl.query);
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=180' });
+    res.end(JSON.stringify(data));
+    return;
+  }
+
+  if (pathname === '/api/tanks') {
+    try {
+      const data = await listTanks(parsedUrl.query);
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' });
+      res.end(JSON.stringify(data));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  const cardMatch = pathname.match(/^\/api\/(?:reservoirs|tanks|waterbodies)\/([^/]+)\/card\.png$/);
+  if (cardMatch) {
+    const wbId = decodeURIComponent(cardMatch[1]);
+    const lang = (parsedUrl.query.lang || 'si').toLowerCase();
+    const force = parsedUrl.query.force === '1' || parsedUrl.query.force === 'true';
+    try {
+      const img = await renderWaterbodyCardImage(wbId, lang, force);
+      res.writeHead(200, { 'Content-Type': 'image/png', 'Content-Length': img.length, 'Cache-Control': 'public, max-age=300' });
+      res.end(img);
+    } catch (err) {
+      res.writeHead(err.statusCode || 500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  const detailMatch = pathname.match(/^\/api\/(?:reservoirs|tanks|waterbodies)\/([^/]+)$/);
+  if (detailMatch) {
+    const wbId = decodeURIComponent(detailMatch[1]);
+    const wb = await getWaterbodyById(wbId);
+    if (!wb) {
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Waterbody not found', id: wbId }));
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=180' });
+    res.end(JSON.stringify(wb));
+    return;
+  }
+
+  if (pathname === '/api/notices') {
+    const data = listNotices(parsedUrl.query);
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=180' });
+    res.end(JSON.stringify(data));
+    return;
+  }
+
+  if (pathname === '/api/water-sources') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify(getDataSourcesOverview()));
+    return;
+  }
+
+  if (pathname === '/api/water-sync' && req.method === 'POST') {
+    runSyncCycle(true).catch(() => {});
+    res.writeHead(202, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ status: 'sync_started' }));
+    return;
+  }
+
+  if (pathname === '/api/subscriptions') {
+    if (req.method === 'GET') {
+      const items = listSubscriptions(parsedUrl.query.phone || null);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ count: items.length, items }));
+      return;
+    }
+    const chunks = [];
+    let size = 0;
+    req.on('data', c => {
+      size += c.length;
+      if (size <= 16384) chunks.push(c);
+    });
+    req.on('end', () => {
+      try {
+        const body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+        if (req.method === 'POST') {
+          const item = addSubscription(body);
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ status: 'subscribed', item }));
+        } else {
+          const removed = removeSubscription(body);
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ status: removed ? 'unsubscribed' : 'not_found' }));
+        }
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: err.message }));
+      }
+    });
+    return;
+  }
+
+  if (pathname === '/api/subscriptions/pending-alerts') {
+    const pending = getPendingSubscriberAlerts();
+    if (parsedUrl.query.markSent === '1') {
+      pending.forEach(p => markAlertKeySent(p.alertKey));
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ count: pending.length, alerts: pending }));
+    return;
+  }
+
   // 404
   res.writeHead(404, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify({ error: 'Not Found' }));
@@ -327,4 +483,6 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, () => {
   console.log(`🚀 Gan Thotiya Telemetry Server running on port ${PORT}`);
   console.log(`   Endpoint: http://localhost:${PORT}/api/dashboard.png?station=Galathura%20Oya%20(Ayagama)&lang=si`);
+  console.log(`   Web Dashboard: http://localhost:${PORT}/dashboard`);
+  startBackgroundScheduler();
 });

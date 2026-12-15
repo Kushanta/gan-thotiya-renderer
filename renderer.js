@@ -5,6 +5,8 @@ const { generateWaterLevelA4HTML, generateDataSourcesA4HTML } = require('./a4Rep
 const { generateAdvisoryHTML } = require('./advisoryEngine');
 const { getDistrictLandslideStatus } = require('./landslideService');
 const { generateCustomAdvisoryHTML } = require('./landslideTemplateEngine');
+const { getWaterbodyById } = require('./reservoirService');
+const { generateReservoirCardHTML, generateTankCardHTML } = require('./reservoirCardEngine');
 const path = require('path');
 const fs = require('fs');
 
@@ -217,6 +219,35 @@ async function renderLandslideAdvisoryImage(district = 'Ratnapura', lang = 'si',
   return buffer;
 }
 
+async function renderWaterbodyCardImage(waterbodyId, lang = 'si', forceRefresh = false) {
+  const cacheKey = `wb_card_${waterbodyId}_${lang}`;
+  const cached = getCachedEntry(cacheKey, forceRefresh);
+  if (cached) return cached;
+
+  const wb = await getWaterbodyById(waterbodyId);
+  if (!wb) {
+    const err = new Error(`Waterbody not found: ${waterbodyId}`);
+    err.statusCode = 404;
+    throw err;
+  }
+
+  const html = wb.id.startsWith('TNK_')
+    ? await generateTankCardHTML(wb, lang)
+    : await generateReservoirCardHTML(wb, lang);
+
+  const buffer = await withSerializedPage(async (page) => {
+    await page.setViewport({ width: 1600, height: 920, deviceScaleFactor: 1.5 });
+    await page.setContent(html, { waitUntil: 'domcontentloaded' });
+    return page.screenshot({
+      type: 'png',
+      clip: { x: 0, y: 0, width: 1600, height: 920 }
+    });
+  });
+
+  setCachedEntry(cacheKey, buffer);
+  return buffer;
+}
+
 module.exports = {
   renderDashboardImage,
   renderWaterLevelA4Image,
@@ -224,5 +255,6 @@ module.exports = {
   renderReportBundle,
   renderAdvisoryImage,
   renderLandslideAdvisoryImage,
+  renderWaterbodyCardImage,
   getBrowser
 };

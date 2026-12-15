@@ -67,7 +67,7 @@ function buildA4Shell(lang, title, innerHtml) {
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F4F6F9}
-.pg{width:794px;height:1123px;box-sizing:border-box;padding:36px;background:#F4F6F9;display:flex;flex-direction:column;gap:12px;font-family:'Inter','Noto Sans Sinhala','Noto Sans Tamil',system-ui,sans-serif;color:#0F172A;overflow:hidden}
+.pg{width:794px;height:1123px;box-sizing:border-box;padding:30px 36px;background:#F4F6F9;display:flex;flex-direction:column;gap:10px;font-family:'Inter','Noto Sans Sinhala','Noto Sans Tamil',system-ui,sans-serif;color:#0F172A;overflow:hidden}
 .card{background:#FFFFFF;border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.05);padding:16px 18px;box-sizing:border-box}
 .h{font-size:11px;font-weight:700;letter-spacing:.06em;color:#475467}
 .sub{font-size:11px;color:#5F6B7A;line-height:1.5}
@@ -403,7 +403,7 @@ function generateWaterLevelA4HTML(telemetry, rawLang = 'si') {
 
   const hourlyGridHtml = gridSeries.map((val, idx) => {
     const dtLabel = formatPointDateTime(gridDates[idx], gridLabels[idx], lang);
-    return `<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:5px 8px;background:#F7F9FC;border-radius:8px;white-space:nowrap"><span style="color:#5F6B7A">${escapeHtml(dtLabel)}</span><b style="font-size:12px">${val.toFixed(2)}</b></div>`;
+    return `<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:4px 8px;background:#F7F9FC;border-radius:8px;white-space:nowrap"><span style="color:#5F6B7A">${escapeHtml(dtLabel)}</span><b style="font-size:12px">${val.toFixed(2)}</b></div>`;
   }).join('');
 
   // Localized headings
@@ -456,7 +456,7 @@ ${buildA4Header(subTitle, lblReportDate, timestampStr)}
   <div class="sub" style="margin-top:2px">${escapeHtml(metaSub)}</div>
 </div>
 
-<div class="card" style="height:196px;display:flex;align-items:center;gap:22px">
+<div class="card" style="height:188px;display:flex;align-items:center;gap:22px">
   <div style="position:relative;width:150px;height:150px;flex:none">
     <svg width="150" height="150" viewBox="0 0 160 160" role="img" aria-label="Water level ${centerNum} m">
       <defs>
@@ -491,7 +491,7 @@ ${buildA4Header(subTitle, lblReportDate, timestampStr)}
   <div class="card" style="padding:12px 14px"><div class="h">${escapeHtml(lblChangeSince)}</div><div style="font-size:19px;font-weight:800;margin-top:6px;white-space:nowrap">${changeStr} <span style="font-size:11px;font-weight:600;color:#475467">m</span></div></div>
 </div>
 
-<div class="card" style="height:240px;display:flex;flex-direction:column">
+<div class="card" style="height:226px;display:flex;flex-direction:column">
   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
     <div class="t">${escapeHtml(lblTrendCard)}</div>
     <div class="sub">${escapeHtml(lblHourlySub)}</div>
@@ -509,14 +509,16 @@ ${buildA4Header(subTitle, lblReportDate, timestampStr)}
   </svg>
 </div>
 
-<div class="card" style="padding:14px 18px">
-  <div class="t" style="margin-bottom:8px">${escapeHtml(lblHourlyCard)}</div>
-  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">${hourlyGridHtml || `<div class="sub">${escapeHtml(noHourlyMsg)}</div>`}</div>
+<div class="card" style="padding:12px 18px">
+  <div class="t" style="margin-bottom:6px">${escapeHtml(lblHourlyCard)}</div>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px">${hourlyGridHtml || `<div class="sub">${escapeHtml(noHourlyMsg)}</div>`}</div>
 </div>
 
-<div class="card" style="flex:1;min-height:0">
-  <div class="t">${escapeHtml(lblReadingTitle)}</div>
-  <div style="font-size:12px;line-height:1.55;margin-top:4px;color:#1F2A37">${escapeHtml(readingBody)}</div>
+<div class="card" style="flex:1;min-height:0;padding:12px 18px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden">
+  <div>
+    <div class="t">${escapeHtml(lblReadingTitle)}</div>
+    <div style="font-size:11.5px;line-height:1.5;margin-top:4px;color:#1F2A37">${escapeHtml(readingBody)}</div>
+  </div>
   <div class="sub" style="margin-top:6px;border-top:1px solid #EEF1F5;padding-top:6px">${escapeHtml(readingNote)}</div>
 </div>
 

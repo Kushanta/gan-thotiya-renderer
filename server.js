@@ -5,6 +5,7 @@ const {
   renderDashboardImage,
   renderWaterLevelA4Image,
   renderDataSourcesA4Image,
+  renderReportBundle,
   renderAdvisoryImage,
   renderLandslideAdvisoryImage
 } = require('./renderer');
@@ -148,6 +149,42 @@ const server = http.createServer(async (req, res) => {
       count: Object.keys(stations).length,
       stations: stations
     }));
+    return;
+  }
+
+  // Render single-pass JSON bundle (telemetry + all 3 base64 PNGs): /api/report-bundle/:stationId.json?lang=si
+  if (pathname.startsWith('/api/report-bundle')) {
+    const query = parsedUrl.query;
+    let stationId = query.station || query.id;
+    if (!stationId) {
+      const match = pathname.match(/^\/api\/report-bundle\/([^/]+)\.json$/);
+      if (match) stationId = decodeURIComponent(match[1]);
+    }
+    if (!stationId) stationId = 'Galathura Oya (Ayagama)';
+
+    const lang = (query.lang || 'si').toLowerCase();
+    const force = query.force === '1' || query.force === 'true';
+
+    console.log(`[${new Date().toISOString()}] Report bundle request for station "${stationId}" (lang: ${lang})`);
+    try {
+      const start = Date.now();
+      const bundle = await renderReportBundle(stationId, lang, force);
+      const bodyStr = JSON.stringify(bundle);
+      const elapsed = Date.now() - start;
+
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(bodyStr, 'utf8'),
+        'Cache-Control': 'public, max-age=120',
+        'X-Render-Time-Ms': elapsed.toString()
+      });
+      res.end(bodyStr);
+      console.log(`[${new Date().toISOString()}] ✅ Bundle rendered (${bodyStr.length} bytes in ${elapsed}ms)`);
+    } catch (err) {
+      console.error(`[${new Date().toISOString()}] ❌ Bundle render error:`, err);
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message }));
+    }
     return;
   }
 

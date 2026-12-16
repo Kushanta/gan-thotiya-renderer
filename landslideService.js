@@ -152,12 +152,54 @@ function addHoursToColomboObj(obj, hours) {
   );
 }
 
-// Parse issued & valid-until dates from DMC table row + PDF text
+const MONTH_NAME_MAP = {
+  jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4,
+  may: 5, jun: 6, june: 6, jul: 7, july: 7, aug: 8, august: 8,
+  sep: 9, sept: 9, september: 9, oct: 10, october: 10, nov: 11, november: 11,
+  dec: 12, december: 12
+};
+
+function parseDateTimeFragment(str, defaultHour = 16, defaultMin = 0) {
+  if (!str) return null;
+  // "15 December 2026 at 16:00" or "15 Dec 2026 04:00 PM"
+  const mNamed = str.match(/(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{4})(?:[^\d]{1,20}?(\d{1,2})[:.](\d{2})\s*(AM|PM|hrs)?)?/i);
+  if (mNamed && MONTH_NAME_MAP[mNamed[2].toLowerCase()]) {
+    let hh = mNamed[4] ? Number(mNamed[4]) : defaultHour;
+    const mm = mNamed[5] ? Number(mNamed[5]) : defaultMin;
+    if (mNamed[6] && /PM/i.test(mNamed[6]) && hh < 12) hh += 12;
+    if (mNamed[6] && /AM/i.test(mNamed[6]) && hh === 12) hh = 0;
+    return makeColomboDateObj(Number(mNamed[3]), MONTH_NAME_MAP[mNamed[2].toLowerCase()], Number(mNamed[1]), hh, mm);
+  }
+  const mNum = str.match(/(\d{4})[-/](\d{2})[-/](\d{2})(?:[^\d]{1,20}?(\d{1,2})[:.](\d{2})\s*(AM|PM|hrs)?)?/) ||
+               str.match(/(\d{2})[-/](\d{2})[-/](\d{4})(?:[^\d]{1,20}?(\d{1,2})[:.](\d{2})\s*(AM|PM|hrs)?)?/);
+  if (mNum) {
+    const isYmd = mNum[1].length === 4;
+    const y = isYmd ? Number(mNum[1]) : Number(mNum[3]);
+    const m = Number(mNum[2]);
+    const d = isYmd ? Number(mNum[3]) : Number(mNum[1]);
+    let hh = mNum[4] ? Number(mNum[4]) : defaultHour;
+    const mm = mNum[5] ? Number(mNum[5]) : defaultMin;
+    if (mNum[6] && /PM/i.test(mNum[6]) && hh < 12) hh += 12;
+    if (mNum[6] && /AM/i.test(mNum[6]) && hh === 12) hh = 0;
+    return makeColomboDateObj(y, m, d, hh, mm);
+  }
+  return null;
+}
+
+// Parse issued & valid-until dates and exact Message ID from DMC row + PDF text
 function parseDatesFromReport(pdfText, tableDateStr, tableTimeStr, pdfUrl) {
   let issued = null;
 
-  // 1. Try table date & time (e.g., "2026-11-28", "16:00")
-  if (tableDateStr) {
+  // 1. Parse Issued from explicit text first when full line exists ("Issued: 15 December 2026 at 16:00")
+  if (pdfText) {
+    const issLine = pdfText.match(/(?:Message\s+Issued|Issued\s*(?:Date|On|At)?|Date\s+of\s+Issue)[:\-\s]+([^\r\n]{6,60})/i);
+    if (issLine) {
+      issued = parseDateTimeFragment(issLine[1], 16, 0);
+    }
+  }
+
+  // 2. Fallback to DMC table row date & time (e.g., "2026-12-15", "16:00")
+  if (!issued && tableDateStr) {
     const dm = tableDateStr.match(/(\d{4})-(\d{2})-(\d{2})/);
     const tm = (tableTimeStr || '16:00').match(/(\d{1,2}):(\d{2})/);
     if (dm) {
@@ -165,29 +207,18 @@ function parseDatesFromReport(pdfText, tableDateStr, tableTimeStr, pdfUrl) {
     }
   }
 
-  // 2. Fallback from PDF filename (LEWM_21-11-2026_05_00 or Landslide_EW_Report_at_1600hrs_on_2026)
-  if (!issued && pdfUrl) {
-    const m1 = pdfUrl.match(/LEWM_(\d{2})-(\d{2})-(\d{4})_(\d{2})_(\d{2})/);
+  // 3. Fallback from PDF URL / LEWM-DD-MM-YYYY-HHMM-seq
+  if (!issued && (pdfUrl || pdfText)) {
+    const src = `${pdfText || ''}\n${pdfUrl || ''}`;
+    const m1 = src.match(/LEWM[-_](\d{2})[-_](\d{2})[-_](\d{4})[-_](\d{2})[-_]?(\d{2})/i);
     if (m1) {
       issued = makeColomboDateObj(m1[3], m1[2], m1[1], Number(m1[4]), Number(m1[5]));
     }
   }
 
-  // 3. Try parsing issued date/time from PDF text
+  // 4. Generic date in text
   if (!issued && pdfText) {
-    const mDate = pdfText.match(/(?:Issued|Date)[^0-9]{0,20}(\d{4})[-/](\d{2})[-/](\d{2})/i) ||
-                  pdfText.match(/(\d{2})[-/](\d{2})[-/](\d{4})/);
-    const mTime = pdfText.match(/(\d{1,2})[:.](\d{2})\s*(?:hrs|AM|PM)/i);
-    if (mDate) {
-      const isYmd = mDate[1].length === 4;
-      const y = isYmd ? mDate[1] : mDate[3];
-      const m = mDate[2];
-      const d = isYmd ? mDate[3] : mDate[1];
-      let hh = mTime ? Number(mTime[1]) : 16;
-      const mm = mTime ? Number(mTime[2]) : 0;
-      if (mTime && /PM/i.test(mTime[0]) && hh < 12) hh += 12;
-      issued = makeColomboDateObj(y, m, d, hh, mm);
-    }
+    issued = parseDateTimeFragment(pdfText, 16, 0);
   }
 
   if (!issued) {
@@ -201,27 +232,33 @@ function parseDatesFromReport(pdfText, tableDateStr, tableTimeStr, pdfUrl) {
     );
   }
 
-  // Try parsing explicit Valid Until date/time from PDF text; otherwise standard +24h NBRO validity
+  // Parse explicit Valid Until date/time ("Valid until: 16 December 2026 at 16:00")
   let validUntil = null;
   if (pdfText) {
-    const vMatch = pdfText.match(/valid\s+(?:until|up\s*to|till)[^0-9]{0,25}(?:(\d{4})[-/](\d{2})[-/](\d{2})|(\d{2})[-/](\d{2})[-/](\d{4}))(?:[^0-9]{0,15}(\d{1,2})[:.](\d{2})\s*(AM|PM|hrs)?)?/i);
-    if (vMatch) {
-      const y = vMatch[1] || vMatch[6];
-      const m = vMatch[2] || vMatch[5];
-      const d = vMatch[3] || vMatch[4];
-      let hh = vMatch[7] ? Number(vMatch[7]) : issued.hour24;
-      const mm = vMatch[8] ? Number(vMatch[8]) : issued.minute;
-      if (vMatch[9] && /PM/i.test(vMatch[9]) && hh < 12) hh += 12;
-      validUntil = makeColomboDateObj(y, m, d, hh, mm);
+    const valLine = pdfText.match(/(?:Valid\s+(?:until|up\s*to|till|upto))[:\-\s]+([^\r\n]{6,60})/i);
+    if (valLine) {
+      validUntil = parseDateTimeFragment(valLine[1], issued.hour24, issued.minute);
     }
   }
   if (!validUntil) {
     validUntil = addHoursToColomboObj(issued, 24);
   }
 
-  const bulletinMatch = pdfText ? pdfText.match(/(?:NBRO|LEW|LRA)[/\-A-Z0-9]{4,24}/i) : null;
+  // Extract official Message ID verbatim (e.g., LEWM-15-12-2026-1600-14)
+  let bulletinNo = null;
+  if (pdfText) {
+    const explicitId = pdfText.match(/Message\s*(?:ID|No\.?)?\s*[:\-]\s*([A-Z]{2,8}[-_/][A-Z0-9\-_/]{5,32})/i);
+    const lewmMatch = pdfText.match(/\b(?:LEWM|LEW|NBRO|LRA)[-_/](?:[A-Z0-9]{2,6}[-_/]){1,5}[A-Z0-9]{1,8}\b/i);
+    bulletinNo = (explicitId && explicitId[1]) || (lewmMatch && lewmMatch[0]) || null;
+  }
+  if (!bulletinNo && pdfUrl) {
+    const urlId = pdfUrl.match(/(LEWM[-_0-9]+)/i);
+    if (urlId) bulletinNo = urlId[1];
+  }
   const pad = n => String(n).padStart(2, '0');
-  const bulletinNo = bulletinMatch ? bulletinMatch[0] : `NBRO/LEW/${issued.y}/${pad(issued.m)}/${pad(issued.d)}`;
+  if (!bulletinNo) {
+    bulletinNo = `NBRO/LEW/${issued.y}/${pad(issued.m)}/${pad(issued.d)}`;
+  }
 
   return { issued, validFrom: issued, validUntil, bulletinNo };
 }
@@ -262,45 +299,97 @@ function cleanDsParts(rawText) {
   return out;
 }
 
-// Parse Level 3 / Level 2 / Level 1 districts and DS divisions from PDF text
+function normalizeDsDivisionToken(name) {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/divisional\s+secretariat/gi, '')
+    .replace(/\bdsd?\b/gi, '')
+    .replace(/w/g, 'v') // Normalize Kuruvita <-> Kuruwita, Balangoda, etc.
+    .replace(/[^a-z0-9]/g, '');
+}
+
+function isDsDivisionMatch(stationDs, dsList) {
+  if (!stationDs || !Array.isArray(dsList) || dsList.length === 0) return false;
+  const target = normalizeDsDivisionToken(stationDs);
+  if (!target) return false;
+  return dsList.some(item => {
+    const low = String(item || '').toLowerCase();
+    if (/^all\b|all\s+ds/i.test(low)) return true;
+    const tok = normalizeDsDivisionToken(item);
+    return tok === target || (tok.length >= 5 && (tok.includes(target) || target.includes(tok)));
+  });
+}
+
+// Parse Level 3 / Level 2 / Level 1 districts and DS divisions from PDF text (also detects Withdrawn)
 function parseWarningsFromPdfText(pdfText) {
-  const byDistrict = {}; // district -> { levelNum, levelKey, dsDivisions: [] }
+  const byDistrict = {}; // district -> { levelNum, levelKey, dsDivisions: [], byLevel: {1:[],2:[],3:[]} }
   if (!pdfText || pdfText.trim().length < 20) return byDistrict;
+
+  // Check if entire bulletin is officially Withdrawn / Cancelled
+  const headText = pdfText.slice(0, 600);
+  if (/\b(?:warning\s+(?:is\s+)?withdrawn|officially\s+withdrawn|bulletin\s+cancelled|landslide\s+warning\s+cancelled)\b/i.test(headText)) {
+    return byDistrict;
+  }
 
   const lines = pdfText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   let currentLevel = 0; // 1=Watch, 2=Alert, 3=Evacuate
   let currentDistrict = null;
 
-  for (const line of lines) {
+  for (const rawLine of lines) {
+    const line = rawLine.replace(/^[-•▪►*]+\s*/, '').trim();
     const lower = line.toLowerCase();
-    // Stop collecting under a district/level once the footer, legend, or notes block starts
-    if (/^(?:\*|•|↓|newly\s+added|places\s+which|areas\s+to\s+be|steep\s+slopes|people\s+living|duty\s+officer|landslide\s+research|issued\s+by|signed\b|date\s*&?\s*time)/i.test(lower) ||
+
+    // Skip footer, legend, or multi-level header definition rows (prevents false Level 3!)
+    const mentionsMultipleLevels = [/\blevel\s*1\b/i, /\blevel\s*2\b/i, /\blevel\s*3\b/i].filter(rx => rx.test(lower)).length >= 2;
+    if (mentionsMultipleLevels) continue;
+
+    if (/^(?:\*|•|↓|newly\s+added|places\s+which|areas\s+to\s+be|steep\s+slopes|people\s+living|duty\s+officer|landslide\s+research|issued\s+by|signed\b|date\s*&?\s*time|legend\s*:)/i.test(lower) ||
         /divisional\s+secretariat\s*$/i.test(lower) ||
         /^division\s*\(s\)/i.test(lower)) {
-      if (/^(?:newly\s+added|duty\s+officer|landslide\s+research)/i.test(lower)) {
+      if (/^(?:newly\s+added|duty\s+officer|landslide\s+research|legend\s*:)/i.test(lower)) {
         currentLevel = 0;
         currentDistrict = null;
       }
       continue;
     }
 
-    if (/level\s*3|evacuat|red\s+warning/i.test(lower)) {
-      currentLevel = 3;
-      currentDistrict = null;
-      continue;
+    // Detect explicit single-level heading AND extract inline district on the same line (e.g. "Level 1 (Yellow) areas in Ratnapura District:")
+    let detectedLevelOnLine = 0;
+    if (/level\s*3\b|red\s+warning|\bevacuate\s*\(level\s*3\)|\bred\s*[-–:]\s*evacuat/i.test(lower)) {
+      detectedLevelOnLine = 3;
+    } else if (/level\s*2\b|amber\s+warning|orange\s+warning|\balert\s*\(level\s*2\)/i.test(lower)) {
+      detectedLevelOnLine = 2;
+    } else if (/level\s*1\b|yellow\s+warning|\bwatch\s*\(level\s*1\)|\byellow\b/i.test(lower)) {
+      detectedLevelOnLine = 1;
     }
-    if (/level\s*2|amber|orange|alert\s+level/i.test(lower) && !/early\s+warning/i.test(lower)) {
-      currentLevel = 2;
+
+    if (detectedLevelOnLine > 0) {
+      currentLevel = detectedLevelOnLine;
       currentDistrict = null;
-      continue;
-    }
-    if (/level\s*1|yellow|watch/i.test(lower)) {
-      currentLevel = 1;
-      currentDistrict = null;
+      // Check if same line also names a district! (e.g. "The bulletin lists Level 1 (Yellow) areas in Ratnapura District:")
+      for (const dist of DISTRICTS_25) {
+        const v = dist === 'Moneragala' ? '(?:moneragala|monaragala)' : dist;
+        if (new RegExp(`\\b${v}(?:\\s+district)?\\b`, 'i').test(line)) {
+          currentDistrict = dist;
+          if (!byDistrict[dist]) {
+            byDistrict[dist] = { levelNum: currentLevel, levelKey: `l${currentLevel}`, dsDivisions: [], byLevel: { 1: [], 2: [], 3: [] } };
+          } else if (currentLevel > byDistrict[dist].levelNum) {
+            byDistrict[dist].levelNum = currentLevel;
+            byDistrict[dist].levelKey = `l${currentLevel}`;
+          }
+          break;
+        }
+      }
       continue;
     }
 
     if (currentLevel === 0) continue;
+
+    // Explicit "No warning" / "None" resets continuation under current district/level
+    if (/^(?:no\s+warnings?|none|nil|-+)$/i.test(lower)) {
+      currentDistrict = null;
+      continue;
+    }
 
     // Check if line starts with or clearly names a district
     let matchedDistrict = null;
@@ -311,17 +400,20 @@ function parseWarningsFromPdfText(pdfText) {
         if (re.test(line)) {
           matchedDistrict = dist;
           const remainder = line.replace(re, '').trim();
-          if (!byDistrict[dist] || currentLevel > byDistrict[dist].levelNum) {
+          if (!byDistrict[dist]) {
             byDistrict[dist] = {
               levelNum: currentLevel,
               levelKey: `l${currentLevel}`,
-              dsDivisions: []
+              dsDivisions: [],
+              byLevel: { 1: [], 2: [], 3: [] }
             };
+          } else if (currentLevel > byDistrict[dist].levelNum) {
+            byDistrict[dist].levelNum = currentLevel;
+            byDistrict[dist].levelKey = `l${currentLevel}`;
           }
           for (const p of cleanDsParts(remainder)) {
-            if (!byDistrict[dist].dsDivisions.includes(p)) {
-              byDistrict[dist].dsDivisions.push(p);
-            }
+            if (!byDistrict[dist].dsDivisions.includes(p)) byDistrict[dist].dsDivisions.push(p);
+            if (!byDistrict[dist].byLevel[currentLevel].includes(p)) byDistrict[dist].byLevel[currentLevel].push(p);
           }
           break;
         }
@@ -334,17 +426,60 @@ function parseWarningsFromPdfText(pdfText) {
       continue;
     }
 
-    // Continuation line of DS divisions under currentDistrict
+    // Continuation / bullet line of DS divisions under currentDistrict
     if (currentDistrict && !/^(issued|valid|note|page\s+\d|national\s+building|disaster\s+management|remarks|call\s+117)/i.test(lower)) {
       for (const p of cleanDsParts(line)) {
-        if (!byDistrict[currentDistrict].dsDivisions.includes(p)) {
-          byDistrict[currentDistrict].dsDivisions.push(p);
-        }
+        if (!byDistrict[currentDistrict].dsDivisions.includes(p)) byDistrict[currentDistrict].dsDivisions.push(p);
+        if (!byDistrict[currentDistrict].byLevel[currentLevel].includes(p)) byDistrict[currentDistrict].byLevel[currentLevel].push(p);
       }
     }
   }
 
   return byDistrict;
+}
+
+function parseLandslideBulletinText(pdfText, { tableDate = null, tableTime = null, pdfUrl = null, reportTitle = 'NBRO / DMC Landslide Early Warning Bulletin', nowMs = Date.now() } = {}) {
+  const dates = parseDatesFromReport(pdfText, tableDate, tableTime, pdfUrl);
+  const isWithdrawn = /\b(?:warning\s+(?:is\s+)?withdrawn|officially\s+withdrawn|bulletin\s+cancelled|landslide\s+warning\s+cancelled|withdrawn)\b/i.test(`${reportTitle}\n${(pdfText || '').slice(0, 600)}`);
+  const isUpdated = /\b(?:updated|revised|amendment)\b/i.test(`${reportTitle}\n${(pdfText || '').slice(0, 600)}`);
+  const parsedByDistrict = isWithdrawn ? {} : parseWarningsFromPdfText(pdfText);
+  const isExpired = nowMs > dates.validUntil.utcMs;
+
+  let maxReportLevel = 0;
+  const affectedMap = {};
+  const lastReportAffectedMap = {};
+  for (const [dist, info] of Object.entries(parsedByDistrict)) {
+    if (info.levelNum > maxReportLevel) maxReportLevel = info.levelNum;
+    lastReportAffectedMap[dist] = info.dsDivisions.length > 0 ? info.dsDivisions : ['Reported areas in bulletin'];
+    if (!isExpired && !isWithdrawn) {
+      affectedMap[dist] = lastReportAffectedMap[dist];
+    }
+  }
+
+  const overallStatus = isWithdrawn
+    ? 'WITHDRAWN'
+    : (isExpired ? 'EXPIRED' : (maxReportLevel > 0 ? (isUpdated ? 'UPDATED' : 'ACTIVE') : 'NORMAL'));
+
+  return {
+    sourceAvailable: true,
+    reportTitle,
+    pdfUrl,
+    pdfFilename: pdfUrl ? pdfUrl.split('/').pop() : `NBRO_DMC_Landslide_${dates.issued.y}-${dates.issued.m}-${dates.issued.d}.pdf`,
+    issued: dates.issued,
+    validFrom: dates.validFrom,
+    validUntil: dates.validUntil,
+    bulletinNo: dates.bulletinNo,
+    messageId: dates.bulletinNo,
+    isExpired,
+    isWithdrawn,
+    isUpdated,
+    overallStatus,
+    overallLevelNum: (isExpired || isWithdrawn) ? 0 : maxReportLevel,
+    overallLevelKey: (isExpired || isWithdrawn) ? 'safe' : (maxReportLevel > 0 ? `l${maxReportLevel}` : 'safe'),
+    byDistrict: parsedByDistrict,
+    activeAffectedMap: affectedMap,
+    lastReportAffectedMap
+  };
 }
 
 // Fallback parser for FloodSupport.org HTML / Next.js RSC payload
@@ -466,35 +601,40 @@ async function getLatestLandslideReport(forceRefresh = false) {
     }
   }
 
-  // 4. Parse dates and warning divisions
-  const dates = parseDatesFromReport(pdfText, tableDate, tableTime, pdfUrl);
-  let parsedByDistrict = parseWarningsFromPdfText(pdfText);
+  // 4. Parse dates, withdrawn flag, and warning divisions via unified parser
+  const parsedReport = parseLandslideBulletinText(pdfText, {
+    tableDate,
+    tableTime,
+    pdfUrl,
+    reportTitle,
+    nowMs: now
+  });
+  let parsedByDistrict = parsedReport.byDistrict;
 
-  if (Object.keys(parsedByDistrict).length === 0 && Object.keys(floodSupportFallback.byDistrict).length > 0) {
+  if (Object.keys(parsedByDistrict).length === 0 && !parsedReport.isWithdrawn && Object.keys(floodSupportFallback.byDistrict).length > 0) {
     parsedByDistrict = floodSupportFallback.byDistrict;
   }
 
-  // Determine whether the latest DMC report is still active or expired
-  const isExpired = now > dates.validUntil.utcMs;
+  const isExpired = parsedReport.isExpired;
+  const isWithdrawn = parsedReport.isWithdrawn;
 
   // Overall highest level in report
   let maxReportLevel = 0;
-  const affectedMap = {}; // { District: [DS...] } for active warnings (or last report if needed)
+  const affectedMap = {};
   const lastReportAffectedMap = {};
   for (const [dist, info] of Object.entries(parsedByDistrict)) {
     if (info.levelNum > maxReportLevel) maxReportLevel = info.levelNum;
     lastReportAffectedMap[dist] = info.dsDivisions.length > 0 ? info.dsDivisions : ['Reported areas in bulletin'];
-    if (!isExpired) {
+    if (!isExpired && !isWithdrawn) {
       affectedMap[dist] = lastReportAffectedMap[dist];
     }
   }
 
-  const pdfFilename = pdfUrl ? pdfUrl.split('/').pop() : `NBRO_DMC_Landslide_${dates.issued.y}-${dates.issued.m}-${dates.issued.d}.pdf`;
-
+  const pdfFilename = pdfUrl ? pdfUrl.split('/').pop() : parsedReport.pdfFilename;
   const sourceAvailable = Boolean(pdfUrl || pdfBuffer);
   const overallStatus = !sourceAvailable
     ? 'SOURCE_UNAVAILABLE'
-    : (isExpired ? 'EXPIRED' : (maxReportLevel > 0 ? 'ACTIVE' : 'NORMAL'));
+    : (isWithdrawn ? 'WITHDRAWN' : (isExpired ? 'EXPIRED' : (maxReportLevel > 0 ? (parsedReport.isUpdated ? 'UPDATED' : 'ACTIVE') : 'NORMAL')));
 
   const result = {
     sourceAvailable,
@@ -502,14 +642,17 @@ async function getLatestLandslideReport(forceRefresh = false) {
     pdfUrl,
     pdfFilename,
     pdfBuffer,
-    issued: dates.issued,
-    validFrom: dates.validFrom,
-    validUntil: dates.validUntil,
-    bulletinNo: dates.bulletinNo,
+    issued: parsedReport.issued,
+    validFrom: parsedReport.validFrom,
+    validUntil: parsedReport.validUntil,
+    bulletinNo: parsedReport.bulletinNo,
+    messageId: parsedReport.bulletinNo,
     isExpired,
+    isWithdrawn,
+    isUpdated: parsedReport.isUpdated,
     overallStatus,
-    overallLevelNum: isExpired ? 0 : maxReportLevel,
-    overallLevelKey: (!sourceAvailable || isExpired) ? 'safe' : (maxReportLevel > 0 ? `l${maxReportLevel}` : 'safe'),
+    overallLevelNum: (isExpired || isWithdrawn) ? 0 : maxReportLevel,
+    overallLevelKey: (!sourceAvailable || isExpired || isWithdrawn) ? 'safe' : (maxReportLevel > 0 ? `l${maxReportLevel}` : 'safe'),
     byDistrict: parsedByDistrict,
     activeAffectedMap: affectedMap,
     lastReportAffectedMap,
@@ -523,54 +666,106 @@ async function getLatestLandslideReport(forceRefresh = false) {
   return result;
 }
 
-// Get status specifically for one Sri Lanka district
-async function getDistrictLandslideStatus(districtInput, forceRefresh = false) {
+// Get status specifically for one Sri Lanka district (and optionally a specific DS Division)
+async function getDistrictLandslideStatus(districtInput, optionsOrForce = false) {
+  const opts = typeof optionsOrForce === 'object' && optionsOrForce !== null
+    ? optionsOrForce
+    : { forceRefresh: Boolean(optionsOrForce) };
   const district = normalizeDistrictName(districtInput);
   const province = DISTRICT_TO_PROVINCE[district] || 'Sri Lanka';
-  const report = await getLatestLandslideReport(forceRefresh);
+  const report = opts.reportOverride || await getLatestLandslideReport(Boolean(opts.forceRefresh));
+  const dsDivision = opts.dsDivision ? String(opts.dsDivision).trim() : null;
 
   const distEntry = report.byDistrict[district] || null;
-  const hasActiveDistrictWarning = report.sourceAvailable && !report.isExpired && Boolean(distEntry && distEntry.levelNum > 0);
-  const levelNum = hasActiveDistrictWarning ? distEntry.levelNum : 0;
+  const hasDistrictWarning = Boolean(report.sourceAvailable && !report.isExpired && !report.isWithdrawn && distEntry && distEntry.levelNum > 0);
+  const districtLevelNum = hasDistrictWarning ? distEntry.levelNum : 0;
+  const dsList = hasDistrictWarning ? (distEntry.dsDivisions || []) : [];
+
+  // Strict DS Division check when dsDivision is specified (never assign district warning blindly to an unlisted DS)
+  let levelNum = districtLevelNum;
+  let localAffected = hasDistrictWarning;
+  if (dsDivision && hasDistrictWarning) {
+    if (dsList.length === 0) {
+      localAffected = true;
+    } else if (isDsDivisionMatch(dsDivision, dsList)) {
+      localAffected = true;
+      if (distEntry.byLevel) {
+        if (isDsDivisionMatch(dsDivision, distEntry.byLevel[3])) levelNum = 3;
+        else if (isDsDivisionMatch(dsDivision, distEntry.byLevel[2])) levelNum = 2;
+        else if (isDsDivisionMatch(dsDivision, distEntry.byLevel[1])) levelNum = 1;
+      }
+    } else {
+      localAffected = false;
+      levelNum = 0;
+    }
+  }
+
   const levelKey = levelNum > 0 ? `l${levelNum}` : 'safe';
   const statusState = !report.sourceAvailable
     ? 'SOURCE_UNAVAILABLE'
-    : (report.isExpired ? 'EXPIRED' : (levelNum > 0 ? 'ACTIVE' : 'NORMAL'));
+    : (report.isWithdrawn
+      ? 'WITHDRAWN'
+      : (report.isExpired
+        ? 'EXPIRED'
+        : (levelNum > 0
+          ? (report.isUpdated ? 'UPDATED' : 'ACTIVE')
+          : (districtLevelNum > 0 && dsDivision ? 'ACTIVE_OTHER_DS' : 'NORMAL'))));
 
-  const statusLabel = !report.sourceAvailable
-    ? {
-        en: 'Source Unavailable — Verify directly with NBRO / DMC (117)',
-        si: 'මූලාශ්‍රය ලබාගත නොහැක — NBRO / DMC (117) වෙතින් තහවුරු කරගන්න',
-        ta: 'தகவல் மூலம் கிடைக்கவில்லை — NBRO / DMC (117) மூலம் உறுதிப்படுத்தவும்'
-      }
-    : (report.isExpired
-      ? {
-          en: 'Expired — Latest Official Bulletin Validity Ended (Verify with DMC 117)',
-          si: 'කල් ඉකුත් වී ඇත — අවසන් නිල නිවේදනයේ වලංගු කාලය අවසන් (117 අමතන්න)',
-          ta: 'காலாவதியானது — கடைசி அதிகாரப்பூர்வ அறிக்கை முடிந்தது (117-ஐ அழைக்கவும்)'
-        }
-      : {
-          en: levelNum === 3 ? 'Level 3 — Evacuate' : (levelNum === 2 ? 'Level 2 — Alert' : (levelNum === 1 ? 'Level 1 — Watch' : 'Normal — No Active Warning')),
-          si: levelNum === 3 ? 'මට්ටම 3 — වහාම ඉවත් වන්න' : (levelNum === 2 ? 'මට්ටම 2 — අවධානයෙන් සිටින්න' : (levelNum === 1 ? 'මට්ටම 1 — විමසිලිමත් වන්න' : 'සාමාන්‍යයි — සක්‍රීය අනතුරු ඇඟවීමක් නැත')),
-          ta: levelNum === 3 ? 'நிலை 3 — உடனடியாக வெளியேறுங்கள்' : (levelNum === 2 ? 'நிலை 2 — எச்சரிக்கை' : (levelNum === 1 ? 'நிலை 1 — அவதானிப்பு' : 'இயல்பு — செயலில் எச்சரிக்கை இல்லை'))
-        });
+  const dsSummaryStr = dsList.join(', ');
+  let statusLabel;
+  if (!report.sourceAvailable) {
+    statusLabel = {
+      en: 'Official landslide advisory data cannot be verified right now. Verify with DMC (117).',
+      si: 'නිල නායයෑම් නිවේදන දත්ත මේ මොහොතේ තහවුරු කළ නොහැක.',
+      ta: 'அதிகாரப்பூர்வ மண்சரிவு எச்சரிக்கை தரவை தற்போது உறுதிப்படுத்த முடியாது.'
+    };
+  } else if (report.isWithdrawn) {
+    statusLabel = {
+      en: 'Withdrawn — Official Landslide Warning Withdrawn / Cancelled',
+      si: 'නිවේදනය ඉවත් කර ඇත (Withdrawn) — අවලංගු කළ නිල නිවේදනයකි',
+      ta: 'நீக்கப்பட்டது (Withdrawn) — அதிகாரப்பூர்வ எச்சரிக்கை திரும்பப் பெறப்பட்டது'
+    };
+  } else if (report.isExpired) {
+    statusLabel = {
+      en: 'Expired — Latest Official Bulletin Validity Ended (Verify with DMC 117)',
+      si: 'කල් ඉකුත් වී ඇත — අවසන් නිල නිවේදනයේ වලංගු කාලය අවසන් (117 අමතන්න)',
+      ta: 'காலாவதியானது — கடைசி அதிகாரப்பூர்வ அறிக்கை முடிந்தது (117-ஐ அழைக்கவும்)'
+    };
+  } else if (statusState === 'ACTIVE_OTHER_DS') {
+    statusLabel = {
+      en: `No active warning for ${dsDivision} DS Division (Level ${districtLevelNum} in ${district}: ${dsSummaryStr})`,
+      si: `${dsDivision} ප්‍රා.ලේ. කොට්ඨාසයට අනතුරු ඇඟවීමක් නොමැත (${district} මට්ටම ${districtLevelNum}: ${dsSummaryStr})`,
+      ta: `${dsDivision} பிரிவிற்கு எச்சரிக்கை இல்லை (${district} நிலை ${districtLevelNum}: ${dsSummaryStr})`
+    };
+  } else {
+    statusLabel = {
+      en: levelNum === 3 ? 'Level 3 — Evacuate (Red)' : (levelNum === 2 ? 'Level 2 — Alert (Amber)' : (levelNum === 1 ? 'Level 1 — Watch (Yellow)' : 'Normal — No Active Warning')),
+      si: levelNum === 3 ? 'මට්ටම 3 — වහාම ඉවත් වන්න (රතු)' : (levelNum === 2 ? 'මට්ටම 2 — අවධානයෙන් සිටින්න (තැඹිලි)' : (levelNum === 1 ? 'මට්ටම 1 — විමසිලිමත් වන්න (කහ)' : 'සාමාන්‍යයි — සක්‍රීය අනතුරු ඇඟවීමක් නැත')),
+      ta: levelNum === 3 ? 'நிலை 3 — உடனடியாக வெளியேறுங்கள் (சிவப்பு)' : (levelNum === 2 ? 'நிலை 2 — எச்சரிக்கை (செம்மஞ்சள்)' : (levelNum === 1 ? 'நிலை 1 — அவதானிப்பு (மஞ்சள்)' : 'இயல்பு — செயலில் எச்சரிக்கை இல்லை'))
+    };
+  }
 
   return {
     district,
     province,
+    dsDivision,
+    localAffected,
     sourceAvailable: report.sourceAvailable,
-    isExpired: report.isExpired,
+    isExpired: Boolean(report.isExpired),
+    isWithdrawn: Boolean(report.isWithdrawn),
     status: statusState,
     levelNum,
+    districtLevelNum,
     levelKey,
     statusLabel,
-    dsDivisions: hasActiveDistrictWarning ? distEntry.dsDivisions : [],
+    dsDivisions: dsList,
     lastReportDivisions: distEntry ? distEntry.dsDivisions : [],
     lastReportLevelNum: distEntry ? distEntry.levelNum : 0,
     issued: report.issued,
     validFrom: report.validFrom,
     validUntil: report.validUntil,
     bulletinNo: report.bulletinNo,
+    messageId: report.messageId || report.bulletinNo,
     pdfUrl: report.pdfUrl,
     pdfFilename: report.pdfFilename,
     activeAffectedMap: report.activeAffectedMap,
@@ -613,6 +808,10 @@ module.exports = {
   DISTRICTS_25,
   DISTRICT_TO_PROVINCE,
   normalizeDistrictName,
+  normalizeDsDivisionToken,
+  isDsDivisionMatch,
+  parseLandslideBulletinText,
+  parseWarningsFromPdfText,
   getLatestLandslideReport,
   getDistrictLandslideStatus,
   getRecent24hLandslideSummary

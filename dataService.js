@@ -1,5 +1,25 @@
 const stations = require('./stations.json');
 const { getDistrictLandslideStatus } = require('./landslideService');
+const {
+  parseSourceTimestampToUtcMs,
+  getColomboParts,
+  formatColomboShort,
+  formatColomboByLang,
+  classifyObservationFreshness
+} = require('./utils/timeUtils');
+
+function extractStationDsDivision(stationRecord) {
+  if (!stationRecord) return null;
+  if (stationRecord.dsDivision) return String(stationRecord.dsDivision).trim();
+  const loc = String(stationRecord.location || '');
+  const m = loc.match(/\(([^)]+)\)/);
+  if (m && m[1]) {
+    const token = m[1].trim();
+    if (/kuruvita/i.test(token)) return 'Kuruwita';
+    return token;
+  }
+  return null;
+}
 
 // Convert wind degrees (0-360) to 16-point compass label
 function getCompassDirection(deg) {
@@ -324,33 +344,10 @@ async function fetchOpenMeteoData(lat, lng) {
   };
 }
 
-// Parse "YYYY-MM-DD HH:MM:SS" or ISO string into Colombo wall-clock parts
+// Parse any source timestamp (UTC ISO 'Z', offset, numeric epoch, or Colombo naive) into Colombo wall-clock parts
 function parseColomboDateParts(dateInput) {
-  if (dateInput && typeof dateInput === 'string') {
-    const m = dateInput.match(/(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})/);
-    if (m) {
-      return {
-        year: parseInt(m[1], 10),
-        monthIdx: Math.max(0, parseInt(m[2], 10) - 1),
-        day: parseInt(m[3], 10),
-        hour: parseInt(m[4], 10),
-        minute: parseInt(m[5], 10)
-      };
-    }
-  }
-  const now = new Date();
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    year: 'numeric', month: 'numeric', day: '2-digit', hour: '2-digit', minute: '2-digit',
-    hour12: false, timeZone: 'Asia/Colombo'
-  }).formatToParts(now);
-  const get = (t) => parseInt(parts.find(p => p.type === t)?.value || '0', 10);
-  return {
-    year: get('year'),
-    monthIdx: Math.max(0, get('month') - 1),
-    day: get('day'),
-    hour: get('hour') % 24,
-    minute: get('minute')
-  };
+  const utcMs = parseSourceTimestampToUtcMs(dateInput, { assumeColomboIfNaive: true });
+  return getColomboParts(Number.isFinite(utcMs) ? utcMs : Date.now());
 }
 
 function makePointDateFromColomboDate(d) {
@@ -489,29 +486,33 @@ async function fetchRiverData(stationRecord, overrides = {}) {
   let curLevel = null;
   let before30m = null;
   let changeFlag = 0;
-  let statusStr = 'Normal';
-  let liveUpdatedAt = null;
+  let statusStr = 'Unavailable';
+  let liveUpdatedAt = overrides.observationAt || overrides.updatedAt || null;
   let liveCoords = null;
   let liveThresholds = null;
   let hasOfficialThresholds = Boolean(stationRecord.hasOfficialThresholds);
   let realSeries = null;
+  let sourceName = 'Department of Irrigation (RiverNet)';
 
-  // 1. Apply explicit overrides if provided
-  if (overrides.level !== undefined && overrides.level !== null && !isNaN(parseFloat(overrides.level))) {
+  // 1. Apply explicit overrides if provided (and skip external APIs in deterministic unit tests)
+  if (overrides.skipRemote) {
+    liveUpdatedAt = liveUpdatedAt || null;
+  }
+  if (overrides.level !== undefined && overrides.level !== null && overrides.level !== '' && !isNaN(parseFloat(overrides.level))) {
     curLevel = parseFloat(overrides.level);
-    if (overrides.status) statusStr = overrides.status;
+    statusStr = overrides.status || 'Live';
   }
 
   // 2. Check 2-minute RiverNet memory cache
-  if (curLevel === null && riverCache.has(key)) {
+  if (!overrides.skipRemote && curLevel === null && riverCache.has(key)) {
     const cached = riverCache.get(key);
     if (nowMs - cached.time < 2 * 60 * 1000) {
       return cached.data;
     }
   }
 
-  // 3. Fetch directly from RiverNet API (Title + Chart) for this station
-  if (curLevel === null && key) {
+  // 3. Fetch directly from RiverNet API (Title + Chart) for this station only (never another station)
+  if (!overrides.skipRemote && curLevel === null && key) {
     try {
       const colomboMs = Math.floor(nowMs + (5.5 * 3600 * 1000));
       const endUs = colomboMs * 1000;
@@ -578,9 +579,29 @@ async function fetchRiverData(stationRecord, overrides = {}) {
     }
   }
 
-  // 4. Fallback to Firebase RTDB if RiverNet API failed
-  if (curLevel === null) {
-    const FIREBASE_URL = "https://ayagama-water-level-default-rtdb.asia-southeast1.firebasedatabase.app/kalu_ganga_water_levels.json";
+  // 4. Optional official SAIS feed if configured, then Firebase RTDB fallback ONLY for this station
+  if (!overrides.skipRemote && curLevel === null && process.env.SAIS_FEED_URL) {
+    try {
+      const saisCtrl = new AbortController();
+      const saisT = setTimeout(() => saisCtrl.abort(), 4500);
+      const saisRes = await fetch(process.env.SAIS_FEED_URL, { signal: saisCtrl.signal });
+      clearTimeout(saisT);
+      if (saisRes.ok) {
+        const saisData = await saisRes.json();
+        const rows = Array.isArray(saisData) ? saisData : (saisData && Array.isArray(saisData.stations) ? saisData.stations : []);
+        const match = rows.find(r => r && (r.deviceKey === key || r.stationId === stationRecord.id || r.location === stationRecord.location));
+        if (match && match.level !== undefined && match.level !== null && !isNaN(parseFloat(match.level))) {
+          curLevel = parseFloat(match.level);
+          statusStr = match.status || 'Live';
+          liveUpdatedAt = match.updated_at || match.observationAt || match.timestamp || null;
+          sourceName = 'Department of Irrigation (SAIS)';
+        }
+      }
+    } catch (e) {}
+  }
+
+  if (!overrides.skipRemote && curLevel === null) {
+    const FIREBASE_URL = process.env.FIREBASE_URL || "https://ayagama-water-level-default-rtdb.asia-southeast1.firebasedatabase.app/kalu_ganga_water_levels.json";
     try {
       const fbController = new AbortController();
       const fbTimeout = setTimeout(() => fbController.abort(), 4000);
@@ -591,11 +612,12 @@ async function fetchRiverData(stationRecord, overrides = {}) {
         const fbData = await fbRes.json();
         const fbStations = (fbData && fbData.stations) || {};
         const loc = stationRecord.location || '';
-        const st = fbStations[loc] || fbStations[key];
-        if (st && st.level && !isNaN(parseFloat(st.level))) {
+        const st = fbStations[key] || fbStations[loc];
+        if (st && st.level !== undefined && st.level !== null && !isNaN(parseFloat(st.level))) {
           curLevel = parseFloat(st.level);
-          statusStr = st.status || 'Normal';
+          statusStr = st.status || 'Cached Reading';
           liveUpdatedAt = st.updated_at || fbData.last_updated || null;
+          sourceName = 'Irrigation / Firebase Cache';
         }
       }
     } catch (e) {
@@ -628,14 +650,26 @@ async function fetchRiverData(stationRecord, overrides = {}) {
   const resolvedThresholds = liveThresholds || (hasOfficialThresholds ? stationRecord.thresholds : {});
   const trend = computeTrend(curLevel, before30m, changeFlag);
 
+  const obsUtcMs = parseSourceTimestampToUtcMs(liveUpdatedAt, { assumeColomboIfNaive: true });
+  const freshness = curLevel !== null
+    ? classifyObservationFreshness(obsUtcMs, nowMs, overrides.staleMinutes || 90)
+    : { status: 'UNAVAILABLE', isStale: false, ageMinutes: null };
+
   const output = {
     currentLevel: curLevel !== null ? curLevel.toFixed(2) : '--',
-    status: statusStr,
+    status: curLevel !== null ? (freshness.isStale ? 'Stale' : statusStr) : 'Unavailable',
     history,
     timeLabels,
     pointDates,
     isRealHistory,
     hasData: curLevel !== null,
+    isStale: Boolean(curLevel !== null && freshness.isStale),
+    freshnessStatus: curLevel !== null ? freshness.status : 'UNAVAILABLE',
+    ageMinutes: freshness.ageMinutes,
+    observationUtcMs: Number.isFinite(obsUtcMs) ? obsUtcMs : null,
+    observationAtIso: Number.isFinite(obsUtcMs) ? new Date(obsUtcMs).toISOString() : null,
+    lastFetchedAtIso: new Date(nowMs).toISOString(),
+    sourceName: curLevel !== null ? sourceName : 'No verified gauge reading',
     updatedAt: liveUpdatedAt,
     trend,
     liveCoords,
@@ -643,10 +677,84 @@ async function fetchRiverData(stationRecord, overrides = {}) {
     thresholds: resolvedThresholds
   };
 
-  if (curLevel !== null && !overrides.level) {
+  if (curLevel !== null && !overrides.skipRemote && !overrides.level) {
     riverCache.set(key, { time: nowMs, data: output });
   }
   return output;
+}
+
+// Map verified official landslide result (NEVER derives NBRO levels from Open-Meteo rainfall!)
+function buildHonestLandslideObject(officialLs) {
+  if (!officialLs || !officialLs.sourceAvailable || officialLs.status === 'SOURCE_UNAVAILABLE') {
+    return {
+      level: null,
+      districtLevel: null,
+      statusState: 'SOURCE_UNAVAILABLE',
+      sourceAvailable: false,
+      localAffected: false,
+      dsDivisions: [],
+      localDsDivision: officialLs && officialLs.dsDivision ? officialLs.dsDivision : null,
+      messageId: null,
+      issued: null,
+      validUntil: null,
+      status: 'Official landslide advisory data unavailable right now.',
+      status_si: 'නිල නායයෑම් නිවේදන දත්ත මේ මොහොතේ තහවුරු කළ නොහැක.',
+      status_ta: 'அதிகாரப்பூர்வ மண்சரிவு எச்சரிக்கை தரவை தற்போது உறுதிப்படுத்த முடியாது.',
+      color: '#64748B', bg: '#F1F5F9', text: '#334155',
+      bars: ['#E2E8F0', '#E2E8F0', '#E2E8F0', '#E2E8F0']
+    };
+  }
+
+  const baseMeta = {
+    sourceAvailable: true,
+    localAffected: Boolean(officialLs.localAffected),
+    districtLevel: officialLs.districtLevelNum || 0,
+    dsDivisions: officialLs.dsDivisions || [],
+    localDsDivision: officialLs.dsDivision || null,
+    messageId: officialLs.messageId || officialLs.bulletinNo || null,
+    issued: officialLs.issued || null,
+    validUntil: officialLs.validUntil || null
+  };
+
+  if (officialLs.status === 'WITHDRAWN') {
+    return {
+      ...getLandslideBadgeByLevel(0),
+      ...baseMeta,
+      statusState: 'WITHDRAWN',
+      status: 'Withdrawn — Official Warning Withdrawn',
+      status_si: 'නිල නිවේදනය ඉවත් කර ඇත (Withdrawn)',
+      status_ta: 'எச்சரிக்கை திரும்பப் பெறப்பட்டது (Withdrawn)',
+      color: '#0284C7', bg: '#E0F2FE', text: '#0369A1'
+    };
+  }
+  if (officialLs.status === 'EXPIRED') {
+    return {
+      ...getLandslideBadgeByLevel(0),
+      ...baseMeta,
+      statusState: 'EXPIRED',
+      status: 'Expired — Latest Bulletin Validity Ended (Verify 117)',
+      status_si: 'කල් ඉකුත් වී ඇත — නව නිවේදන 117 වෙතින් තහවුරු කරන්න',
+      status_ta: 'காலாவதியானது — 117-ஐ அழைத்து உறுதிப்படுத்தவும்',
+      color: '#D97706', bg: '#FEF3C7', text: '#92400E'
+    };
+  }
+  if (officialLs.status === 'ACTIVE_OTHER_DS') {
+    const dsJoined = (officialLs.dsDivisions || []).join(', ');
+    return {
+      ...getLandslideBadgeByLevel(0),
+      ...baseMeta,
+      statusState: 'ACTIVE_OTHER_DS',
+      status: `Not in ${officialLs.dsDivision || 'Station'} DS (District L${officialLs.districtLevelNum}: ${dsJoined})`,
+      status_si: `${officialLs.dsDivision || 'මෙම'} ප්‍රා.ලේ. කොට්ඨාසයට අනතුරක් නැත (දිස්ත්‍රික් මට්ටම ${officialLs.districtLevelNum})`,
+      status_ta: `${officialLs.dsDivision || 'இப்பிரிவில்'} எச்சரிக்கை இல்லை (மாவட்ட நிலை ${officialLs.districtLevelNum})`,
+      color: '#15803D', bg: '#E8F7EE', text: '#065F46'
+    };
+  }
+  return {
+    ...getLandslideBadgeByLevel(officialLs.levelNum || 0),
+    ...baseMeta,
+    statusState: officialLs.status || (officialLs.levelNum > 0 ? 'ACTIVE' : 'NORMAL')
+  };
 }
 
 // Complete aggregated telemetry package for any river station
@@ -655,82 +763,113 @@ async function getStationTelemetry(stationIdentifier, lang = 'si', overrides = {
   if (!stationRecord) throw new Error(`Station not found: ${stationIdentifier}`);
 
   const river = await fetchRiverData(stationRecord, overrides);
+  const nowUtcMs = Date.now();
+  const dsDivision = overrides.dsDivision || extractStationDsDivision(stationRecord);
 
-  // Prefer curated Sri Lanka coords from stations.json (which fix ocean/missing coords)
+  // Prefer curated Sri Lanka coords from stations.json
   const lat = stationRecord.coordinates.latitude;
   const lng = stationRecord.coordinates.longitude;
 
-  const weather = await fetchOpenMeteoData(lat, lng);
-  const rain24Val = overrides.rain ? parseFloat(overrides.rain) : parseFloat(weather.rainfall24h);
-  let landslide = null;
-  try {
-    const officialLs = await getDistrictLandslideStatus(stationRecord.district);
-    if (officialLs && officialLs.sourceAvailable && officialLs.levelNum > 0) {
-      landslide = getLandslideBadgeByLevel(officialLs.levelNum);
-    }
-  } catch (e) {}
-  if (!landslide) {
-    landslide = getNBROLandslideAlert(stationRecord.district, rain24Val);
+  let weather;
+  if (overrides.weather) {
+    weather = overrides.weather;
+  } else if (overrides.skipRemote) {
+    weather = {
+      temperature: '--', humidity: '--', pressure: '--', currentRain: '--',
+      windSpeed: '--', windDirection: 0, windCompass: '--',
+      rainfall24h: overrides.rain !== undefined ? String(overrides.rain) : '--',
+      weatherCode: null, condition: getWeatherConditionLabel(null), isFallback: true,
+      sourceName: overrides.rain !== undefined ? 'Test Weather Fixture' : 'Unavailable'
+    };
+  } else {
+    weather = await fetchOpenMeteoData(lat, lng);
+    weather.sourceName = weather.isFallback ? 'Weather Fallback (wttr.in / met.no)' : 'Open-Meteo';
   }
+
+  let officialLs = null;
+  try {
+    officialLs = await getDistrictLandslideStatus(stationRecord.district, {
+      dsDivision,
+      reportOverride: overrides.landslideReport
+    });
+  } catch (e) {
+    officialLs = null;
+  }
+  const landslide = buildHonestLandslideObject(officialLs);
 
   const lvl = parseFloat(river.currentLevel);
   const th = river.thresholds || {};
   const hasOfficial = Boolean(river.hasOfficialThresholds && th && (th.alert || th.minor || th.major || th.critical));
 
-  let statusBadge = 'No Data';
-  let statusBadge_si = 'දත්ත නැත';
-  let statusBadge_ta = 'தரவு இல்லை';
+  let statusBadge = 'Data Unavailable · Cannot Verify';
+  let statusBadge_si = 'දත්ත නොමැත · තහවුරු කළ නොහැක';
+  let statusBadge_ta = 'தரவு இல்லை · உறுதிப்படுத்த முடியாது';
   let statusColor = '#475569';
   let statusBg = '#F1F5F9';
 
-  if (isNaN(lvl)) {
-    // Keep unavailable badge
+  if (isNaN(lvl) || !river.hasData) {
+    // Strictly never report NORMAL when water level is missing
   } else if (!hasOfficial) {
-    statusBadge = 'Live Reading · No Flood Ladder';
-    statusBadge_si = 'සජීවී මට්ටම · නිල ගංවතුර සීමා නැත';
-    statusBadge_ta = 'நேரலை அளவு · வெள்ள வரம்பு இல்லை';
-    statusColor = '#1D4ED8';
-    statusBg = '#EFF6FF';
+    statusBadge = river.isStale ? 'STALE Reading · No Flood Ladder' : 'Live Reading · No Flood Ladder';
+    statusBadge_si = river.isStale ? 'පරණ දත්ත (STALE) · නිල ගංවතුර සීමා නැත' : 'සජීවී මට්ටම · නිල ගංවතුර සීමා නැත';
+    statusBadge_ta = river.isStale ? 'பழைய தரவு (STALE) · வெள்ள வரம்பு இல்லை' : 'நேரலை அளவு · வெள்ள வரம்பு இல்லை';
+    statusColor = river.isStale ? '#B45309' : '#1D4ED8';
+    statusBg = river.isStale ? '#FEF3C7' : '#EFF6FF';
   } else if (th.critical && lvl >= th.critical) {
-    statusBadge = `Critical Flood · Over ${th.critical.toFixed(2)} m`;
-    statusBadge_si = `අධි අවදානම් · ${th.critical.toFixed(2)} m ට ඉහළ`;
-    statusBadge_ta = `பெரும் ஆபத்து · ${th.critical.toFixed(2)} m மேல்`;
+    statusBadge = `${river.isStale ? 'STALE · ' : ''}Critical Flood · Over ${th.critical.toFixed(2)} m`;
+    statusBadge_si = `${river.isStale ? 'පරණ දත්ත · ' : ''}අධි අවදානම් · ${th.critical.toFixed(2)} m ට ඉහළ`;
+    statusBadge_ta = `${river.isStale ? 'பழைய தரவு · ' : ''}பெரும் ஆபத்து · ${th.critical.toFixed(2)} m மேல்`;
     statusColor = '#991B1B'; statusBg = '#FEE2E2';
   } else if (th.major && lvl >= th.major) {
-    statusBadge = `Major Flood · Over ${th.major.toFixed(2)} m`;
-    statusBadge_si = `මහා ගංවතුර · ${th.major.toFixed(2)} m ට ඉහළ`;
-    statusBadge_ta = `பெரும் வெள்ளம் · ${th.major.toFixed(2)} m மேல்`;
+    statusBadge = `${river.isStale ? 'STALE · ' : ''}Major Flood · Over ${th.major.toFixed(2)} m`;
+    statusBadge_si = `${river.isStale ? 'පරණ දත්ත · ' : ''}මහා ගංවතුර · ${th.major.toFixed(2)} m ට ඉහළ`;
+    statusBadge_ta = `${river.isStale ? 'பழைய தரவு · ' : ''}பெரும் வெள்ளம் · ${th.major.toFixed(2)} m மேல்`;
     statusColor = '#9A3412'; statusBg = '#FFEDD5';
   } else if (th.minor && lvl >= th.minor) {
-    statusBadge = `Minor Flood · Over ${th.minor.toFixed(2)} m`;
-    statusBadge_si = `සුළු ගංවතුර · ${th.minor.toFixed(2)} m ට ඉහළ`;
-    statusBadge_ta = `சிறிய வெள்ளம் · ${th.minor.toFixed(2)} m மேல்`;
+    statusBadge = `${river.isStale ? 'STALE · ' : ''}Minor Flood · Over ${th.minor.toFixed(2)} m`;
+    statusBadge_si = `${river.isStale ? 'පරණ දත්ත · ' : ''}සුළු ගංවතුර · ${th.minor.toFixed(2)} m ට ඉහළ`;
+    statusBadge_ta = `${river.isStale ? 'பழைய தரவு · ' : ''}சிறிய வெள்ளம் · ${th.minor.toFixed(2)} m மேல்`;
     statusColor = '#854D0E'; statusBg = '#FEF08A';
   } else if (th.alert && lvl >= th.alert) {
-    statusBadge = `Alert · Over ${th.alert.toFixed(2)} m`;
-    statusBadge_si = `අවවාදාත්මක · ${th.alert.toFixed(2)} m ට ඉහළ`;
-    statusBadge_ta = `எச்சரிக்கை · ${th.alert.toFixed(2)} m மேல்`;
+    statusBadge = `${river.isStale ? 'STALE · ' : ''}Alert · Over ${th.alert.toFixed(2)} m`;
+    statusBadge_si = `${river.isStale ? 'පරණ දත්ත · ' : ''}අවවාදාත්මක · ${th.alert.toFixed(2)} m ට ඉහළ`;
+    statusBadge_ta = `${river.isStale ? 'பழைய தரவு · ' : ''}எச்சரிக்கை · ${th.alert.toFixed(2)} m மேல்`;
     statusColor = '#A16207'; statusBg = '#FEF9C3';
   } else {
-    statusBadge = `Normal · Alert at ${(th.alert || th.minor).toFixed(2)} m`;
-    statusBadge_si = `සාමාන්‍යයි · අවවාදාත්මක: ${(th.alert || th.minor).toFixed(2)} m`;
-    statusBadge_ta = `இயல்பு · எச்சரிக்கை: ${(th.alert || th.minor).toFixed(2)} m`;
-    statusColor = '#0B6B3A'; statusBg = '#E8F7EE';
+    statusBadge = `${river.isStale ? 'STALE · ' : ''}Normal · Alert at ${(th.alert || th.minor).toFixed(2)} m`;
+    statusBadge_si = `${river.isStale ? 'පරණ දත්ත · ' : ''}සාමාන්‍යයි · අවවාදාත්මක: ${(th.alert || th.minor).toFixed(2)} m`;
+    statusBadge_ta = `${river.isStale ? 'பழைய தரவு · ' : ''}இயல்பு · எச்சரிக்கை: ${(th.alert || th.minor).toFixed(2)} m`;
+    statusColor = river.isStale ? '#B45309' : '#0B6B3A';
+    statusBg = river.isStale ? '#FEF3C7' : '#E8F7EE';
   }
 
-  // Format Colombo timestamp anchored to live RiverNet updatedAt when available
-  const enMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const tp = parseColomboDateParts(river.updatedAt);
-  const timestamp = `${String(tp.day).padStart(2, '0')} ${enMonths[tp.monthIdx]} ${tp.year} · ${String(tp.hour).padStart(2, '0')}:${String(tp.minute).padStart(2, '0')} IST`;
+  // Authoritative UTC -> Asia/Colombo display timestamp (source observation time if available, else current Colombo time)
+  const displayAnchorMs = river.observationUtcMs || nowUtcMs;
+  const timestamp = formatColomboShort(displayAnchorMs);
+  const generatedAtIso = new Date(nowUtcMs).toISOString();
 
   return {
-    station: stationRecord,
+    station: { ...stationRecord, dsDivision },
     timestamp,
+    timestamps: {
+      observationAtUtc: river.observationAtIso,
+      observationColombo: river.observationUtcMs ? formatColomboByLang(river.observationUtcMs, lang) : null,
+      bulletinIssuedUtc: landslide.issued ? new Date(landslide.issued.utcMs).toISOString() : null,
+      lastFetchedUtc: river.lastFetchedAtIso,
+      generatedAtUtc: generatedAtIso,
+      generatedColombo: formatColomboByLang(nowUtcMs, lang)
+    },
     waterLevel: {
-      current: river.currentLevel,
+      current: river.hasData ? river.currentLevel : null,
+      displayValue: river.hasData ? `${river.currentLevel} m` : (lang === 'en' ? 'Data Unavailable' : (lang === 'ta' ? 'தரவு இல்லை' : 'දත්ත නොමැත')),
       hasData: river.hasData,
+      isStale: river.isStale,
+      freshnessStatus: river.freshnessStatus,
+      ageMinutes: river.ageMinutes,
+      sourceName: river.sourceName,
       isRealHistory: river.isRealHistory,
       updatedAt: river.updatedAt,
+      observationAtUtc: river.observationAtIso,
       status: statusBadge,
       status_si: statusBadge_si,
       status_ta: statusBadge_ta,
@@ -748,9 +887,66 @@ async function getStationTelemetry(stationIdentifier, lang = 'si', overrides = {
   };
 }
 
+function formatRiverWhatsAppMessage(telemetry, lang = 'si') {
+  const st = telemetry.station;
+  const wl = telemetry.waterLevel;
+  const ls = telemetry.landslide;
+  const wx = telemetry.weather || {};
+  const ts = telemetry.timestamps || {};
+  const isEn = lang === 'en' || lang === 'LANG_EN';
+  const isTa = lang === 'ta' || lang === 'LANG_TA';
+
+  const stationHeader = isEn
+    ? (st.i18n?.en || `${st.location}`)
+    : (isTa ? (st.i18n?.ta || `${st.location}`) : (st.i18n?.si || `${st.location}`));
+  const distName = st.district || 'Sri Lanka';
+
+  const levelLine = wl.hasData
+    ? `${wl.current} m${wl.isStale ? ' (STALE)' : ''}`
+    : (isEn ? 'Data Unavailable' : (isTa ? 'தரவு இல்லை' : 'දත්ත නොමැත'));
+
+  const statusLine = isEn ? wl.status : (isTa ? wl.status_ta : wl.status_si);
+
+  let lsText;
+  if (!ls || !ls.sourceAvailable || ls.statusState === 'SOURCE_UNAVAILABLE') {
+    lsText = isEn
+      ? 'Official landslide advisory data cannot be verified right now.'
+      : (isTa ? 'அதிகாரப்பூர்வ மண்சரிவு எச்சரிக்கை தரவை தற்போது உறுதிப்படுத்த முடியாது.' : 'නිල නායයෑම් නිවේදන දත්ත මේ මොහොතේ තහවුරු කළ නොහැක.');
+  } else if (ls.statusState === 'ACTIVE_OTHER_DS') {
+    const dsJoined = (ls.dsDivisions || []).join(', ');
+    lsText = isEn
+      ? `No active warning for ${ls.localDsDivision || st.dsDivision} DS Division\n  (Ratnapura / ${distName} District Level ${ls.districtLevel}: ${dsJoined || '-'})\n  Bulletin: ${ls.messageId || '--'}`
+      : (isTa
+        ? `${ls.localDsDivision || st.dsDivision} பிரிவிற்கு எச்சரிக்கை இல்லை\n  (${distName} மாவட்டம் நிலை ${ls.districtLevel}: ${dsJoined || '-'})\n  அறிக்கை: ${ls.messageId || '--'}`
+        : `${ls.localDsDivision || st.dsDivision} ප්‍රා.ලේ. කොට්ඨාසයට අනතුරක් නැත\n  (${distName} දිස්ත්‍රික් මට්ටම ${ls.districtLevel}: ${dsJoined || '-'})\n  නිවේදනය: ${ls.messageId || '--'}`);
+  } else {
+    const lsStat = isEn ? ls.status : (isTa ? ls.status_ta : ls.status_si);
+    const dsListTxt = (ls.dsDivisions || []).length ? `\n  (${ls.dsDivisions.join(', ')})` : '';
+    const bid = ls.messageId ? ` · ${ls.messageId}` : '';
+    lsText = `${lsStat}${bid}${dsListTxt}`;
+  }
+
+  const rain24 = (wx.rainfall24h && wx.rainfall24h !== '--')
+    ? `${wx.rainfall24h} mm (${wx.sourceName || 'Open-Meteo'})`
+    : (isEn ? 'Data Unavailable (Open-Meteo)' : (isTa ? 'தரவு இல்லை' : 'දත්ත නොමැත'));
+
+  const obsTimeText = ts.observationColombo || (isEn ? formatColomboByLang(Date.now(), 'en') : (isTa ? formatColomboByLang(Date.now(), 'ta') : formatColomboByLang(Date.now(), 'si')));
+  const srcLine = `${wl.sourceName || 'RiverNet'}, ${ls?.sourceAvailable ? 'NBRO/DMC' : 'NBRO/DMC (Unavailable)'}, ${wx.sourceName || 'Open-Meteo'}`;
+
+  if (isEn) {
+    return `🌊 *${stationHeader}*\n📍 ${distName} District\n\n🌊 Water Level: *${levelLine}*\n📊 Status: *${statusLine}*\n\n⚠️ *Landslide Warning (NBRO/DMC):*\n${lsText}\n\n🌧️ 24h Rainfall: ${rain24}\n🕒 Last Data Update: ${obsTimeText}\n📡 Sources: ${srcLine}`;
+  }
+  if (isTa) {
+    return `🌊 *${stationHeader}*\n📍 ${distName} மாவட்டம்\n\n🌊 நீர் மட்டம்: *${levelLine}*\n📊 நிலை: *${statusLine}*\n\n⚠️ *மண்சரிவு எச்சரிக்கை (NBRO/DMC):*\n${lsText}\n\n🌧️ 24 மணி மழை: ${rain24}\n🕒 கடைசி தரவு புதுப்பிப்பு: ${obsTimeText}\n📡 மூலங்கள்: ${srcLine}`;
+  }
+  return `🌊 *${stationHeader}*\n📍 ${distName} දිස්ත්‍රික්කය\n\n🌊 ජල මට්ටම: *${levelLine}*\n📊 ජල තත්ත්වය: *${statusLine}*\n\n⚠️ *නායයෑම් අනතුරු ඇඟවීම:*\n${lsText}\n\n🌧️ වර්ෂාපතනය: ${rain24}\n🕒 අවසන් දත්ත යාවත්කාලීන කිරීම: ${obsTimeText}\n📡 මූලාශ්‍ර: ${srcLine}`;
+}
+
 module.exports = {
   getStationTelemetry,
+  formatRiverWhatsAppMessage,
+  extractStationDsDivision,
   getCompassDirection,
-  getNBROLandslideAlert,
+  getLandslideBadgeByLevel,
   parseColomboDateParts
 };

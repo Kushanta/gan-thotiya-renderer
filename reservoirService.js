@@ -11,10 +11,20 @@ const {
   recordCollectionLog,
   upsertReservoirReading,
   upsertHistoricalPoints,
+  recordAuditLog,
   hasSentAlertKey,
   markAlertKeySent,
   listSubscriptions
 } = require('./reservoirDb');
+
+function sanitizeArcGisTerm(value) {
+  return String(value || '')
+    .replace(/[^a-zA-Z0-9\s\-]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 48)
+    .toUpperCase();
+}
 
 const {
   PROVINCE_DATA,
@@ -453,23 +463,43 @@ async function runSyncCycle(forceAll = false) {
   }
 }
 
-function startBackgroundScheduler() {
+let onSyncCompleteHook = null;
+
+function startBackgroundScheduler(onAfterSync = null) {
+  if (typeof onAfterSync === 'function') onSyncCompleteHook = onAfterSync;
   if (schedulerStarted) return;
   schedulerStarted = true;
   // Stagger initial sync cleanly 1.5s after HTTP server binds so /health passes instantly
-  setTimeout(() => {
-    runSyncCycle(false).catch(err => console.error('Initial reservoir sync error:', err.message));
+  setTimeout(async () => {
+    try {
+      await runSyncCycle(false);
+      if (onSyncCompleteHook) await onSyncCompleteHook();
+    } catch (err) { console.error('Initial reservoir sync error:', err.message); }
   }, 1500);
-  setInterval(() => {
-    runSyncCycle(false).catch(err => console.error('Scheduled reservoir sync error:', err.message));
+  setInterval(async () => {
+    try {
+      await runSyncCycle(false);
+      if (onSyncCompleteHook) await onSyncCompleteHook();
+    } catch (err) { console.error('Scheduled reservoir sync error:', err.message); }
   }, 10 * 60 * 1000).unref();
 }
 
 // Re-evaluate classification dynamically based on current wall clock
-function computeLiveReadingStatus(reading) {
+function computeLiveReadingStatus(reading, manualOverride = null) {
+  if (manualOverride && (!reading || !reading.readingTimestamp || Date.parse(manualOverride.readingTimestamp || 0) >= Date.parse(reading.readingTimestamp || 0))) {
+    return {
+      ...manualOverride,
+      classification: 'MANUALLY_ENTERED',
+      isManualEntry: true,
+      verificationStatus: 'MANUAL_ADMIN_ENTRY',
+      sourceName: manualOverride.sourceName || 'Administrator Manual Entry (Audit Logged)'
+    };
+  }
   if (!reading) {
     return {
       classification: 'UNAVAILABLE',
+      isManualEntry: false,
+      verificationStatus: 'UNVERIFIED',
       waterDepthFt: null,
       levelMsl: null,
       grossStorageMcm: null,
@@ -490,7 +520,39 @@ function computeLiveReadingStatus(reading) {
     sourceAvailable: true,
     maxAgeHours: 48
   });
-  return { ...reading, classification: freshness };
+  return {
+    ...reading,
+    classification: freshness,
+    isManualEntry: false,
+    verificationStatus: freshness === 'UNAVAILABLE' ? 'UNVERIFIED' : 'OFFICIAL_SOURCE'
+  };
+}
+
+function hasVerifiedMonitoringData(view) {
+  if (!view || !view.reading) return false;
+  const cls = String(view.reading.classification || '').toUpperCase();
+  if (cls === 'UNAVAILABLE' || cls === 'DATA_UNAVAILABLE') return false;
+  const r = view.reading;
+  const hasLevelOrStorage = (
+    (r.waterDepthFt !== null && r.waterDepthFt !== undefined) ||
+    (r.levelMsl !== null && r.levelMsl !== undefined) ||
+    (r.grossStorageMcm !== null && r.grossStorageMcm !== undefined) ||
+    (r.grossStorageAcft !== null && r.grossStorageAcft !== undefined) ||
+    (r.storagePercent !== null && r.storagePercent !== undefined)
+  );
+  const d = view.discharge;
+  const hasDischarge = Boolean(d && (
+    (d.spillDischargeCusecs !== null && d.spillDischargeCusecs !== undefined) ||
+    (d.spillDischargeCumecs !== null && d.spillDischargeCumecs !== undefined) ||
+    (d.sluiceDischargeCusecs !== null && d.sluiceDischargeCusecs !== undefined) ||
+    (d.inflowRate !== null && d.inflowRate !== undefined)
+  ));
+  const sg = view.spillGate;
+  const hasGateData = Boolean(sg && (
+    (sg.openGates !== null && sg.openGates !== undefined) ||
+    sg.isSpilling === true
+  ));
+  return hasLevelOrStorage || hasDischarge || hasGateData;
 }
 
 function buildReservoirView(id) {
@@ -498,28 +560,45 @@ function buildReservoirView(id) {
   const master = db.reservoirMaster[id];
   if (!master) return null;
 
-  const reading = computeLiveReadingStatus(db.reservoirReadings[id]);
-  const spillGate = db.spillGateInfo[id] || {
-    totalGates: (master.engineering && master.engineering.totalSpillGates) || null,
-    openGates: null,
-    closedGates: null,
-    gates: [],
-    ungatedSpilling: false,
-    isSpilling: false,
-    spillwayStatus: 'Unavailable',
-    detailsUnavailableReason: 'No live spill gate report available from official sources'
-  };
+  const manualOverride = (db.manualOverrides && db.manualOverrides[id]) || null;
+  const reading = computeLiveReadingStatus(db.reservoirReadings[id], manualOverride);
+  const rawSpill = db.spillGateInfo[id];
+  const totalGates = rawSpill && rawSpill.totalGates != null
+    ? Number(rawSpill.totalGates)
+    : ((master.engineering && master.engineering.totalSpillGates != null) ? Number(master.engineering.totalSpillGates) : null);
+  const openGates = rawSpill && rawSpill.openGates != null ? Number(rawSpill.openGates) : null;
+  // Part 3.5: Calculate closed gates only when totalGates and openGates are both verified
+  const closedGates = (totalGates !== null && openGates !== null && totalGates >= openGates)
+    ? (totalGates - openGates)
+    : null;
+
+  const spillGate = rawSpill
+    ? { ...rawSpill, totalGates, openGates, closedGates }
+    : {
+        totalGates,
+        openGates: null,
+        closedGates: null,
+        gates: [],
+        ungatedSpilling: false,
+        isSpilling: false,
+        spillwayStatus: 'Unavailable',
+        detailsUnavailableReason: 'No live spill gate report available from official sources'
+      };
   const discharge = db.waterDischargeRecords[id] || null;
   const history = db.historicalRecords[id] || [];
 
   const noticeSrc = db.dataSources['dmc_official_notices'];
   const noticesSourceAvailable = Boolean(noticeSrc && noticeSrc.lastStatus === 'OK');
+  const nowMs = Date.now();
   const linkedNotices = Object.values(db.officialNotices).filter(n =>
     (n.waterbodyIds && n.waterbodyIds.includes(id)) ||
     (master.district && n.districts && n.districts.includes(master.district) && n.noticeType === 'FLOOD_OR_SPILL_WARNING')
-  );
+  ).map(n => ({
+    ...n,
+    isExpired: Boolean(n.expiryAt && Date.parse(n.expiryAt) < nowMs)
+  }));
 
-  return {
+  const view = {
     ...master,
     categoryLabel: CATEGORY_LABELS[master.category] || CATEGORY_LABELS.medium,
     reading,
@@ -529,14 +608,19 @@ function buildReservoirView(id) {
     notices: linkedNotices,
     noticesSourceAvailable,
     noticesUnavailableMessage: noticesSourceAvailable ? null : 'Notice source temporarily unavailable',
-    disclaimer: 'Water-level and gate information is subject to official source updates. Follow official government warnings and emergency instructions.'
+    disclaimer: 'GAN THOTIYA is an information and early-warning support platform. In emergencies, follow official DMC instructions and call 117.'
   };
+  view.hasVerifiedData = hasVerifiedMonitoringData(view);
+  view.registryType = view.hasVerifiedData ? 'PUBLIC_MONITORING' : 'INTERNAL_MASTER';
+  return view;
 }
 
 function listReservoirs(filters = {}) {
   const db = getDb();
-  const { category, province, district, basin, authority, status, spilling, q, page = 1, limit = 50 } = filters;
-  let items = Object.keys(db.reservoirMaster).map(buildReservoirView).filter(Boolean);
+  const { category, province, district, basin, authority, status, spilling, registry = 'public', q, page = 1, limit = 50 } = filters;
+  const allViews = Object.keys(db.reservoirMaster).map(buildReservoirView).filter(Boolean);
+  // Part 3.1: Public Monitoring Registry strictly excludes waterbodies without verified monitoring data
+  let items = registry === 'master' ? allViews : allViews.filter(r => r.hasVerifiedData);
 
   if (category && category !== 'all') items = items.filter(r => r.category === category);
   if (province && province !== 'all') items = items.filter(r => r.province && r.province.toLowerCase() === province.toLowerCase());
@@ -567,18 +651,18 @@ function listReservoirs(filters = {}) {
 
   const p = Math.max(1, parseInt(page, 10) || 1);
   const lim = Math.min(200, Math.max(1, parseInt(limit, 10) || 50));
+  const verifiedViews = allViews.filter(r => r.hasVerifiedData);
   const summary = {
-    totalRegistered: Object.keys(db.reservoirMaster).length,
-    withOfficialDailyOrLive: Object.keys(db.reservoirMaster).filter(id => {
-      const cls = computeLiveReadingStatus(db.reservoirReadings[id]).classification;
-      return cls === 'LIVE' || cls === 'OFFICIAL_DAILY';
-    }).length,
-    withStale: Object.keys(db.reservoirMaster).filter(id => computeLiveReadingStatus(db.reservoirReadings[id]).classification === 'STALE').length,
-    currentlySpilling: Object.keys(db.reservoirMaster).filter(id => db.spillGateInfo[id] && db.spillGateInfo[id].isSpilling).length,
-    withActiveNotices: Object.keys(db.reservoirMaster).filter(id =>
-      Object.values(db.officialNotices).some(n => n.category === 'ACTIVE' && n.waterbodyIds && n.waterbodyIds.includes(id))
-    ).length,
-    unavailableData: Object.keys(db.reservoirMaster).filter(id => computeLiveReadingStatus(db.reservoirReadings[id]).classification === 'UNAVAILABLE').length
+    registry: registry === 'master' ? 'INTERNAL_MASTER' : 'PUBLIC_MONITORING',
+    totalRegistered: allViews.length,
+    publicMonitoredCount: verifiedViews.length,
+    excludedUnavailableCount: allViews.length - verifiedViews.length,
+    withOfficialDailyOrLive: allViews.filter(r => ['LIVE', 'OFFICIAL_DAILY'].includes(r.reading.classification)).length,
+    withManualEntries: allViews.filter(r => r.reading.classification === 'MANUALLY_ENTERED').length,
+    withStale: allViews.filter(r => r.reading.classification === 'STALE').length,
+    currentlySpilling: verifiedViews.filter(r => r.spillGate && r.spillGate.isSpilling).length,
+    withActiveNotices: verifiedViews.filter(r => r.notices && r.notices.some(n => n.category === 'ACTIVE' && !n.isExpired)).length,
+    unavailableData: allViews.filter(r => r.reading.classification === 'UNAVAILABLE').length
   };
 
   return {
@@ -594,13 +678,19 @@ function listReservoirs(filters = {}) {
 function buildTankView(tank) {
   if (!tank) return null;
   const db = getDb();
-  const reading = db.tankReadings[tank.id] || {
-    waterbodyId: tank.id,
-    sourceId: tank.sourceId,
-    classification: 'DATA_UNAVAILABLE',
-    message: 'Live Water Level Data Not Available',
-    retrievalTimestamp: new Date().toISOString()
-  };
+  const manualOverride = (db.manualOverrides && db.manualOverrides[tank.id]) || null;
+  const rawReading = db.tankReadings[tank.id] || null;
+  const reading = manualOverride
+    ? computeLiveReadingStatus(rawReading, manualOverride)
+    : (rawReading || {
+        waterbodyId: tank.id,
+        sourceId: tank.sourceId,
+        classification: 'DATA_UNAVAILABLE',
+        isManualEntry: false,
+        verificationStatus: 'UNVERIFIED',
+        message: 'Live Water Level Data Not Available',
+        retrievalTimestamp: new Date().toISOString()
+      });
   const noticeSrc = db.dataSources['dmc_official_notices'];
   const noticesSourceAvailable = Boolean(noticeSrc && noticeSrc.lastStatus === 'OK');
   const linkedNotices = Object.values(db.officialNotices).filter(n =>
@@ -608,21 +698,25 @@ function buildTankView(tank) {
     (tank.district && n.districts && n.districts.includes(tank.district) && n.noticeType === 'FLOOD_OR_SPILL_WARNING')
   );
 
-  return {
+  const view = {
     ...tank,
     categoryLabel: CATEGORY_LABELS[tank.category] || CATEGORY_LABELS.village,
     reading,
     notices: linkedNotices,
     noticesSourceAvailable,
     noticesUnavailableMessage: noticesSourceAvailable ? null : 'Notice source temporarily unavailable',
-    disclaimer: 'Water-level and gate information is subject to official source updates. Follow official government warnings and emergency instructions.'
+    disclaimer: 'GAN THOTIYA is an information and early-warning support platform. In emergencies, follow official DMC instructions and call 117.'
   };
+  view.hasVerifiedData = hasVerifiedMonitoringData(view);
+  view.registryType = view.hasVerifiedData ? 'PUBLIC_MONITORING' : 'INTERNAL_MASTER';
+  return view;
 }
 
 async function listTanks(filters = {}) {
   const db = getDb();
-  const { category, province, district, basin, dsd, ownership, q, page = 1, limit = 50 } = filters;
-  let items = Object.values(db.tankMaster);
+  const { category, province, district, basin, dsd, ownership, registry = 'public', q, page = 1, limit = 50 } = filters;
+  const allViews = Object.values(db.tankMaster).map(buildTankView).filter(Boolean);
+  let items = registry === 'master' ? allViews : allViews.filter(t => t.hasVerifiedData);
 
   if (category && category !== 'all') items = items.filter(t => t.category === category);
   if (province && province !== 'all') items = items.filter(t => t.province && t.province.toLowerCase() === province.toLowerCase());
@@ -641,46 +735,93 @@ async function listTanks(filters = {}) {
     );
   }
 
-  // If local seeded NSDI subset had 0 hits for a valid district/search query, query live NSDI ArcGIS Layer 11 on demand
-  if (items.length === 0 && (district || q)) {
+  // Only allow live NSDI query in internal master registry lookup with sanitized input
+  if (registry === 'master' && items.length === 0 && (district || q)) {
     try {
       const clauses = [];
-      if (district && district !== 'all') clauses.push(`UPPER(district) LIKE '%${district.replace(/'/g, '').toUpperCase()}%'`);
-      if (q) clauses.push(`UPPER(tank_name) LIKE '%${q.replace(/'/g, '').toUpperCase()}%'`);
-      const remote = await queryNsdiTanks({ where: clauses.join(' AND ') || '1=1', offset: 0, limit: 200 });
-      for (const rt of remote.tanks) {
-        db.tankMaster[rt.id] = rt;
-        db.tankReadings[rt.id] = {
-          waterbodyId: rt.id,
-          sourceId: rt.sourceId,
-          classification: 'DATA_UNAVAILABLE',
-          message: 'Live Water Level Data Not Available',
-          retrievalTimestamp: new Date().toISOString()
-        };
+      const safeDistrict = district && district !== 'all' ? sanitizeArcGisTerm(district) : '';
+      const safeQ = q ? sanitizeArcGisTerm(q) : '';
+      if (safeDistrict) clauses.push(`UPPER(district) LIKE '%${safeDistrict}%'`);
+      if (safeQ) clauses.push(`UPPER(tank_name) LIKE '%${safeQ}%'`);
+      if (clauses.length > 0) {
+        const remote = await queryNsdiTanks({ where: clauses.join(' AND '), offset: 0, limit: 200 });
+        for (const rt of remote.tanks) {
+          db.tankMaster[rt.id] = rt;
+          db.tankReadings[rt.id] = {
+            waterbodyId: rt.id,
+            sourceId: rt.sourceId,
+            classification: 'DATA_UNAVAILABLE',
+            message: 'Live Water Level Data Not Available',
+            retrievalTimestamp: new Date().toISOString()
+          };
+        }
+        if (remote.tanks.length > 0) saveDatabase();
+        items = remote.tanks.map(buildTankView).filter(Boolean);
       }
-      if (remote.tanks.length > 0) saveDatabase();
-      items = remote.tanks;
     } catch (e) {}
   }
 
-  items.sort((a, b) => (a.name.en || '').localeCompare(b.name.en || ''));
+  items.sort((a, b) => ((a.name && a.name.en) || '').localeCompare((b.name && b.name.en) || ''));
 
   const p = Math.max(1, parseInt(page, 10) || 1);
   const lim = Math.min(200, Math.max(1, parseInt(limit, 10) || 50));
   const nsdiMeta = db.dataSources['nsdi_minor_tanks_l11'];
+  const withLiveCount = allViews.filter(t => t.hasVerifiedData).length;
 
   return {
     summary: {
+      registry: registry === 'master' ? 'INTERNAL_MASTER' : 'PUBLIC_MONITORING',
       cachedInventoryCount: Object.keys(db.tankMaster).length,
       totalOfficialNsdiTanks: (nsdiMeta && nsdiMeta.totalRemoteInventory) || 21742,
-      withLiveSensors: Object.values(db.tankReadings).filter(r => r.classification === 'LIVE_SENSOR').length
+      withLiveSensors: withLiveCount,
+      excludedUnavailableCount: Object.keys(db.tankMaster).length - withLiveCount
     },
+    publicAvailabilityMessage: withLiveCount === 0 && registry !== 'master'
+      ? 'No village or minor tanks currently have verified live water-level or storage data from official feeds. Registered tanks remain in the Internal Master Registry.'
+      : null,
     totalFiltered: items.length,
     page: p,
     limit: lim,
     totalPages: Math.max(1, Math.ceil(items.length / lim)),
-    items: items.slice((p - 1) * lim, p * lim).map(buildTankView)
+    items: items.slice((p - 1) * lim, p * lim)
   };
+}
+
+function saveManualWaterbodyReading({ waterbodyId, waterDepthFt = null, levelMsl = null, grossStorageMcm = null, storagePercent = null, notes = '', actor = 'admin', role = 'DATA_ADMIN', ipAddress = null }) {
+  const db = getDb();
+  if (!db.reservoirMaster[waterbodyId] && !db.tankMaster[waterbodyId]) {
+    throw new Error(`Unknown waterbody ID: ${waterbodyId}`);
+  }
+  if (!db.manualOverrides) db.manualOverrides = {};
+  const nowIso = new Date().toISOString();
+  const entry = {
+    waterbodyId,
+    sourceId: 'manual_admin_entry',
+    sourceName: `Manual Entry by ${actor}`,
+    classification: 'MANUALLY_ENTERED',
+    isManualEntry: true,
+    verificationStatus: 'MANUAL_ADMIN_ENTRY',
+    waterDepthFt: waterDepthFt !== null && waterDepthFt !== '' ? Number(waterDepthFt) : null,
+    levelMsl: levelMsl !== null && levelMsl !== '' ? Number(levelMsl) : null,
+    grossStorageMcm: grossStorageMcm !== null && grossStorageMcm !== '' ? Number(grossStorageMcm) : null,
+    storagePercent: storagePercent !== null && storagePercent !== '' ? Number(storagePercent) : null,
+    notes: sanitizeText(String(notes || '')).slice(0, 300),
+    enteredBy: actor,
+    readingTimestamp: nowIso,
+    retrievalTimestamp: nowIso
+  };
+  db.manualOverrides[waterbodyId] = entry;
+  recordAuditLog({
+    actor,
+    role,
+    action: 'MANUAL_READING_ENTERED',
+    entityType: db.reservoirMaster[waterbodyId] ? 'reservoir' : 'tank',
+    entityId: waterbodyId,
+    details: { waterDepthFt: entry.waterDepthFt, levelMsl: entry.levelMsl, grossStorageMcm: entry.grossStorageMcm, storagePercent: entry.storagePercent, notes: entry.notes },
+    ipAddress
+  });
+  saveDatabase();
+  return entry;
 }
 
 async function getWaterbodyById(id) {
@@ -739,29 +880,81 @@ function getDataSourcesOverview() {
 }
 
 // Compute pending WhatsApp alert notifications for opted-in subscribers (duplicate-protected)
-function getPendingSubscriberAlerts() {
+// Supports reservoirs, rivers, districts, heavy rain, flood notices, and landslide warnings
+function getPendingSubscriberAlerts(extraContext = {}) {
   const db = getDb();
-  const subs = listSubscriptions();
+  const subs = listSubscriptions().filter(s => s.isActive !== false);
   const pending = [];
+  const nowMs = Date.now();
+  const todayStr = new Date().toISOString().slice(0, 10);
+
+  const riverReadings = Array.isArray(extraContext.riverReadings) ? extraContext.riverReadings : [];
+  const landslideByDistrict = extraContext.landslideByDistrict || {};
+  const districtRainMap = extraContext.districtRainMap || {};
 
   for (const sub of subs) {
-    const notices = Object.values(db.officialNotices).filter(n =>
-      n.category === 'ACTIVE' && (
-        (sub.waterbodyId && n.waterbodyIds && n.waterbodyIds.includes(sub.waterbodyId)) ||
-        (sub.district && n.districts && n.districts.includes(sub.district))
-      )
-    );
-    for (const n of notices) {
-      const alertKey = `${sub.phone}::${n.noticeId}`;
-      if (!hasSentAlertKey(alertKey)) {
-        pending.push({ alertKey, subscription: sub, notice: n });
+    const cats = Array.isArray(sub.categories) ? sub.categories : ['flood', 'landslide', 'heavy_rain', 'spill'];
+    const targetWaterbody = sub.waterbodyId || (sub.targetType === 'RESERVOIR' ? sub.targetId : null);
+    const targetStation = sub.stationId || (sub.targetType === 'RIVER' ? sub.targetId : null);
+    const targetDistrict = sub.district || (sub.targetType === 'DISTRICT' ? sub.targetId : null);
+
+    // 1. Official Notices (Flood / Spill / General)
+    if (cats.includes('flood') || cats.includes('spill')) {
+      const notices = Object.values(db.officialNotices).filter(n =>
+        n.category === 'ACTIVE' &&
+        (!n.expiryAt || Date.parse(n.expiryAt) >= nowMs) && (
+          sub.targetType === 'NATIONAL' ||
+          (targetWaterbody && n.waterbodyIds && n.waterbodyIds.includes(targetWaterbody)) ||
+          (targetDistrict && n.districts && n.districts.some(d => d.toLowerCase() === targetDistrict.toLowerCase()))
+        )
+      );
+      for (const n of notices) {
+        const alertKey = `${sub.phone}::NOTICE::${n.noticeId}`;
+        if (!hasSentAlertKey(alertKey)) {
+          pending.push({ alertKey, alertType: 'OFFICIAL_NOTICE', subscription: sub, notice: n });
+        }
       }
     }
-    if (sub.waterbodyId && db.spillGateInfo[sub.waterbodyId] && db.spillGateInfo[sub.waterbodyId].isSpilling) {
-      const sp = db.spillGateInfo[sub.waterbodyId];
-      const alertKey = `${sub.phone}::SPILL::${sub.waterbodyId}::${String(sp.reportedAt || '').slice(0, 10)}`;
+
+    // 2. Reservoir Spill Gate Alerts
+    if (cats.includes('spill') && targetWaterbody && db.spillGateInfo[targetWaterbody] && db.spillGateInfo[targetWaterbody].isSpilling) {
+      const sp = db.spillGateInfo[targetWaterbody];
+      const alertKey = `${sub.phone}::SPILL::${targetWaterbody}::${String(sp.reportedAt || todayStr).slice(0, 10)}`;
       if (!hasSentAlertKey(alertKey)) {
-        pending.push({ alertKey, subscription: sub, spillAlert: sp, reservoir: buildReservoirView(sub.waterbodyId) });
+        pending.push({ alertKey, alertType: 'SPILL_GATE', subscription: sub, spillAlert: sp, reservoir: buildReservoirView(targetWaterbody) });
+      }
+    }
+
+    // 3. River Station Flood / Alert Threshold Alerts
+    if (cats.includes('flood') && targetStation && riverReadings.length > 0) {
+      const rItem = riverReadings.find(r => String(r.stationId) === String(targetStation));
+      if (rItem && rItem.severity && ['ALERT', 'MINOR_FLOOD', 'MAJOR_FLOOD', 'CRITICAL'].includes(rItem.severity)) {
+        const alertKey = `${sub.phone}::RIVER::${targetStation}::${rItem.severity}::${todayStr}`;
+        if (!hasSentAlertKey(alertKey)) {
+          pending.push({ alertKey, alertType: 'RIVER_THRESHOLD', subscription: sub, riverAlert: rItem });
+        }
+      }
+    }
+
+    // 4. District NBRO Landslide Alerts
+    if (cats.includes('landslide') && targetDistrict) {
+      const ls = landslideByDistrict[targetDistrict] || landslideByDistrict[targetDistrict.toLowerCase()];
+      if (ls && Number(ls.levelNum) >= 1) {
+        const alertKey = `${sub.phone}::LANDSLIDE::${targetDistrict}::L${ls.levelNum}::${todayStr}`;
+        if (!hasSentAlertKey(alertKey)) {
+          pending.push({ alertKey, alertType: 'LANDSLIDE_WARNING', subscription: sub, landslideAlert: ls });
+        }
+      }
+    }
+
+    // 5. District Heavy Rainfall Alerts (>= 50mm / 24h)
+    if (cats.includes('heavy_rain') && targetDistrict) {
+      const rain = districtRainMap[targetDistrict] || districtRainMap[targetDistrict.toLowerCase()];
+      if (rain && Number(rain.rain24hMm) >= 50) {
+        const alertKey = `${sub.phone}::HEAVY_RAIN::${targetDistrict}::${todayStr}`;
+        if (!hasSentAlertKey(alertKey)) {
+          pending.push({ alertKey, alertType: 'HEAVY_RAIN', subscription: sub, rainAlert: rain });
+        }
       }
     }
   }
@@ -776,9 +969,11 @@ module.exports = {
   syncNsdiTankInventory,
   syncNoticesAndRestrictedSources,
   syncHistoricalSeries,
+  hasVerifiedMonitoringData,
   listReservoirs,
   listTanks,
   getWaterbodyById,
+  saveManualWaterbodyReading,
   listNotices,
   getDataSourcesOverview,
   getPendingSubscriberAlerts,

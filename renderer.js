@@ -232,15 +232,48 @@ async function renderWaterbodyCardImage(waterbodyId, lang = 'si', forceRefresh =
   }
 
   const html = wb.id.startsWith('TNK_')
-    ? await generateTankCardHTML(wb, lang)
-    : await generateReservoirCardHTML(wb, lang);
+    ? await generateTankCardHTML(wb, lang, { forPrint: true })
+    : await generateReservoirCardHTML(wb, lang, { forPrint: true });
 
   const buffer = await withSerializedPage(async (page) => {
-    await page.setViewport({ width: 1600, height: 920, deviceScaleFactor: 1.5 });
+    await page.setViewport({ width: 1080, height: 2160, deviceScaleFactor: 1 });
     await page.setContent(html, { waitUntil: 'domcontentloaded' });
+    await new Promise(r => setTimeout(r, 180));
     return page.screenshot({
       type: 'png',
-      clip: { x: 0, y: 0, width: 1600, height: 920 }
+      clip: { x: 0, y: 0, width: 1080, height: 2160 }
+    });
+  });
+
+  setCachedEntry(cacheKey, buffer);
+  return buffer;
+}
+
+async function renderWaterbodyCardPdf(waterbodyId, lang = 'si', forceRefresh = false) {
+  const cacheKey = `wb_card_pdf_${waterbodyId}_${lang}`;
+  const cached = getCachedEntry(cacheKey, forceRefresh);
+  if (cached) return cached;
+
+  const wb = await getWaterbodyById(waterbodyId);
+  if (!wb) {
+    const err = new Error(`Waterbody not found: ${waterbodyId}`);
+    err.statusCode = 404;
+    throw err;
+  }
+
+  const html = wb.id.startsWith('TNK_')
+    ? await generateTankCardHTML(wb, lang, { forPrint: true })
+    : await generateReservoirCardHTML(wb, lang, { forPrint: true });
+
+  const buffer = await withSerializedPage(async (page) => {
+    await page.setViewport({ width: 1080, height: 2160, deviceScaleFactor: 1 });
+    await page.setContent(html, { waitUntil: 'domcontentloaded' });
+    await new Promise(r => setTimeout(r, 180));
+    return page.pdf({
+      width: '1080px',
+      height: '2160px',
+      printBackground: true,
+      margin: { top: '0px', right: '0px', bottom: '0px', left: '0px' }
     });
   });
 
@@ -256,5 +289,6 @@ module.exports = {
   renderAdvisoryImage,
   renderLandslideAdvisoryImage,
   renderWaterbodyCardImage,
+  renderWaterbodyCardPdf,
   getBrowser
 };

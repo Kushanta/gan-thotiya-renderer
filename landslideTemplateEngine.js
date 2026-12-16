@@ -11,7 +11,7 @@ if (!dataMatch) {
 }
 const BASE_TEMPLATE_DATA = JSON.parse(dataMatch[1]);
 
-function buildLocalizedLandslideI18n(levelNum, isExpired) {
+function buildLocalizedLandslideI18n(levelNum, isExpired, sourceAvailable = true) {
   const i18n = JSON.parse(JSON.stringify(BASE_TEMPLATE_DATA.i18n));
 
   // English
@@ -20,18 +20,24 @@ function buildLocalizedLandslideI18n(levelNum, isExpired) {
   i18n.en.dutyMet = 'Issued by';
   i18n.en.source = 'Source: NBRO / DMC Sri Lanka — Bulletin';
   i18n.en.legendAff = 'Districts under Landslide Warning';
-  i18n.en.legendNo = 'Normal (No active warning)';
+  i18n.en.legendNo = !sourceAvailable ? 'Status unverified (Source unavailable)' : (isExpired ? 'Bulletin Expired (Verify with DMC 117)' : 'Normal (No active warning)');
   i18n.en.noteAll = 'All DS divisions in this district are under NBRO landslide advisory.';
   i18n.en.noteSome = '{n} DS division(s) under active NBRO landslide warning.';
-  i18n.en.noteNone = isExpired
-    ? 'No active warning right now (latest DMC bulletin has expired).'
-    : 'No active landslide warning for this district.';
+  i18n.en.noteNone = !sourceAvailable
+    ? 'Official NBRO/DMC source temporarily unavailable. Verify status with DMC (117).'
+    : (isExpired
+      ? 'Latest official DMC bulletin has expired — verify current conditions with DMC (117).'
+      : 'No active landslide warning for this district.');
   if (levelNum === 0) {
-    i18n.en.headline = 'NORMAL STATUS';
-    i18n.en.desc = isExpired
-      ? 'No active landslide warning right now. The latest NBRO/DMC report period has expired.'
-      : 'No active NBRO landslide early warnings are in effect across Sri Lanka.';
-    i18n.en.matrixResult = 'Low likelihood, normal conditions';
+    i18n.en.headline = !sourceAvailable
+      ? 'SOURCE UNAVAILABLE · VERIFY 117'
+      : (isExpired ? 'EXPIRED BULLETIN · VERIFY 117' : 'NORMAL STATUS');
+    i18n.en.desc = !sourceAvailable
+      ? 'Could not retrieve the latest NBRO/DMC official landslide bulletin right now. Follow official DMC (117) announcements.'
+      : (isExpired
+        ? 'The latest official NBRO/DMC report validity period has expired. Expiry does not guarantee slope safety during rain.'
+        : 'No active NBRO landslide early warnings are in effect across Sri Lanka.');
+    i18n.en.matrixResult = !sourceAvailable ? 'Unverified status — call 117 in emergency' : (isExpired ? 'Expired bulletin — check latest update' : 'Low likelihood, normal conditions');
     i18n.en.damage = [
       'No landslide threat currently reported under NBRO thresholds.',
       'Continue normal activities while staying alert during heavy rain.',
@@ -64,11 +70,15 @@ function buildLocalizedLandslideI18n(levelNum, isExpired) {
     ? 'දැනට සක්‍රීය අනතුරු ඇඟවීමක් නොමැත (අවසන් නිවේදනය කල් ඉකුත් වී ඇත).'
     : 'මෙම දිස්ත්‍රික්කය සඳහා දැනට නායයෑම් අනතුරු ඇඟවීමක් නොමැත.';
   if (levelNum === 0) {
-    i18n.si.headline = 'සාමාන්‍ය තත්ත්වය';
-    i18n.si.desc = isExpired
-      ? 'දැනට සක්‍රීය නායයෑම් අනතුරු ඇඟවීමක් නොමැත. අවසන් NBRO/DMC නිවේදනයේ වලංගු කාලය අවසන් වී ඇත.'
-      : 'දැනට ශ්‍රී ලංකාවේ කිසිදු දිස්ත්‍රික්කයකට NBRO නායයෑම් අනතුරු ඇඟවීමක් නොමැත.';
-    i18n.si.matrixResult = 'අවදානම අඩුයි · සාමාන්‍ය තත්ත්වය';
+    i18n.si.headline = !sourceAvailable
+      ? 'මූලාශ්‍රය නොමැත · 117 අමතන්න'
+      : (isExpired ? 'කල් ඉකුත් වූ නිවේදනය · 117 අමතන්න' : 'සාමාන්‍ය තත්ත්වය');
+    i18n.si.desc = !sourceAvailable
+      ? 'නිල NBRO/DMC නායයෑම් වාර්තාව මේ මොහොතේ ලබාගත නොහැක. හදිසි තත්ත්වයකදී 117 අමතන්න.'
+      : (isExpired
+        ? 'අවසන් NBRO/DMC නිවේදනයේ වලංගු කාලය අවසන් වී ඇත. නවතම නිවේදනය නිකුත් වන තෙක් විමසිලිමත් වන්න.'
+        : 'දැනට ශ්‍රී ලංකාවේ කිසිදු දිස්ත්‍රික්කයකට NBRO නායයෑම් අනතුරු ඇඟවීමක් නොමැත.');
+    i18n.si.matrixResult = !sourceAvailable ? 'තත්ත්වය තහවුරු නැත · 117 අමතන්න' : (isExpired ? 'වලංගු කාලය අවසන් — නව නිවේදන බලන්න' : 'අවදානම අඩුයි · සාමාන්‍ය තත්ත්වය');
     i18n.si.damage = [
       'දැනට NBRO නිල සීමා අනුව නායයෑම් අවදානමක් වාර්තා වී නොමැත.',
       'තද වැසි ඇති වුවහොත් කඳු බෑවුම් පිළිබඳ විමසිලිමත් වන්න.',
@@ -101,11 +111,15 @@ function buildLocalizedLandslideI18n(levelNum, isExpired) {
     ? 'தற்போது செயலில் எச்சரிக்கை இல்லை (கடைசி அறிக்கை காலாவதியானது).'
     : 'இந்த மாவட்டத்திற்கு தற்போது மண்சரிவு எச்சரிக்கை இல்லை.';
   if (levelNum === 0) {
-    i18n.ta.headline = 'இயல்பான நிலை';
-    i18n.ta.desc = isExpired
-      ? 'தற்போது செயலில் மண்சரிவு எச்சரிக்கை இல்லை. கடைசி NBRO/DMC அறிக்கையின் செல்லுபடியாகும் நேரம் முடிவடைந்துள்ளது.'
-      : 'தற்போது இலங்கையில் எங்கும் NBRO மண்சரிவு எச்சரிக்கை இல்லை.';
-    i18n.ta.matrixResult = 'குறைந்த சாத்தியம் · இயல்பான நிலை';
+    i18n.ta.headline = !sourceAvailable
+      ? 'தகவல் மூலம் இல்லை · 117'
+      : (isExpired ? 'காலாவதியான அறிக்கை · 117' : 'இயல்பான நிலை');
+    i18n.ta.desc = !sourceAvailable
+      ? 'தற்போது NBRO/DMC அறிக்கையைப் பெற முடியவில்லை. அவசர நிலைமையில் 117-ஐ அழைக்கவும்.'
+      : (isExpired
+        ? 'கடைசி NBRO/DMC அறிக்கையின் செல்லுபடியாகும் நேரம் முடிவடைந்துள்ளது. புதிய அறிக்கையைச் சரிபார்க்கவும்.'
+        : 'தற்போது இலங்கையில் எங்கும் NBRO மண்சரிவு எச்சரிக்கை இல்லை.');
+    i18n.ta.matrixResult = !sourceAvailable ? 'உறுதிப்படுத்த முடியவில்லை' : (isExpired ? 'காலாவதியானது · 117-ஐ அழைக்கவும்' : 'குறைந்த சாத்தியம் · இயல்பான நிலை');
     i18n.ta.damage = [
       'தற்போது NBRO வரம்புகளின் கீழ் மண்சரிவு அபாயம் இல்லை.',
       'கனமழை பெய்தால் சரிவுப் பகுதிகளில் கவனமாக இருக்கவும்.',
@@ -145,7 +159,7 @@ function generateCustomAdvisoryHTML(status, lang = 'si') {
     geo: BASE_TEMPLATE_DATA.geo,
     aff: status.activeAffectedMap || {},
     levels: BASE_TEMPLATE_DATA.levels,
-    i18n: buildLocalizedLandslideI18n(levelNum, status.isExpired),
+    i18n: buildLocalizedLandslideI18n(levelNum, status.isExpired, status.sourceAvailable !== false),
     b: {
       number: status.bulletinNo || 'NBRO/LEW',
       issued: { y: status.issued.y, m: status.issued.m, d: status.issued.d, time: status.issued.time },

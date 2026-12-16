@@ -160,7 +160,7 @@ async function runTests() {
     const sub = addSubscription({ phone: '94700000001', waterbodyId: 'RES_rajanganaya', lang: 'si' });
     assert.strictEqual(sub.waterbodyId, 'RES_rajanganaya');
     assert.ok(listSubscriptions('94700000001').length >= 1);
-    const k = '94700000001::TEST_ALERT_KEY';
+    const k = '94700000001::TEST_ALERT_KEY_' + Date.now();
     assert.strictEqual(hasSentAlertKey(k), false);
     markAlertKeySent(k);
     assert.strictEqual(hasSentAlertKey(k), true);

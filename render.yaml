@@ -1,8 +1,26 @@
+databases:
+  - name: gan-thotiya-db
+    plan: basic-256mb
+    region: singapore
+    databaseName: gan_thotiya
+    user: gan_thotiya_user
+
 services:
   - type: web
     name: gan-thotiya-renderer
     env: docker
-    plan: free
+    plan: starter
     region: singapore
     autoDeploy: true
     healthCheckPath: /health
+    disk:
+      name: gan-thotiya-data
+      mountPath: /app/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gan-thotiya-db
+          property: connectionString

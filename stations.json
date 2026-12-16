@@ -33,7 +33,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "CURATED_OVERRIDING_RIVERNET",
+    "coordNote": "Curated correction in build_stations_registry.py (22.7 km offset from raw RiverNet point); independent field GPS unverified"
   },
   "Kalu Ganga (Ratnapura)": {
     "id": "2bq292rf6uz",
@@ -69,7 +72,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "CURATED_OVERRIDING_RIVERNET",
+    "coordNote": "Curated correction in build_stations_registry.py (22.7 km offset from raw RiverNet point); independent field GPS unverified"
   },
   "76k6cqo0ipwk": {
     "id": "76k6cqo0ipwk",
@@ -100,7 +106,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "VERIFIED_RIVERNET_PROXIMITY",
+    "coordNote": "Matches RiverNet device snapshot within 0.01 km"
   },
   "Kuru Ganga (Kuruvita)": {
     "id": "76k6cqo0ipwk",
@@ -131,7 +140,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "VERIFIED_RIVERNET_PROXIMITY",
+    "coordNote": "Matches RiverNet device snapshot within 0.01 km"
   },
   "6nb2troqa5c0": {
     "id": "6nb2troqa5c0",
@@ -162,7 +174,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "CURATED_OVERRIDING_RIVERNET",
+    "coordNote": "Curated correction in build_stations_registry.py (10.22 km offset from raw RiverNet point); independent field GPS unverified"
   },
   "Galathura Oya (Ayagama)": {
     "id": "6nb2troqa5c0",
@@ -193,7 +208,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "CURATED_OVERRIDING_RIVERNET",
+    "coordNote": "Curated correction in build_stations_registry.py (10.22 km offset from raw RiverNet point); independent field GPS unverified"
   },
   "1kp1hhh7zbu": {
     "id": "1kp1hhh7zbu",
@@ -224,7 +242,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "CURATED_OVERRIDING_RIVERNET",
+    "coordNote": "Curated correction in build_stations_registry.py (29.76 km offset from raw RiverNet point); independent field GPS unverified"
   },
   "Denawaka Ganga (Pelmadulla)": {
     "id": "1kp1hhh7zbu",
@@ -255,7 +276,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "CURATED_OVERRIDING_RIVERNET",
+    "coordNote": "Curated correction in build_stations_registry.py (29.76 km offset from raw RiverNet point); independent field GPS unverified"
   },
   "5asknpp28bs": {
     "id": "5asknpp28bs",
@@ -286,7 +310,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "CURATED_OVERRIDING_RIVERNET",
+    "coordNote": "Curated correction in build_stations_registry.py (9.21 km offset from raw RiverNet point); independent field GPS unverified"
   },
   "Kukule Ganga (Kalawana)": {
     "id": "5asknpp28bs",
@@ -317,7 +344,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "CURATED_OVERRIDING_RIVERNET",
+    "coordNote": "Curated correction in build_stations_registry.py (9.21 km offset from raw RiverNet point); independent field GPS unverified"
   },
   "5f4al4atv8ws": {
     "id": "5f4al4atv8ws",
@@ -348,7 +378,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "VERIFIED_RIVERNET_PROXIMITY",
+    "coordNote": "Matches RiverNet device snapshot within 0.0 km"
   },
   "Wey Ganga (Kahawaththa)": {
     "id": "5f4al4atv8ws",
@@ -379,7 +412,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "VERIFIED_RIVERNET_PROXIMITY",
+    "coordNote": "Matches RiverNet device snapshot within 0.0 km"
   },
   "2q6uiwmovjcw": {
     "id": "2q6uiwmovjcw",
@@ -410,7 +446,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "VERIFIED_RIVERNET_PROXIMITY",
+    "coordNote": "Matches RiverNet device snapshot within 0.0 km"
   },
   "Niriella Ganga (Elapatha)": {
     "id": "2q6uiwmovjcw",
@@ -441,7 +480,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "VERIFIED_RIVERNET_PROXIMITY",
+    "coordNote": "Matches RiverNet device snapshot within 0.0 km"
   },
   "m1wy7g3guyo": {
     "id": "m1wy7g3guyo",
@@ -476,7 +518,10 @@
       "basin_en": "Kelani Ganga Basin",
       "basin_si": "කැලණි ගං ද්‍රෝණිය",
       "basin_ta": "களனி கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Kelani Ganga Level at Mapitigama": {
     "id": "m1wy7g3guyo",
@@ -511,7 +556,10 @@
       "basin_en": "Kelani Ganga Basin",
       "basin_si": "කැලණි ගං ද්‍රෝණිය",
       "basin_ta": "களனி கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "693ymeaky0ow": {
     "id": "693ymeaky0ow",
@@ -546,7 +594,10 @@
       "basin_en": "Kelani Ganga Basin",
       "basin_si": "කැලණි ගං ද්‍රෝණිය",
       "basin_ta": "களனி கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Kelani Ganga Level at Pugoda": {
     "id": "693ymeaky0ow",
@@ -581,7 +632,10 @@
       "basin_en": "Kelani Ganga Basin",
       "basin_si": "කැලණි ගං ද්‍රෝණිය",
       "basin_ta": "களனி கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "2ul37w3w6zy8": {
     "id": "2ul37w3w6zy8",
@@ -612,7 +666,10 @@
       "basin_en": "Gampaha / Attanagalu Basin",
       "basin_si": "ගම්පහ කලාපය",
       "basin_ta": "கம்பஹா பிராந்தியம்"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Miriswatta Uruwal Oya": {
     "id": "2ul37w3w6zy8",
@@ -643,7 +700,10 @@
       "basin_en": "Gampaha / Attanagalu Basin",
       "basin_si": "ගම්පහ කලාපය",
       "basin_ta": "கம்பஹா பிராந்தியம்"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "17mccyydrhus": {
     "id": "17mccyydrhus",
@@ -674,7 +734,10 @@
       "basin_en": "Gampaha / Attanagalu Basin",
       "basin_si": "ගම්පහ කලාපය",
       "basin_ta": "கம்பஹா பிராந்தியம்"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Wattala Kalu Ela": {
     "id": "17mccyydrhus",
@@ -705,7 +768,10 @@
       "basin_en": "Gampaha / Attanagalu Basin",
       "basin_si": "ගම්පහ කලාපය",
       "basin_ta": "கம்பஹா பிராந்தியம்"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "27nlhe05n2m8": {
     "id": "27nlhe05n2m8",
@@ -736,7 +802,10 @@
       "basin_en": "Andella Oya Basin",
       "basin_si": "අන්දෙල්ල ඔය ද්‍රෝණිය",
       "basin_ta": "அந்தெல்ல ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Tank",
+    "coordVerification": "VERIFIED_IRRIGATION_GIS",
+    "coordNote": "Matches Irrigation Scheme_Data_2 RES_navakiri (2.62 km)"
   },
   "Navakiri Tank": {
     "id": "27nlhe05n2m8",
@@ -767,7 +836,10 @@
       "basin_en": "Andella Oya Basin",
       "basin_si": "අන්දෙල්ල ඔය ද්‍රෝණිය",
       "basin_ta": "அந்தெல்ல ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Tank",
+    "coordVerification": "VERIFIED_IRRIGATION_GIS",
+    "coordNote": "Matches Irrigation Scheme_Data_2 RES_navakiri (2.62 km)"
   },
   "q9noz41qfio": {
     "id": "q9noz41qfio",
@@ -798,7 +870,10 @@
       "basin_en": "Andella Oya Basin",
       "basin_si": "අන්දෙල්ල ඔය ද්‍රෝණිය",
       "basin_ta": "அந்தெல்ல ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Maalayarkattu Bridge": {
     "id": "q9noz41qfio",
@@ -829,7 +904,10 @@
       "basin_en": "Andella Oya Basin",
       "basin_si": "අන්දෙල්ල ඔය ද්‍රෝණිය",
       "basin_ta": "அந்தெல்ல ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "64crg0rih544": {
     "id": "64crg0rih544",
@@ -860,7 +938,10 @@
       "basin_en": "Andella Oya Basin",
       "basin_si": "අන්දෙල්ල ඔය ද්‍රෝණිය",
       "basin_ta": "அந்தெல்ல ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Rajagalathenna Bridge": {
     "id": "64crg0rih544",
@@ -891,7 +972,10 @@
       "basin_en": "Andella Oya Basin",
       "basin_si": "අන්දෙල්ල ඔය ද්‍රෝණිය",
       "basin_ta": "அந்தெல்ல ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "70lg29s65f0o": {
     "id": "70lg29s65f0o",
@@ -922,7 +1006,10 @@
       "basin_en": "Andella Oya Basin",
       "basin_si": "අන්දෙල්ල ඔය ද්‍රෝණිය",
       "basin_ta": "அந்தெல்ல ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Lagoon",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Kallaru Lagoon": {
     "id": "70lg29s65f0o",
@@ -953,7 +1040,10 @@
       "basin_en": "Andella Oya Basin",
       "basin_si": "අන්දෙල්ල ඔය ද්‍රෝණිය",
       "basin_ta": "அந்தெல்ல ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Lagoon",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "62ltbd3wueos": {
     "id": "62ltbd3wueos",
@@ -984,7 +1074,10 @@
       "basin_en": "Maduru Oya Basin",
       "basin_si": "මාදුරු ඔය ද්‍රෝණිය",
       "basin_ta": "மதுரு ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Anicut",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Punani Anicut": {
     "id": "62ltbd3wueos",
@@ -1015,7 +1108,10 @@
       "basin_en": "Maduru Oya Basin",
       "basin_si": "මාදුරු ඔය ද්‍රෝණිය",
       "basin_ta": "மதுரு ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Anicut",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "5fiuhs4nj74s": {
     "id": "5fiuhs4nj74s",
@@ -1046,7 +1142,10 @@
       "basin_en": "Maduru Oya Basin",
       "basin_si": "මාදුරු ඔය ද්‍රෝණිය",
       "basin_ta": "மதுரு ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Vadamunai Bridge": {
     "id": "5fiuhs4nj74s",
@@ -1077,7 +1176,10 @@
       "basin_en": "Maduru Oya Basin",
       "basin_si": "මාදුරු ඔය ද්‍රෝණිය",
       "basin_ta": "மதுரு ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "3s4d6vws8mww": {
     "id": "3s4d6vws8mww",
@@ -1108,7 +1210,10 @@
       "basin_en": "Maduru Oya Basin",
       "basin_si": "මාදුරු ඔය ද්‍රෝණිය",
       "basin_ta": "மதுரு ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Pulipanchakal Bridge": {
     "id": "3s4d6vws8mww",
@@ -1139,7 +1244,10 @@
       "basin_en": "Maduru Oya Basin",
       "basin_si": "මාදුරු ඔය ද්‍රෝණිය",
       "basin_ta": "மதுரு ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "5xk3xuphh6c": {
     "id": "5xk3xuphh6c",
@@ -1170,7 +1278,10 @@
       "basin_en": "Magalawattuwan Oya Basin",
       "basin_si": "මඩකලපුව ද්‍රෝණිය",
       "basin_ta": "மட்டக்களப்பு படுகை"
-    }
+    },
+    "infrastructureType": "Tank",
+    "coordVerification": "VERIFIED_IRRIGATION_GIS",
+    "coordNote": "Matches Irrigation Scheme_Data_2 RES_unnichchai (1.87 km)"
   },
   "Unnichchai Tank": {
     "id": "5xk3xuphh6c",
@@ -1201,7 +1312,10 @@
       "basin_en": "Magalawattuwan Oya Basin",
       "basin_si": "මඩකලපුව ද්‍රෝණිය",
       "basin_ta": "மட்டக்களப்பு படுகை"
-    }
+    },
+    "infrastructureType": "Tank",
+    "coordVerification": "VERIFIED_IRRIGATION_GIS",
+    "coordNote": "Matches Irrigation Scheme_Data_2 RES_unnichchai (1.87 km)"
   },
   "73higlche8co": {
     "id": "73higlche8co",
@@ -1232,7 +1346,10 @@
       "basin_en": "Magalawattuwan Oya Basin",
       "basin_si": "මඩකලපුව ද්‍රෝණිය",
       "basin_ta": "மட்டக்களப்பு படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Mullamunai Bridge": {
     "id": "73higlche8co",
@@ -1263,7 +1380,10 @@
       "basin_en": "Magalawattuwan Oya Basin",
       "basin_si": "මඩකලපුව ද්‍රෝණිය",
       "basin_ta": "மட்டக்களப்பு படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "5efvurfjjz8k": {
     "id": "5efvurfjjz8k",
@@ -1294,7 +1414,10 @@
       "basin_en": "Magalawattuwan Oya Basin",
       "basin_si": "මඩකලපුව ද්‍රෝණිය",
       "basin_ta": "மட்டக்களப்பு படுகை"
-    }
+    },
+    "infrastructureType": "Lagoon",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "Kallady Lagoon": {
     "id": "5efvurfjjz8k",
@@ -1325,7 +1448,10 @@
       "basin_en": "Magalawattuwan Oya Basin",
       "basin_si": "මඩකලපුව ද්‍රෝණිය",
       "basin_ta": "மட்டக்களப்பு படுகை"
-    }
+    },
+    "infrastructureType": "Lagoon",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "7lbmw7cxt8so": {
     "id": "7lbmw7cxt8so",
@@ -1356,7 +1482,10 @@
       "basin_en": "Mundeni Aru Basin",
       "basin_si": "මුන්දෙනි ආරු ද්‍රෝණිය",
       "basin_ta": "முந்தெனி ஆறு படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "Lavanai Aru Bridge": {
     "id": "7lbmw7cxt8so",
@@ -1387,7 +1516,10 @@
       "basin_en": "Mundeni Aru Basin",
       "basin_si": "මුන්දෙනි ආරු ද්‍රෝණිය",
       "basin_ta": "முந்தெனி ஆறு படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "39j7dqwvfwqo": {
     "id": "39j7dqwvfwqo",
@@ -1418,7 +1550,10 @@
       "basin_en": "Mundeni Aru Basin",
       "basin_si": "මුන්දෙනි ආරු ද්‍රෝණිය",
       "basin_ta": "முந்தெனி ஆறு படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "Galodaya Bridge": {
     "id": "39j7dqwvfwqo",
@@ -1449,7 +1584,10 @@
       "basin_en": "Mundeni Aru Basin",
       "basin_si": "මුන්දෙනි ආරු ද්‍රෝණිය",
       "basin_ta": "முந்தெனி ஆறு படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "rs73sla93og": {
     "id": "rs73sla93og",
@@ -1480,7 +1618,10 @@
       "basin_en": "Mundeni Aru Basin",
       "basin_si": "මුන්දෙනි ආරු ද්‍රෝණිය",
       "basin_ta": "முந்தெனி ஆறு படுகை"
-    }
+    },
+    "infrastructureType": "Tank",
+    "coordVerification": "VERIFIED_IRRIGATION_GIS",
+    "coordNote": "Matches Irrigation Scheme_Data_2 RES_rugam (1.73 km)"
   },
   "Rugam Tank": {
     "id": "rs73sla93og",
@@ -1511,7 +1652,10 @@
       "basin_en": "Mundeni Aru Basin",
       "basin_si": "මුන්දෙනි ආරු ද්‍රෝණිය",
       "basin_ta": "முந்தெனி ஆறு படுகை"
-    }
+    },
+    "infrastructureType": "Tank",
+    "coordVerification": "VERIFIED_IRRIGATION_GIS",
+    "coordNote": "Matches Irrigation Scheme_Data_2 RES_rugam (1.73 km)"
   },
   "2o642o3nyhk": {
     "id": "2o642o3nyhk",
@@ -1542,7 +1686,10 @@
       "basin_en": "Mundeni Aru Basin",
       "basin_si": "මුන්දෙනි ආරු ද්‍රෝණිය",
       "basin_ta": "முந்தெனி ஆறு படுகை"
-    }
+    },
+    "infrastructureType": "Anicut",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Mawadiodai Anicut": {
     "id": "2o642o3nyhk",
@@ -1573,7 +1720,10 @@
       "basin_en": "Mundeni Aru Basin",
       "basin_si": "මුන්දෙනි ආරු ද්‍රෝණිය",
       "basin_ta": "முந்தெனி ஆறு படுகை"
-    }
+    },
+    "infrastructureType": "Anicut",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "3pwu4tc3qk2s": {
     "id": "3pwu4tc3qk2s",
@@ -1604,7 +1754,10 @@
       "basin_en": "Nilwala Ganga Basin",
       "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
       "basin_ta": "நில்வலா கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Bangama Bridge": {
     "id": "3pwu4tc3qk2s",
@@ -1635,7 +1788,10 @@
       "basin_en": "Nilwala Ganga Basin",
       "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
       "basin_ta": "நில்வலா கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "1j5z9k1s0f0g": {
     "id": "1j5z9k1s0f0g",
@@ -1666,7 +1822,10 @@
       "basin_en": "Nilwala Ganga Basin",
       "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
       "basin_ta": "நில்வலா கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Polothugama Bridge": {
     "id": "1j5z9k1s0f0g",
@@ -1697,7 +1856,10 @@
       "basin_en": "Nilwala Ganga Basin",
       "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
       "basin_ta": "நில்வலா கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "4tfs2kfjrpc0": {
     "id": "4tfs2kfjrpc0",
@@ -1728,7 +1890,10 @@
       "basin_en": "Nilwala Ganga Basin",
       "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
       "basin_ta": "நில்வலா கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Hulandawa Bridge": {
     "id": "4tfs2kfjrpc0",
@@ -1759,7 +1924,10 @@
       "basin_en": "Nilwala Ganga Basin",
       "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
       "basin_ta": "நில்வலா கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "i37lz6443qg": {
     "id": "i37lz6443qg",
@@ -1790,7 +1958,10 @@
       "basin_en": "Nilwala Ganga Basin",
       "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
       "basin_ta": "நில்வலா கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "Tank",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Kirama Tank Warapitiya": {
     "id": "i37lz6443qg",
@@ -1821,7 +1992,10 @@
       "basin_en": "Nilwala Ganga Basin",
       "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
       "basin_ta": "நில்வலா கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "Tank",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "6rxlmp8lutwc": {
     "id": "6rxlmp8lutwc",
@@ -1852,7 +2026,10 @@
       "basin_en": "Nilwala Ganga Basin",
       "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
       "basin_ta": "நில்வலா கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "Reservoir",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Kekiriobada Reservoir": {
     "id": "6rxlmp8lutwc",
@@ -1883,7 +2060,10 @@
       "basin_en": "Nilwala Ganga Basin",
       "basin_si": "නිල්වලා ගං ද්‍රෝණිය",
       "basin_ta": "நில்வலா கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "Reservoir",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "2tb2fa5jupmo": {
     "id": "2tb2fa5jupmo",
@@ -1914,7 +2094,10 @@
       "basin_en": "Gal Oya Basin",
       "basin_si": "ගල්ඔය ද්‍රෝණිය",
       "basin_ta": "கல்ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Wawinna Bridge": {
     "id": "2tb2fa5jupmo",
@@ -1945,7 +2128,10 @@
       "basin_en": "Gal Oya Basin",
       "basin_si": "ගල්ඔය ද්‍රෝණිය",
       "basin_ta": "கல்ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "5cfzv6bus5s8": {
     "id": "5cfzv6bus5s8",
@@ -1976,7 +2162,10 @@
       "basin_en": "Gal Oya Basin",
       "basin_si": "ගල්ඔය ද්‍රෝණිය",
       "basin_ta": "கல்ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Gal Oya Bridge": {
     "id": "5cfzv6bus5s8",
@@ -2007,7 +2196,10 @@
       "basin_en": "Gal Oya Basin",
       "basin_si": "ගල්ඔය ද්‍රෝණිය",
       "basin_ta": "கல்ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "4lr2qrunqdk4": {
     "id": "4lr2qrunqdk4",
@@ -2038,7 +2230,10 @@
       "basin_en": "Gal Oya Basin",
       "basin_si": "ගල්ඔය ද්‍රෝණිය",
       "basin_ta": "கல்ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Waripathanchena Bridge": {
     "id": "4lr2qrunqdk4",
@@ -2069,7 +2264,10 @@
       "basin_en": "Gal Oya Basin",
       "basin_si": "ගල්ඔය ද්‍රෝණිය",
       "basin_ta": "கல்ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "1ftm7vz3oyxw": {
     "id": "1ftm7vz3oyxw",
@@ -2105,7 +2303,10 @@
       "basin_en": "Yan Oya Basin",
       "basin_si": "යාන් ඔය ද්‍රෝණිය",
       "basin_ta": "யான் ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "Sellige Oya": {
     "id": "1ftm7vz3oyxw",
@@ -2141,7 +2342,10 @@
       "basin_en": "Yan Oya Basin",
       "basin_si": "යාන් ඔය ද්‍රෝණිය",
       "basin_ta": "யான் ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "5sdawm2eys8w": {
     "id": "5sdawm2eys8w",
@@ -2172,7 +2376,10 @@
       "basin_en": "Yan Oya Basin",
       "basin_si": "යාන් ඔය ද්‍රෝණිය",
       "basin_ta": "யான் ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Canal / Spill",
+    "coordVerification": "UNVERIFIED_COORDINATE_DISCREPANCY",
+    "coordNote": "Station placed in Yan Oya basin (8.3150, 80.7900), 82.52 km from Irrigation RES_inginimitiya; requires field confirmation"
   },
   "Inginimitiya Spill": {
     "id": "5sdawm2eys8w",
@@ -2203,7 +2410,10 @@
       "basin_en": "Yan Oya Basin",
       "basin_si": "යාන් ඔය ද්‍රෝණිය",
       "basin_ta": "யான் ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Canal / Spill",
+    "coordVerification": "UNVERIFIED_COORDINATE_DISCREPANCY",
+    "coordNote": "Station placed in Yan Oya basin (8.3150, 80.7900), 82.52 km from Irrigation RES_inginimitiya; requires field confirmation"
   },
   "yb7lsez1640": {
     "id": "yb7lsez1640",
@@ -2238,7 +2448,10 @@
       "basin_en": "Yan Oya Basin",
       "basin_si": "යාන් ඔය ද්‍රෝණිය",
       "basin_ta": "யான் ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Anicut",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "Ellepothana Anicut": {
     "id": "yb7lsez1640",
@@ -2273,7 +2486,10 @@
       "basin_en": "Yan Oya Basin",
       "basin_si": "යාන් ඔය ද්‍රෝණිය",
       "basin_ta": "யான் ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Anicut",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "44xbq20gmb6s": {
     "id": "44xbq20gmb6s",
@@ -2304,7 +2520,10 @@
       "basin_en": "Yan Oya Basin",
       "basin_si": "යාන් ඔය ද්‍රෝණිය",
       "basin_ta": "யான் ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Canal / Spill",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Habarana Wewa - Spill Canal": {
     "id": "44xbq20gmb6s",
@@ -2335,7 +2554,10 @@
       "basin_en": "Yan Oya Basin",
       "basin_si": "යාන් ඔය ද්‍රෝණිය",
       "basin_ta": "யான் ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Canal / Spill",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "4708j8ynvpk4": {
     "id": "4708j8ynvpk4",
@@ -2366,7 +2588,10 @@
       "basin_en": "Yan Oya Basin",
       "basin_si": "යාන් ඔය ද්‍රෝණිය",
       "basin_ta": "யான் ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Canal / Spill",
+    "coordVerification": "VERIFIED_IRRIGATION_GIS",
+    "coordNote": "Matches Irrigation Scheme_Data_2 RES_hurulu_wewa (0.53 km)"
   },
   "Hurulu Wewa Spill Canal - Girigori's Bridge": {
     "id": "4708j8ynvpk4",
@@ -2397,7 +2622,10 @@
       "basin_en": "Yan Oya Basin",
       "basin_si": "යාන් ඔය ද්‍රෝණිය",
       "basin_ta": "யான் ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Canal / Spill",
+    "coordVerification": "VERIFIED_IRRIGATION_GIS",
+    "coordNote": "Matches Irrigation Scheme_Data_2 RES_hurulu_wewa (0.53 km)"
   },
   "g439qrwbsog": {
     "id": "g439qrwbsog",
@@ -2428,7 +2656,10 @@
       "basin_en": "Yan Oya Basin",
       "basin_si": "යාන් ඔය ද්‍රෝණිය",
       "basin_ta": "யான் ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Tank",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Ilukwewa Anicut": {
     "id": "g439qrwbsog",
@@ -2459,7 +2690,10 @@
       "basin_en": "Yan Oya Basin",
       "basin_si": "යාන් ඔය ද්‍රෝණිය",
       "basin_ta": "யான் ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Tank",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "tdys76ez7n4": {
     "id": "tdys76ez7n4",
@@ -2490,7 +2724,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Tank",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Giant's Tank Inlet Channel": {
     "id": "tdys76ez7n4",
@@ -2521,7 +2758,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Tank",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "28e918n0eqf4": {
     "id": "28e918n0eqf4",
@@ -2552,7 +2792,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "Galgumuwa": {
     "id": "28e918n0eqf4",
@@ -2583,7 +2826,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "66ismfi8w084": {
     "id": "66ismfi8w084",
@@ -2614,7 +2860,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "Medawala - Siyabaladamana Bridge": {
     "id": "66ismfi8w084",
@@ -2645,7 +2894,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "543z5hkkfb40": {
     "id": "543z5hkkfb40",
@@ -2676,7 +2928,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "German Bridge": {
     "id": "543z5hkkfb40",
@@ -2707,7 +2962,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "4ffolqpqp7uo": {
     "id": "4ffolqpqp7uo",
@@ -2738,7 +2996,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Canal / Spill",
+    "coordVerification": "VERIFIED_IRRIGATION_GIS",
+    "coordNote": "Matches Irrigation Scheme_Data_2 RES_akathimurippu (2.85 km)"
   },
   "Akathimurippu Inlet Canal": {
     "id": "4ffolqpqp7uo",
@@ -2769,7 +3030,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Canal / Spill",
+    "coordVerification": "VERIFIED_IRRIGATION_GIS",
+    "coordNote": "Matches Irrigation Scheme_Data_2 RES_akathimurippu (2.85 km)"
   },
   "6d4vd2rhml0c": {
     "id": "6d4vd2rhml0c",
@@ -2800,7 +3064,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "Sinhakanuwa Bridge": {
     "id": "6d4vd2rhml0c",
@@ -2831,7 +3098,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "5bxvn1zzqm0w": {
     "id": "5bxvn1zzqm0w",
@@ -2862,7 +3132,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Canal / Spill",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Eruwewa Spill Cannel": {
     "id": "5bxvn1zzqm0w",
@@ -2893,7 +3166,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Canal / Spill",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "2hvcljqmwl2c": {
     "id": "2hvcljqmwl2c",
@@ -2924,7 +3200,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Weli Oya Junction, Rambewa": {
     "id": "2hvcljqmwl2c",
@@ -2955,7 +3234,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "3cy11nem68ys": {
     "id": "3cy11nem68ys",
@@ -2986,7 +3268,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Boo Oya Bridge, Poonawa, Vavuniya": {
     "id": "3cy11nem68ys",
@@ -3017,7 +3302,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "fx3y8o667co": {
     "id": "fx3y8o667co",
@@ -3048,7 +3336,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Malwathu Oya Bridge - Veappankulam": {
     "id": "fx3y8o667co",
@@ -3079,7 +3370,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "1gklguljyqck": {
     "id": "1gklguljyqck",
@@ -3110,7 +3404,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Kallaru Bridge - Marichukatti": {
     "id": "1gklguljyqck",
@@ -3141,7 +3438,10 @@
       "basin_en": "Malwathu Oya Basin",
       "basin_si": "මල්වතු ඔය ද්‍රෝණිය",
       "basin_ta": "மல்வத்து ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "65w743281ukg": {
     "id": "65w743281ukg",
@@ -3172,7 +3472,10 @@
       "basin_en": "Mi Oya Basin",
       "basin_si": "මී ඔය ද්‍රෝණිය",
       "basin_ta": "மீ ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Canal / Spill",
+    "coordVerification": "VERIFIED_IRRIGATION_GIS",
+    "coordNote": "Matches Irrigation Scheme_Data_2 RES_inginimitiya (1.85 km)"
   },
   "Inginimitiya Deduru RB Canal": {
     "id": "65w743281ukg",
@@ -3203,7 +3506,10 @@
       "basin_en": "Mi Oya Basin",
       "basin_si": "මී ඔය ද්‍රෝණිය",
       "basin_ta": "மீ ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Canal / Spill",
+    "coordVerification": "VERIFIED_IRRIGATION_GIS",
+    "coordNote": "Matches Irrigation Scheme_Data_2 RES_inginimitiya (1.85 km)"
   },
   "5jkxrru3evc4": {
     "id": "5jkxrru3evc4",
@@ -3234,7 +3540,10 @@
       "basin_en": "Mi Oya Basin",
       "basin_si": "මී ඔය ද්‍රෝණිය",
       "basin_ta": "மீ ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "VERIFIED_IRRIGATION_GIS",
+    "coordNote": "Matches Irrigation Scheme_Data_2 RES_pahariya (2.98 km)"
   },
   "Pahariya": {
     "id": "5jkxrru3evc4",
@@ -3265,7 +3574,10 @@
       "basin_en": "Mi Oya Basin",
       "basin_si": "මී ඔය ද්‍රෝණිය",
       "basin_ta": "மீ ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "VERIFIED_IRRIGATION_GIS",
+    "coordNote": "Matches Irrigation Scheme_Data_2 RES_pahariya (2.98 km)"
   },
   "5wpq0tpv14ow": {
     "id": "5wpq0tpv14ow",
@@ -3296,7 +3608,10 @@
       "basin_en": "Mi Oya Basin",
       "basin_si": "මී ඔය ද්‍රෝණිය",
       "basin_ta": "மீ ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "Wanathawilluwa Mannar Bridge": {
     "id": "5wpq0tpv14ow",
@@ -3327,7 +3642,10 @@
       "basin_en": "Mi Oya Basin",
       "basin_si": "මී ඔය ද්‍රෝණිය",
       "basin_ta": "மீ ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "5qp65kzxgpc8": {
     "id": "5qp65kzxgpc8",
@@ -3358,7 +3676,10 @@
       "basin_en": "Mi Oya Basin",
       "basin_si": "මී ඔය ද්‍රෝණිය",
       "basin_ta": "மீ ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Lagoon",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Puttalam Lagoon": {
     "id": "5qp65kzxgpc8",
@@ -3389,7 +3710,10 @@
       "basin_en": "Mi Oya Basin",
       "basin_si": "මී ඔය ද්‍රෝණිය",
       "basin_ta": "மீ ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Lagoon",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "4p2fzl62po6c": {
     "id": "4p2fzl62po6c",
@@ -3420,7 +3744,10 @@
       "basin_en": "Mi Oya Basin",
       "basin_si": "මී ඔය ද්‍රෝණිය",
       "basin_ta": "மீ ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Puttalam - Anuradhapura Road Mie-Oya Bridge": {
     "id": "4p2fzl62po6c",
@@ -3451,7 +3778,10 @@
       "basin_en": "Mi Oya Basin",
       "basin_si": "මී ඔය ද්‍රෝණිය",
       "basin_ta": "மீ ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "5z10uc2ex58o": {
     "id": "5z10uc2ex58o",
@@ -3482,7 +3812,10 @@
       "basin_en": "Badulu Oya Basin",
       "basin_si": "බදුලු ඔය ද්‍රෝණිය",
       "basin_ta": "பதுளை ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Hali-Ela Bridge": {
     "id": "5z10uc2ex58o",
@@ -3513,7 +3846,10 @@
       "basin_en": "Badulu Oya Basin",
       "basin_si": "බදුලු ඔය ද්‍රෝණිය",
       "basin_ta": "பதுளை ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "c564rtzyyko": {
     "id": "c564rtzyyko",
@@ -3544,7 +3880,10 @@
       "basin_en": "Mahakarachchi Basin",
       "basin_si": "මහකරච්චි ද්‍රෝණිය",
       "basin_ta": "மகாகரச்சி படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "VERIFIED_IRRIGATION_GIS",
+    "coordNote": "Matches Irrigation Scheme_Data_2 RES_kaddumurivu (0.45 km)"
   },
   "Kaddumurivu": {
     "id": "c564rtzyyko",
@@ -3575,7 +3914,10 @@
       "basin_en": "Mahakarachchi Basin",
       "basin_si": "මහකරච්චි ද්‍රෝණිය",
       "basin_ta": "மகாகரச்சி படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "VERIFIED_IRRIGATION_GIS",
+    "coordNote": "Matches Irrigation Scheme_Data_2 RES_kaddumurivu (0.45 km)"
   },
   "3v3j8whpigsg": {
     "id": "3v3j8whpigsg",
@@ -3606,7 +3948,10 @@
       "basin_en": "Deduru Oya Basin",
       "basin_si": "දැදුරු ඔය ද්‍රෝණිය",
       "basin_ta": "தெதுரு ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Ridibendiella Bridge": {
     "id": "3v3j8whpigsg",
@@ -3637,7 +3982,10 @@
       "basin_en": "Deduru Oya Basin",
       "basin_si": "දැදුරු ඔය ද්‍රෝණිය",
       "basin_ta": "தெதுரு ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "6p9gxoy9vww8": {
     "id": "6p9gxoy9vww8",
@@ -3668,7 +4016,10 @@
       "basin_en": "Deduru Oya Basin",
       "basin_si": "දැදුරු ඔය ද්‍රෝණිය",
       "basin_ta": "தெதுரு ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Anicut",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "Sengaloya Anicut Bridge": {
     "id": "6p9gxoy9vww8",
@@ -3699,7 +4050,10 @@
       "basin_en": "Deduru Oya Basin",
       "basin_si": "දැදුරු ඔය ද්‍රෝණිය",
       "basin_ta": "தெதுரு ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Anicut",
+    "coordVerification": "UNVERIFIED_APPROXIMATE",
+    "coordNote": "Rounded curated coordinates (.xx00); unverified against authoritative GIS/survey"
   },
   "3qptc8vf0fgg": {
     "id": "3qptc8vf0fgg",
@@ -3730,7 +4084,10 @@
       "basin_en": "Deduru Oya Basin",
       "basin_si": "දැදුරු ඔය ද්‍රෝණිය",
       "basin_ta": "தெதுரு ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Deduru Oya Bridge": {
     "id": "3qptc8vf0fgg",
@@ -3761,7 +4118,10 @@
       "basin_en": "Deduru Oya Basin",
       "basin_si": "දැදුරු ඔය ද්‍රෝණිය",
       "basin_ta": "தெதுரு ஓயா படுகை"
-    }
+    },
+    "infrastructureType": "Bridge / Gauge",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "1914pvgcfeqs": {
     "id": "1914pvgcfeqs",
@@ -3796,7 +4156,10 @@
       "basin_en": "Mahaweli Ganga Basin",
       "basin_si": "මහවැලි ගං ද්‍රෝණිය",
       "basin_ta": "மகாவலி கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Mahaweli River Peradeniya": {
     "id": "1914pvgcfeqs",
@@ -3831,7 +4194,10 @@
       "basin_en": "Mahaweli Ganga Basin",
       "basin_si": "මහවැලි ගං ද්‍රෝණිය",
       "basin_ta": "மகாவலி கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "UNVERIFIED_CURATED",
+    "coordNote": "Curated in build_stations_registry.py; unverified against authoritative GIS/survey"
   },
   "Galatura Oya (Ayagama)": {
     "id": "6nb2troqa5c0",
@@ -3862,7 +4228,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "CURATED_OVERRIDING_RIVERNET",
+    "coordNote": "Curated correction in build_stations_registry.py (10.22 km offset from raw RiverNet point); independent field GPS unverified"
   },
   "Kuru Ganga (Kuruwita)": {
     "id": "76k6cqo0ipwk",
@@ -3893,7 +4262,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "VERIFIED_RIVERNET_PROXIMITY",
+    "coordNote": "Matches RiverNet device snapshot within 0.01 km"
   },
   "Wee Ganga (Kahawatta)": {
     "id": "5f4al4atv8ws",
@@ -3924,7 +4296,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "VERIFIED_RIVERNET_PROXIMITY",
+    "coordNote": "Matches RiverNet device snapshot within 0.0 km"
   },
   "Denawaka Ganga (Palmadulla)": {
     "id": "1kp1hhh7zbu",
@@ -3955,7 +4330,10 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "CURATED_OVERRIDING_RIVERNET",
+    "coordNote": "Curated correction in build_stations_registry.py (29.76 km offset from raw RiverNet point); independent field GPS unverified"
   },
   "Kiriella Ganga (Elapatha)": {
     "id": "2q6uiwmovjcw",
@@ -3986,6 +4364,9 @@
       "basin_en": "Kalu Ganga Basin",
       "basin_si": "කළු ගං ද්‍රෝණිය",
       "basin_ta": "களு கங்கை படுகை"
-    }
+    },
+    "infrastructureType": "River Gauge / Station",
+    "coordVerification": "VERIFIED_RIVERNET_PROXIMITY",
+    "coordNote": "Matches RiverNet device snapshot within 0.0 km"
   }
 }

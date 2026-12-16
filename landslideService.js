@@ -491,8 +491,13 @@ async function getLatestLandslideReport(forceRefresh = false) {
 
   const pdfFilename = pdfUrl ? pdfUrl.split('/').pop() : `NBRO_DMC_Landslide_${dates.issued.y}-${dates.issued.m}-${dates.issued.d}.pdf`;
 
+  const sourceAvailable = Boolean(pdfUrl || pdfBuffer);
+  const overallStatus = !sourceAvailable
+    ? 'SOURCE_UNAVAILABLE'
+    : (isExpired ? 'EXPIRED' : (maxReportLevel > 0 ? 'ACTIVE' : 'NORMAL'));
+
   const result = {
-    sourceAvailable: Boolean(pdfUrl || pdfBuffer),
+    sourceAvailable,
     reportTitle,
     pdfUrl,
     pdfFilename,
@@ -502,8 +507,9 @@ async function getLatestLandslideReport(forceRefresh = false) {
     validUntil: dates.validUntil,
     bulletinNo: dates.bulletinNo,
     isExpired,
+    overallStatus,
     overallLevelNum: isExpired ? 0 : maxReportLevel,
-    overallLevelKey: isExpired ? 'safe' : (maxReportLevel > 0 ? `l${maxReportLevel}` : 'safe'),
+    overallLevelKey: (!sourceAvailable || isExpired) ? 'safe' : (maxReportLevel > 0 ? `l${maxReportLevel}` : 'safe'),
     byDistrict: parsedByDistrict,
     activeAffectedMap: affectedMap,
     lastReportAffectedMap,
@@ -524,22 +530,40 @@ async function getDistrictLandslideStatus(districtInput, forceRefresh = false) {
   const report = await getLatestLandslideReport(forceRefresh);
 
   const distEntry = report.byDistrict[district] || null;
-  const hasActiveDistrictWarning = !report.isExpired && Boolean(distEntry && distEntry.levelNum > 0);
+  const hasActiveDistrictWarning = report.sourceAvailable && !report.isExpired && Boolean(distEntry && distEntry.levelNum > 0);
   const levelNum = hasActiveDistrictWarning ? distEntry.levelNum : 0;
   const levelKey = levelNum > 0 ? `l${levelNum}` : 'safe';
+  const statusState = !report.sourceAvailable
+    ? 'SOURCE_UNAVAILABLE'
+    : (report.isExpired ? 'EXPIRED' : (levelNum > 0 ? 'ACTIVE' : 'NORMAL'));
+
+  const statusLabel = !report.sourceAvailable
+    ? {
+        en: 'Source Unavailable — Verify directly with NBRO / DMC (117)',
+        si: 'මූලාශ්‍රය ලබාගත නොහැක — NBRO / DMC (117) වෙතින් තහවුරු කරගන්න',
+        ta: 'தகவல் மூலம் கிடைக்கவில்லை — NBRO / DMC (117) மூலம் உறுதிப்படுத்தவும்'
+      }
+    : (report.isExpired
+      ? {
+          en: 'Expired — Latest Official Bulletin Validity Ended (Verify with DMC 117)',
+          si: 'කල් ඉකුත් වී ඇත — අවසන් නිල නිවේදනයේ වලංගු කාලය අවසන් (117 අමතන්න)',
+          ta: 'காலாவதியானது — கடைசி அதிகாரப்பூர்வ அறிக்கை முடிந்தது (117-ஐ அழைக்கவும்)'
+        }
+      : {
+          en: levelNum === 3 ? 'Level 3 — Evacuate' : (levelNum === 2 ? 'Level 2 — Alert' : (levelNum === 1 ? 'Level 1 — Watch' : 'Normal — No Active Warning')),
+          si: levelNum === 3 ? 'මට්ටම 3 — වහාම ඉවත් වන්න' : (levelNum === 2 ? 'මට්ටම 2 — අවධානයෙන් සිටින්න' : (levelNum === 1 ? 'මට්ටම 1 — විමසිලිමත් වන්න' : 'සාමාන්‍යයි — සක්‍රීය අනතුරු ඇඟවීමක් නැත')),
+          ta: levelNum === 3 ? 'நிலை 3 — உடனடியாக வெளியேறுங்கள்' : (levelNum === 2 ? 'நிலை 2 — எச்சரிக்கை' : (levelNum === 1 ? 'நிலை 1 — அவதானிப்பு' : 'இயல்பு — செயலில் எச்சரிக்கை இல்லை'))
+        });
 
   return {
     district,
     province,
     sourceAvailable: report.sourceAvailable,
     isExpired: report.isExpired,
+    status: statusState,
     levelNum,
     levelKey,
-    statusLabel: {
-      en: levelNum === 3 ? 'Level 3 — Evacuate' : (levelNum === 2 ? 'Level 2 — Alert' : (levelNum === 1 ? 'Level 1 — Watch' : 'Normal — No Active Warning')),
-      si: levelNum === 3 ? 'මට්ටම 3 — වහාම ඉවත් වන්න' : (levelNum === 2 ? 'මට්ටම 2 — අවධානයෙන් සිටින්න' : (levelNum === 1 ? 'මට්ටම 1 — විමසිලිමත් වන්න' : 'සාමාන්‍යයි — සක්‍රීය අනතුරු ඇඟවීමක් නැත')),
-      ta: levelNum === 3 ? 'நிலை 3 — உடனடியாக வெளியேறுங்கள்' : (levelNum === 2 ? 'நிலை 2 — எச்சரிக்கை' : (levelNum === 1 ? 'நிலை 1 — அவதானிப்பு' : 'இயல்பு — செயலில் எச்சரிக்கை இல்லை'))
-    },
+    statusLabel,
     dsDivisions: hasActiveDistrictWarning ? distEntry.dsDivisions : [],
     lastReportDivisions: distEntry ? distEntry.dsDivisions : [],
     lastReportLevelNum: distEntry ? distEntry.levelNum : 0,

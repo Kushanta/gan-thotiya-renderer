@@ -56,18 +56,20 @@ function parseMahaweliDateToken(token, reportYear = new Date().getUTCFullYear())
 }
 
 function parseMahaweliDailyText(rawText) {
-  const clean = rawText
+  const clean = String(rawText || '')
     .replace(/\\\s*/g, ' ')
+    .replace(/([A-Za-z%])(\d)/g, '$1 $2')
+    .replace(/(\d)([A-Za-z]{2,})/g, '$1 $2')
     .replace(/\s+/g, ' ')
     .trim();
 
-  const yrMatch = clean.match(/\b(20\d{2})\/\d{1,2}\/\d{1,2}\b/);
+  const yrMatch = clean.match(/\b(20\d{2})\s*\/\s*\d{1,2}\s*\/\s*\d{1,2}\b/);
   const reportYear = yrMatch ? Number(yrMatch[1]) : new Date().getUTCFullYear();
-  const reportDateMatch = clean.match(/\b(20\d{2}\/\d{1,2}\/\d{1,2})\b/);
-  const reportDateLabel = reportDateMatch ? reportDateMatch[1] : null;
+  const reportDateMatch = clean.match(/\b(20\d{2}\s*\/\s*\d{1,2}\s*\/\s*\d{1,2})\b/);
+  const reportDateLabel = reportDateMatch ? reportDateMatch[1].replace(/\s+/g, '') : null;
 
   // Match each numbered reservoir row: No Name GrossCapMcm GrossCapAcft Date WaterLevelMsl StorageMcm StorageAcft Pct% [tail]
-  const rowRegex = /\b(\d{1,2})\s+([A-Za-z][A-Za-z\s.\-/]{1,28}?)\s+([0-9,]+\.\d{2})\s+([0-9,]+)\s+(\d{1,2}-[A-Za-z]{3})\s+([0-9,]+\.\d{2})\s+([0-9,]+\.\d{2})\s+([0-9,]+)\s+(\d{1,3}%)/g;
+  const rowRegex = /\b(\d{1,2})\s*([A-Za-z][A-Za-z\s.\-/]{1,28}?)\s*([0-9,]+\.\d{2})\s+([0-9,]+)\s*(\d{1,2}\s*-\s*[A-Za-z]{3})\s*([0-9,]+\.\d{2})\s+([0-9,]+\.\d{2})\s+([0-9,]+)\s*(\d{1,3}%)/g;
   const matches = [];
   let m;
   while ((m = rowRegex.exec(clean)) !== null) {
@@ -78,7 +80,7 @@ function parseMahaweliDailyText(rawText) {
       rawName: sanitizeText(m[2], 60),
       grossCapMcm: parseNum(m[3]),
       grossCapAcft: parseNum(m[4]),
-      dateToken: m[5],
+      dateToken: m[5].replace(/\s+/g, ''),
       levelMsl: parseNum(m[6]),
       storageMcm: parseNum(m[7]),
       storageAcft: parseNum(m[8]),
@@ -203,19 +205,17 @@ function parseMahaweliDailyText(rawText) {
 
 async function fetchMahaweliReservoirs() {
   const res = await fetchWithRetry(MAHAWELI_DAILY_PDF_URL, { retries: 2, timeoutMs: 30000 });
-  let text = '';
+  let parsed = { reportDateLabel: null, records: [] };
   if (pdfParse) {
     try {
-      const parsed = await pdfParse(res.buffer);
-      text = parsed.text || '';
-    } catch (e) {
-      text = extractPdfStringsFallback(res.buffer);
-    }
-  } else {
-    text = extractPdfStringsFallback(res.buffer);
+      const pdfObj = await pdfParse(res.buffer);
+      parsed = parseMahaweliDailyText(pdfObj.text || '');
+    } catch (e) {}
   }
-
-  const parsed = parseMahaweliDailyText(text);
+  if (!parsed.records || parsed.records.length === 0) {
+    const streamText = extractPdfStringsFallback(res.buffer);
+    parsed = parseMahaweliDailyText(streamText);
+  }
   return {
     sourceUrl: MAHAWELI_WMS_URL,
     pdfUrl: MAHAWELI_DAILY_PDF_URL,

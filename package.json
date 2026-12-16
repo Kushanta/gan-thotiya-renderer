@@ -5,14 +5,16 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node test_puppeteer.js"
+    "test": "node test_reservoir_module.js && node test_security_and_platform.js && node test_load_and_e2e.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "pdf-parse": "^1.1.1",
+    "bcryptjs": "^3.0.3",
+    "pdf-parse": "^1.1.4",
+    "pg": "^8.23.1",
     "puppeteer-core": "^25.19.0"
   }
 }

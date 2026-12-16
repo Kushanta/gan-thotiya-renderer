@@ -1,6 +1,14 @@
 node_modules/
 *.png
+*.pdf
 .DS_Store
+.env
+.env.*
+!.env.example
+.clasprc.json
+.clasp.json
 user_dashboard_html/
 data/
 cache/
+backups/
+*.gtbak

@@ -139,17 +139,18 @@ function mapA4Y(val, maxVal) {
   return Math.round(y * 10) / 10;
 }
 
-function getWaterStatusPill(lvl, hasOfficial, th, lang) {
+function getWaterStatusPill(lvl, hasOfficial, th, lang, isStale = false) {
   if (isNaN(lvl)) {
     return {
-      label: lang === 'si' ? 'දත්ත නැත' : (lang === 'ta' ? 'தரவு இல்லை' : 'No Data'),
+      label: lang === 'si' ? 'තහවුරු කළ නොහැක' : (lang === 'ta' ? 'உறுதிப்படுத்த முடியாது' : 'Cannot Verify'),
       bg: '#F1F5F9', color: '#475469', stroke: '#64748B'
     };
   }
+  const staleSuffix = isStale ? ' (STALE)' : '';
   if (!hasOfficial) {
     return {
-      label: lang === 'si' ? 'සජීවී අගය' : (lang === 'ta' ? 'நேரலை' : 'Live'),
-      bg: '#EEF4FF', color: '#1D4ED8', stroke: '#2563EB'
+      label: (lang === 'si' ? 'සජීවී අගය' : (lang === 'ta' ? 'நேரலை' : 'Live')) + staleSuffix,
+      bg: isStale ? '#FEF3C7' : '#EEF4FF', color: isStale ? '#B45309' : '#1D4ED8', stroke: isStale ? '#D97706' : '#2563EB'
     };
   }
   if (th.critical && lvl >= th.critical) {
@@ -259,7 +260,7 @@ function generateWaterLevelA4HTML(telemetry, rawLang = 'si') {
   const lvl = parseFloat(r.current);
   const validLevel = !isNaN(lvl);
   const stationLabel = getLocalizedStationLabel(st, lang);
-  const timestampStr = formatA4Timestamp(lang, r.updatedAt);
+  const timestampStr = formatA4Timestamp(lang, r.observationAtUtc || r.updatedAt);
 
   const rawHistory = Array.isArray(r.history) ? r.history.map(Number).filter(v => !isNaN(v)) : [];
   const rawLabels = Array.isArray(r.timeLabels) ? r.timeLabels : [];
@@ -297,7 +298,7 @@ function generateWaterLevelA4HTML(telemetry, rawLang = 'si') {
     : Math.max(validLevel ? lvl * 1.3 : 2.0, maxVal !== null ? maxVal * 1.2 : 0, 2.0);
   const { maxVal: chartMax, ySteps } = computeA4ChartScale(requiredMax, hasOfficial);
 
-  const pill = getWaterStatusPill(lvl, hasOfficial, th, lang);
+  const pill = getWaterStatusPill(lvl, hasOfficial, th, lang, Boolean(r.isStale));
   const gaugeMax = hasOfficial ? chartMax : Math.max(chartMax, st.maxLevel || 4.5);
   const gaugeCirc = 465;
   const gaugeDash = validLevel ? Math.min(460, Math.max(24, Math.round((lvl / gaugeMax) * gaugeCirc))) : 0;
@@ -695,9 +696,11 @@ function generateDataSourcesA4HTML(telemetry, rawLang = 'si') {
   const ls = telemetry.landslide || {};
 
   const stationLabel = getLocalizedStationLabel(st, lang);
-  const timestampStr = formatA4Timestamp(lang, r.updatedAt);
+  const timestampStr = formatA4Timestamp(lang, r.observationAtUtc || r.updatedAt);
 
-  const lvlDisplay = r.current && r.current !== '--' ? `${r.current} m (${c.ringGauge})` : `-- (${c.ringGauge})`;
+  const lvlDisplay = r.hasData && r.current && r.current !== '--'
+    ? `${r.current} m${r.isStale ? ' (STALE)' : ''} (${c.ringGauge})`
+    : (lang === 'si' ? 'දත්ත නොමැත (තහවුරු කළ නොහැක)' : (lang === 'ta' ? 'தரவு இல்லை' : 'Data Unavailable'));
   const rain24Display = w.rainfall24h !== undefined && w.rainfall24h !== '--' ? `${w.rainfall24h} mm` : '-- mm';
   const lsDisplay = (lang === 'si' ? ls.status_si : (lang === 'ta' ? ls.status_ta : ls.status)) || '--';
   const tempDisplay = w.temperature !== undefined && w.temperature !== '--' ? `${w.temperature} °C (${c.dial}, 0–50 °C)` : `${c.dial}, 0–50 °C`;

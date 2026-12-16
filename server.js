@@ -884,7 +884,10 @@ async function handleRequest(req, res) {
 
   if (pathname === '/api/landslide/status') {
     try {
-      const status = await getDistrictLandslideStatus(parsedUrl.query.district || 'Ratnapura', parsedUrl.query.force === '1');
+      const status = await getDistrictLandslideStatus(parsedUrl.query.district || 'Ratnapura', {
+        dsDivision: parsedUrl.query.dsDivision || null,
+        forceRefresh: parsedUrl.query.force === '1'
+      });
       sendJson(res, 200, status, { 'Cache-Control': 'public, max-age=300' });
     } catch (err) { sendJson(res, 500, { error: err.message }); }
     return;

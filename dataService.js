@@ -801,9 +801,9 @@ async function getStationTelemetry(stationIdentifier, lang = 'si', overrides = {
   const th = river.thresholds || {};
   const hasOfficial = Boolean(river.hasOfficialThresholds && th && (th.alert || th.minor || th.major || th.critical));
 
-  let statusBadge = 'Data Unavailable · Cannot Verify';
-  let statusBadge_si = 'දත්ත නොමැත · තහවුරු කළ නොහැක';
-  let statusBadge_ta = 'தரவு இல்லை · உறுதிப்படுத்த முடியாது';
+  let statusBadge = 'Cannot Verify';
+  let statusBadge_si = 'තහවුරු කළ නොහැක';
+  let statusBadge_ta = 'உறுதிப்படுத்த முடியாது';
   let statusColor = '#475569';
   let statusBg = '#F1F5F9';
 
@@ -817,28 +817,28 @@ async function getStationTelemetry(stationIdentifier, lang = 'si', overrides = {
     statusBg = river.isStale ? '#FEF3C7' : '#EFF6FF';
   } else if (th.critical && lvl >= th.critical) {
     statusBadge = `${river.isStale ? 'STALE · ' : ''}Critical Flood · Over ${th.critical.toFixed(2)} m`;
-    statusBadge_si = `${river.isStale ? 'පරණ දත්ත · ' : ''}අධි අවදානම් · ${th.critical.toFixed(2)} m ට ඉහළ`;
-    statusBadge_ta = `${river.isStale ? 'பழைய தரவு · ' : ''}பெரும் ஆபத்து · ${th.critical.toFixed(2)} m மேல்`;
+    statusBadge_si = `${river.isStale ? 'පරණ දත්ත (STALE) · ' : ''}අධි අවදානම් · ${th.critical.toFixed(2)} m ට ඉහළ`;
+    statusBadge_ta = `${river.isStale ? 'பழைய தரவு (STALE) · ' : ''}பெரும் ஆபத்து · ${th.critical.toFixed(2)} m மேல்`;
     statusColor = '#991B1B'; statusBg = '#FEE2E2';
   } else if (th.major && lvl >= th.major) {
     statusBadge = `${river.isStale ? 'STALE · ' : ''}Major Flood · Over ${th.major.toFixed(2)} m`;
-    statusBadge_si = `${river.isStale ? 'පරණ දත්ත · ' : ''}මහා ගංවතුර · ${th.major.toFixed(2)} m ට ඉහළ`;
-    statusBadge_ta = `${river.isStale ? 'பழைய தரவு · ' : ''}பெரும் வெள்ளம் · ${th.major.toFixed(2)} m மேல்`;
+    statusBadge_si = `${river.isStale ? 'පරණ දත්ත (STALE) · ' : ''}මහා ගංවතුර · ${th.major.toFixed(2)} m ට ඉහළ`;
+    statusBadge_ta = `${river.isStale ? 'பழைய தரவு (STALE) · ' : ''}பெரும் வெள்ளம் · ${th.major.toFixed(2)} m மேல்`;
     statusColor = '#9A3412'; statusBg = '#FFEDD5';
   } else if (th.minor && lvl >= th.minor) {
     statusBadge = `${river.isStale ? 'STALE · ' : ''}Minor Flood · Over ${th.minor.toFixed(2)} m`;
-    statusBadge_si = `${river.isStale ? 'පරණ දත්ත · ' : ''}සුළු ගංවතුර · ${th.minor.toFixed(2)} m ට ඉහළ`;
-    statusBadge_ta = `${river.isStale ? 'பழைய தரவு · ' : ''}சிறிய வெள்ளம் · ${th.minor.toFixed(2)} m மேல்`;
+    statusBadge_si = `${river.isStale ? 'පරණ දත්ත (STALE) · ' : ''}සුළු ගංවතුර · ${th.minor.toFixed(2)} m ට ඉහළ`;
+    statusBadge_ta = `${river.isStale ? 'பழைய தரவு (STALE) · ' : ''}சிறிய வெள்ளம் · ${th.minor.toFixed(2)} m மேல்`;
     statusColor = '#854D0E'; statusBg = '#FEF08A';
   } else if (th.alert && lvl >= th.alert) {
     statusBadge = `${river.isStale ? 'STALE · ' : ''}Alert · Over ${th.alert.toFixed(2)} m`;
-    statusBadge_si = `${river.isStale ? 'පරණ දත්ත · ' : ''}අවවාදාත්මක · ${th.alert.toFixed(2)} m ට ඉහළ`;
-    statusBadge_ta = `${river.isStale ? 'பழைய தரவு · ' : ''}எச்சரிக்கை · ${th.alert.toFixed(2)} m மேல்`;
+    statusBadge_si = `${river.isStale ? 'පරණ දත්ත (STALE) · ' : ''}අවවාදාත්මක · ${th.alert.toFixed(2)} m ට ඉහළ`;
+    statusBadge_ta = `${river.isStale ? 'பழைய தரவு (STALE) · ' : ''}எச்சரிக்கை · ${th.alert.toFixed(2)} m மேல்`;
     statusColor = '#A16207'; statusBg = '#FEF9C3';
   } else {
     statusBadge = `${river.isStale ? 'STALE · ' : ''}Normal · Alert at ${(th.alert || th.minor).toFixed(2)} m`;
-    statusBadge_si = `${river.isStale ? 'පරණ දත්ත · ' : ''}සාමාන්‍යයි · අවවාදාත්මක: ${(th.alert || th.minor).toFixed(2)} m`;
-    statusBadge_ta = `${river.isStale ? 'பழைய தரவு · ' : ''}இயல்பு · எச்சரிக்கை: ${(th.alert || th.minor).toFixed(2)} m`;
+    statusBadge_si = `${river.isStale ? 'පරණ දත්ත (STALE) · ' : ''}සාමාන්‍යයි · අවවාදාත්මක: ${(th.alert || th.minor).toFixed(2)} m`;
+    statusBadge_ta = `${river.isStale ? 'பழைய தரவு (STALE) · ' : ''}இயல்பு · எச்சரிக்கை: ${(th.alert || th.minor).toFixed(2)} m`;
     statusColor = river.isStale ? '#B45309' : '#0B6B3A';
     statusBg = river.isStale ? '#FEF3C7' : '#E8F7EE';
   }

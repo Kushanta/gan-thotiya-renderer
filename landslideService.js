@@ -109,7 +109,44 @@ async function extractTextFromPdfBuffer(buffer) {
   if (!buffer) return '';
   if (pdfParseFn) {
     try {
-      const parsed = await pdfParseFn(buffer);
+      const pagerender = async (pageData) => {
+        const tc = await pageData.getTextContent({ normalizeWhitespace: false, disableCombineTextItems: false });
+        const items = (tc && tc.items) ? tc.items : [];
+        // Detect NBRO 4-column table header X positions (Level 1 / Level 2 / Level 3)
+        let x1 = null, x2 = null, x3 = null, headerY = null;
+        for (const it of items) {
+          const s = (it.str || '').trim();
+          const x = it.transform ? it.transform[4] : 0;
+          const y = it.transform ? it.transform[5] : 0;
+          if (/^Level\s*1\b/i.test(s) && x1 === null) { x1 = x; headerY = y; }
+          else if (/^Level\s*2\b/i.test(s) && x2 === null) { x2 = x; }
+          else if (/^Level\s*3\b/i.test(s) && x3 === null) { x3 = x; }
+        }
+        const hasCols = (x1 !== null && x2 !== null && x3 !== null && headerY !== null);
+        let out = '';
+        let lastY = null;
+        let stopTagging = false;
+        for (const it of items) {
+          const s = it.str || '';
+          const x = it.transform ? it.transform[4] : 0;
+          const y = it.transform ? it.transform[5] : 0;
+          if (lastY !== null && Math.abs(y - lastY) > 2) out += '\n';
+          else if (out && !out.endsWith(' ') && !out.endsWith('\n')) out += ' ';
+          if (hasCols && y < headerY - 5 && !stopTagging) {
+            if (/^(?:Note\s*:|Special\s+Note\s*:|Areas\s+and\s+places)/i.test(s.trim())) {
+              stopTagging = true;
+            } else if (s.trim()) {
+              if (x >= x3 - 15) out += '[COL_L3] ';
+              else if (x >= x2 - 15) out += '[COL_L2] ';
+              else if (x >= x1 - 15) out += '[COL_L1] ';
+            }
+          }
+          out += s;
+          lastY = y;
+        }
+        return out + '\n';
+      };
+      const parsed = await pdfParseFn(buffer, { pagerender });
       if (parsed && parsed.text && parsed.text.trim().length > 20) {
         return parsed.text;
       }
@@ -189,12 +226,28 @@ function parseDateTimeFragment(str, defaultHour = 16, defaultMin = 0) {
 // Parse issued & valid-until dates and exact Message ID from DMC row + PDF text
 function parseDatesFromReport(pdfText, tableDateStr, tableTimeStr, pdfUrl) {
   let issued = null;
+  let validUntil = null;
 
-  // 1. Parse Issued from explicit text first when full line exists ("Issued: 15 December 2026 at 16:00")
+  // 0. Parse explicit NBRO "Validity Period : From 16:00 hrs on 15.12.2026 To 16:00 hrs on 16.12.2026"
   if (pdfText) {
-    const issLine = pdfText.match(/(?:Message\s+Issued|Issued\s*(?:Date|On|At)?|Date\s+of\s+Issue)[:\-\s]+([^\r\n]{6,60})/i);
-    if (issLine) {
-      issued = parseDateTimeFragment(issLine[1], 16, 0);
+    const vpMatch = pdfText.match(/Validity\s+Period\s*[:\-]\s*From\s+(\d{1,2})[:.](\d{2})\s*(?:hrs)?\s*(?:on\s+)?(\d{1,2})[./-](\d{1,2})[./-](\d{4})\s+To\s+(\d{1,2})[:.](\d{2})\s*(?:hrs)?\s*(?:on\s+)?(\d{1,2})[./-](\d{1,2})[./-](\d{4})/i);
+    if (vpMatch) {
+      issued = makeColomboDateObj(vpMatch[5], vpMatch[4], vpMatch[3], Number(vpMatch[1]), Number(vpMatch[2]));
+      validUntil = makeColomboDateObj(vpMatch[10], vpMatch[9], vpMatch[8], Number(vpMatch[6]), Number(vpMatch[7]));
+    }
+  }
+
+  // 1. Parse Issued from explicit text ("Issued: 15 December 2026 at 16:00" or "15-12-2026, 16:00 hrs. Date and time issued"), ignoring "First warning issued date"
+  if (!issued && pdfText) {
+    const cleanedForIssued = pdfText.replace(/First\s+warning\s+issued\s+date\s*[:\-][^\r\n]*/gi, '');
+    const footerIssued = cleanedForIssued.match(/(\d{1,2})[-./](\d{1,2})[-./](\d{4}),?\s*(\d{1,2})[:.](\d{2})\s*(?:hrs)?\.?\s*[\r\n]+\s*Date\s+and\s+time\s+issued/i);
+    if (footerIssued) {
+      issued = makeColomboDateObj(footerIssued[3], footerIssued[2], footerIssued[1], Number(footerIssued[4]), Number(footerIssued[5]));
+    } else {
+      const issLine = cleanedForIssued.match(/(?:Message\s+Issued|Issued\s*(?:Date|On|At)?|Date\s+of\s+Issue)[:\-\s]+([^\r\n]{6,60})/i);
+      if (issLine) {
+        issued = parseDateTimeFragment(issLine[1], 16, 0);
+      }
     }
   }
 
@@ -233,8 +286,7 @@ function parseDatesFromReport(pdfText, tableDateStr, tableTimeStr, pdfUrl) {
   }
 
   // Parse explicit Valid Until date/time ("Valid until: 16 December 2026 at 16:00")
-  let validUntil = null;
-  if (pdfText) {
+  if (!validUntil && pdfText) {
     const valLine = pdfText.match(/(?:Valid\s+(?:until|up\s*to|till|upto))[:\-\s]+([^\r\n]{6,60})/i);
     if (valLine) {
       validUntil = parseDateTimeFragment(valLine[1], issued.hour24, issued.minute);
@@ -247,8 +299,9 @@ function parseDatesFromReport(pdfText, tableDateStr, tableTimeStr, pdfUrl) {
   // Extract official Message ID verbatim (e.g., LEWM-15-12-2026-1600-14)
   let bulletinNo = null;
   if (pdfText) {
-    const explicitId = pdfText.match(/Message\s*(?:ID|No\.?)?\s*[:\-]\s*([A-Z]{2,8}[-_/][A-Z0-9\-_/]{5,32})/i);
-    const lewmMatch = pdfText.match(/\b(?:LEWM|LEW|NBRO|LRA)[-_/](?:[A-Z0-9]{2,6}[-_/]){1,5}[A-Z0-9]{1,8}\b/i);
+    const normPdf = pdfText.replace(/\s*-\s*/g, '-');
+    const explicitId = normPdf.match(/Message\s*(?:ID|No\.?)?\s*[:\-]\s*([A-Z]{2,8}[-_/][A-Z0-9\-_/]{5,32})/i);
+    const lewmMatch = normPdf.match(/\b(?:LEWM|LEW|NBRO|LRA)[-_/](?:[A-Z0-9]{2,6}[-_/]){1,5}[A-Z0-9]{1,8}\b/i);
     bulletinNo = (explicitId && explicitId[1]) || (lewmMatch && lewmMatch[0]) || null;
   }
   if (!bulletinNo && pdfUrl) {
@@ -286,7 +339,7 @@ function cleanDsParts(rawText) {
 
   const out = [];
   for (let c of chunks) {
-    c = c.replace(/^[\s\-–.:()]+|[\s\-–.:()]+$/g, '').trim();
+    c = c.replace(/^[\s\-–.:()]+|[\s\-–.:()]+$/g, '').replace(/\s+and$/i, '').trim();
     if (c.length < 3 || c.length > 40) continue;
     if (noiseRe.test(c) || phraseNoiseRe.test(c)) continue;
     // Reject non-ASCII scripts (Sinhala/Tamil footer notes), digits, brackets, and legacy Bamini camelCase (e.g. gpuNjr)
@@ -336,12 +389,31 @@ function parseWarningsFromPdfText(pdfText) {
   let currentDistrict = null;
 
   for (const rawLine of lines) {
-    const line = rawLine.replace(/^[-•▪►*]+\s*/, '').trim();
+    let line = rawLine.replace(/^[-•▪►*]+\s*/, '').trim();
+    // Detect geometric PDF column tags injected by pagerender ([COL_L1], [COL_L2], [COL_L3])
+    const colMatches = [...line.matchAll(/\[COL_L([123])\]/g)];
+    if (colMatches.length > 0) {
+      currentLevel = Number(colMatches[colMatches.length - 1][1]);
+      line = line.replace(/\[COL_L[123]\]\s*/g, '').replace(/^[-•▪►*]+\s*/, '').trim();
+    }
     const lower = line.toLowerCase();
 
-    // Skip footer, legend, or multi-level header definition rows (prevents false Level 3!)
+    // Stop collecting when reaching NBRO table footer/notes sections
+    if (/^(?:note\s*:|special\s+note\s*:|areas\s+and\s+places|specially\s*:|previous\s+message\s+id)/i.test(lower)) {
+      currentLevel = 0;
+      currentDistrict = null;
+      continue;
+    }
+
+    // Detect NBRO 4-column table header ("District Level 1 (Yellow) Level 2 (Amber) Level 3 (Red)") -> default column is Level 1
     const mentionsMultipleLevels = [/\blevel\s*1\b/i, /\blevel\s*2\b/i, /\blevel\s*3\b/i].filter(rx => rx.test(lower)).length >= 2;
-    if (mentionsMultipleLevels) continue;
+    if (mentionsMultipleLevels) {
+      if (/\bdistrict\b/i.test(lower)) {
+        currentLevel = 1;
+        currentDistrict = null;
+      }
+      continue;
+    }
 
     if (/^(?:\*|•|↓|newly\s+added|places\s+which|areas\s+to\s+be|steep\s+slopes|people\s+living|duty\s+officer|landslide\s+research|issued\s+by|signed\b|date\s*&?\s*time|legend\s*:)/i.test(lower) ||
         /divisional\s+secretariat\s*$/i.test(lower) ||

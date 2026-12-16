@@ -7,6 +7,8 @@ function parseRequestUrl(rawUrl) {
   };
 }
 const {
+  getRenderPerformanceStats,
+  prewarmRenderer,
   renderDashboardImage,
   renderWaterLevelA4Image,
   renderDataSourcesA4Image,
@@ -16,6 +18,7 @@ const {
   renderWaterbodyCardImage,
   renderWaterbodyCardPdf
 } = require('./renderer');
+const { getStationTelemetry, formatRiverWhatsAppMessage } = require('./dataService');
 const { getLatestLandslideReport, getDistrictLandslideStatus, getRecent24hLandslideSummary } = require('./landslideService');
 const {
   startBackgroundScheduler,
@@ -340,6 +343,7 @@ async function handleRequest(req, res) {
       editLocked: settings.editLocked,
       whatsappSendingEnabled: isWhatsAppSendingEnabled(),
       notificationMode: isWhatsAppSendingEnabled() ? 'LIVE_ENABLED' : 'SIMULATION_PREVIEW',
+      renderPerformance: getRenderPerformanceStats(),
       storageBackend: pgHealth,
       stationsAvailable: Object.keys(stations).length / 2,
       memoryMb: Math.round(process.memoryUsage().rss / 1048576),
@@ -833,6 +837,20 @@ async function handleRequest(req, res) {
     return;
   }
 
+  if (pathname === '/api/telemetry') {
+    const q = parsedUrl.query;
+    const stationId = q.station || q.id || 'Galathura Oya (Ayagama)';
+    const lang = String(q.lang || 'si').toLowerCase();
+    try {
+      const telemetry = await getStationTelemetry(stationId, lang);
+      const whatsappMessage = formatRiverWhatsAppMessage(telemetry, lang);
+      sendJson(res, 200, { ...telemetry, whatsappMessage }, { 'Cache-Control': 'public, max-age=60' });
+    } catch (err) {
+      sendJson(res, 404, { error: err.message });
+    }
+    return;
+  }
+
   if (pathname.startsWith('/api/dashboard')) {
     await handleStationRenderRoute(pathname, parsedUrl, res, '/api/dashboard', 'Dashboard', renderDashboardImage);
     return;
@@ -1065,6 +1083,7 @@ if (require.main === module) {
     console.log(`   Admin UI:  http://localhost:${PORT}/admin`);
     console.log(`   WhatsApp Sending: ${isWhatsAppSendingEnabled() ? 'ENABLED' : 'DISABLED (Simulation / Preview Mode Only)'}`);
     startBackgroundScheduler(() => detectAndGeneratePlatformAlerts());
+    prewarmRenderer().catch(() => {});
   });
 }
 

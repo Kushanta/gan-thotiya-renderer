@@ -11,9 +11,44 @@ const path = require('path');
 const fs = require('fs');
 
 const CACHE_TTL_MS = 120 * 1000;
+const MAX_CACHE_ENTRIES = 250;
 let browserInstance = null;
+let sharedPage = null;
 let renderQueue = Promise.resolve();
 const memoryCache = new Map();
+
+const perfStats = {
+  durationsMs: [],
+  cacheHits: 0,
+  cacheMisses: 0,
+  lastRenderMs: null
+};
+
+function recordRenderDuration(ms) {
+  perfStats.lastRenderMs = ms;
+  perfStats.durationsMs.push(ms);
+  if (perfStats.durationsMs.length > 200) {
+    perfStats.durationsMs.shift();
+  }
+}
+
+function getRenderPerformanceStats() {
+  const sorted = [...perfStats.durationsMs].sort((a, b) => a - b);
+  const pickPercentile = (p) => {
+    if (!sorted.length) return 0;
+    const idx = Math.min(sorted.length - 1, Math.max(0, Math.ceil((p / 100) * sorted.length) - 1));
+    return Math.round(sorted[idx] * 100) / 100;
+  };
+  return {
+    totalRenders: sorted.length,
+    cacheHits: perfStats.cacheHits,
+    cacheMisses: perfStats.cacheMisses,
+    p50Ms: pickPercentile(50),
+    p95Ms: pickPercentile(95),
+    maxMs: sorted.length ? Math.round(sorted[sorted.length - 1] * 100) / 100 : 0,
+    lastRenderMs: perfStats.lastRenderMs
+  };
+}
 
 function enqueueRender(fn) {
   const run = renderQueue.then(fn, fn);
@@ -22,15 +57,33 @@ function enqueueRender(fn) {
 }
 
 function getCachedEntry(key, forceRefresh) {
-  if (forceRefresh || !memoryCache.has(key)) return null;
+  if (forceRefresh || !memoryCache.has(key)) {
+    perfStats.cacheMisses++;
+    return null;
+  }
   const entry = memoryCache.get(key);
-  if (Date.now() - entry.timestamp < CACHE_TTL_MS) return entry.value;
+  if (Date.now() - entry.timestamp < CACHE_TTL_MS) {
+    perfStats.cacheHits++;
+    return entry.value;
+  }
   memoryCache.delete(key);
+  perfStats.cacheMisses++;
   return null;
 }
 
 function setCachedEntry(key, value) {
+  if (memoryCache.size >= MAX_CACHE_ENTRIES) {
+    const oldestKey = memoryCache.keys().next().value;
+    if (oldestKey !== undefined) memoryCache.delete(oldestKey);
+  }
   memoryCache.set(key, { value, timestamp: Date.now() });
+}
+
+function buildStationImageCacheKey(prefix, telemetry, lang) {
+  const stId = telemetry?.station?.id || 'unknown';
+  const obsTs = telemetry?.waterLevel?.observationAtUtc || telemetry?.timestamp || 'no_ts';
+  const bulletinId = telemetry?.landslide?.messageId || telemetry?.landslide?.statusState || 'no_bulletin';
+  return `${prefix}::${stId}::${obsTs}::${lang}::${bulletinId}`;
 }
 
 async function getBrowser() {
@@ -64,113 +117,183 @@ async function getBrowser() {
       '--disable-gpu',
       '--disable-dev-shm-usage',
       '--font-render-hinting=none',
-      '--hide-scrollbars'
+      '--hide-scrollbars',
+      '--disable-extensions',
+      '--disable-background-networking'
     ]
   };
   if (chromePath) launchOpts.executablePath = chromePath;
 
   browserInstance = await puppeteer.launch(launchOpts);
+  sharedPage = null;
   return browserInstance;
+}
+
+async function getWarmPage() {
+  const browser = await getBrowser();
+  if (sharedPage && !sharedPage.isClosed()) {
+    return sharedPage;
+  }
+  const page = await browser.newPage();
+  await page.setRequestInterception(true);
+  page.on('request', (req) => {
+    const u = req.url();
+    // Strictly block external HTTP requests during screenshot generation so fonts/tiles never stall rendering
+    if (/^https?:\/\//i.test(u) && !/^https?:\/\/(?:127\.0\.0\.1|localhost)(?::|\/|$)/i.test(u)) {
+      req.abort().catch(() => {});
+    } else {
+      req.continue().catch(() => {});
+    }
+  });
+  sharedPage = page;
+  return sharedPage;
 }
 
 async function withSerializedPage(fn) {
   return enqueueRender(async () => {
-    const browser = await getBrowser();
-    const page = await browser.newPage();
+    const page = await getWarmPage();
     try {
       return await fn(page);
-    } finally {
-      await page.close();
+    } catch (err) {
+      if (sharedPage && !sharedPage.isClosed()) {
+        await sharedPage.close().catch(() => {});
+      }
+      sharedPage = null;
+      throw err;
     }
   });
 }
 
-async function renderHtmlOnPage(page, html, width, height, scale = 1.5, waitFontsMs = 250) {
+async function closeRenderer() {
+  if (sharedPage && !sharedPage.isClosed()) {
+    await sharedPage.close().catch(() => {});
+  }
+  sharedPage = null;
+  if (browserInstance) {
+    await browserInstance.close().catch(() => {});
+  }
+  browserInstance = null;
+}
+
+async function prewarmRenderer() {
+  try {
+    await withSerializedPage(async (page) => {
+      await page.setViewport({ width: 1600, height: 920, deviceScaleFactor: 1.25 });
+      await page.setContent('<!doctype html><html><body style="font-family:Nirmala UI,Noto Sans Sinhala,sans-serif">ගං තොටියා warm</body></html>', { waitUntil: 'domcontentloaded' });
+    });
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function renderHtmlOnPage(page, html, width, height, scale = 1.25) {
   await page.setViewport({ width, height, deviceScaleFactor: scale });
   await page.setContent(html, { waitUntil: 'domcontentloaded' });
-  if (waitFontsMs > 0) {
-    await Promise.race([
-      page.evaluate(() => document.fonts && document.fonts.ready),
-      new Promise(r => setTimeout(r, waitFontsMs))
-    ]);
-  }
-  return page.screenshot({ type: 'png', clip: { x: 0, y: 0, width, height } });
+  return page.screenshot({
+    type: 'png',
+    optimizeForSpeed: true,
+    clip: { x: 0, y: 0, width, height }
+  });
 }
 
-async function renderDashboardImage(stationId, lang = 'si', forceRefresh = false) {
-  const cacheKey = `dashboard_${stationId}_${lang}`;
+async function renderDashboardImageFromTelemetry(telemetry, lang = 'si', forceRefresh = false) {
+  const cacheKey = buildStationImageCacheKey('dashboard', telemetry, lang);
   const cached = getCachedEntry(cacheKey, forceRefresh);
   if (cached) return cached;
 
-  const telemetry = await getStationTelemetry(stationId, lang);
+  const t0 = performance.now();
   const html = await generateDashboardHTML(telemetry, lang);
-  const buffer = await withSerializedPage(page => renderHtmlOnPage(page, html, 1600, 920, 1.25, 250));
+  const buffer = await withSerializedPage(page => renderHtmlOnPage(page, html, 1600, 920, 1.25));
+  recordRenderDuration(Math.round((performance.now() - t0) * 100) / 100);
 
   setCachedEntry(cacheKey, buffer);
   return buffer;
 }
 
-async function renderA4ReportImage(cachePrefix, stationId, lang, forceRefresh, htmlBuilder) {
-  const cacheKey = `${cachePrefix}_${stationId}_${lang}`;
+async function renderDashboardImage(stationId, lang = 'si', forceRefresh = false, overrides = {}) {
+  const telemetry = await getStationTelemetry(stationId, lang, overrides);
+  return renderDashboardImageFromTelemetry(telemetry, lang, forceRefresh);
+}
+
+async function renderA4ReportImage(cachePrefix, stationId, lang, forceRefresh, htmlBuilder, overrides = {}) {
+  const telemetry = await getStationTelemetry(stationId, lang, overrides);
+  const cacheKey = buildStationImageCacheKey(cachePrefix, telemetry, lang);
   const cached = getCachedEntry(cacheKey, forceRefresh);
   if (cached) return cached;
 
-  const telemetry = await getStationTelemetry(stationId, lang);
+  const t0 = performance.now();
   const html = htmlBuilder(telemetry, lang);
-  const buffer = await withSerializedPage(page => renderHtmlOnPage(page, html, 794, 1123, 1.5, 250));
+  const buffer = await withSerializedPage(page => renderHtmlOnPage(page, html, 794, 1123, 1.25));
+  recordRenderDuration(Math.round((performance.now() - t0) * 100) / 100);
 
   setCachedEntry(cacheKey, buffer);
   return buffer;
 }
 
-async function renderWaterLevelA4Image(stationId, lang = 'si', forceRefresh = false) {
-  return renderA4ReportImage('waterlevel_a4', stationId, lang, forceRefresh, generateWaterLevelA4HTML);
+async function renderWaterLevelA4Image(stationId, lang = 'si', forceRefresh = false, overrides = {}) {
+  return renderA4ReportImage('waterlevel_a4', stationId, lang, forceRefresh, generateWaterLevelA4HTML, overrides);
 }
 
-async function renderDataSourcesA4Image(stationId, lang = 'si', forceRefresh = false) {
-  return renderA4ReportImage('datasources_a4', stationId, lang, forceRefresh, generateDataSourcesA4HTML);
+async function renderDataSourcesA4Image(stationId, lang = 'si', forceRefresh = false, overrides = {}) {
+  return renderA4ReportImage('datasources_a4', stationId, lang, forceRefresh, generateDataSourcesA4HTML, overrides);
 }
 
 /**
  * Render all 3 station images (Dashboard + A4 WaterLevel + A4 DataSources)
- * from a SINGLE telemetry fetch and ONE Chromium page to stay fast and OOM-safe.
+ * from a SINGLE telemetry fetch and ONE warm Chromium page.
  */
-async function renderReportBundle(stationId, lang = 'si', forceRefresh = false) {
-  const bundleKey = `bundle_${stationId}_${lang}`;
+async function renderReportBundle(stationId, lang = 'si', forceRefresh = false, overrides = {}) {
+  const telemetry = await getStationTelemetry(stationId, lang, overrides);
+  const bundleKey = buildStationImageCacheKey('bundle', telemetry, lang);
   const cached = getCachedEntry(bundleKey, forceRefresh);
   if (cached) return cached;
 
-  const telemetry = await getStationTelemetry(stationId, lang);
+  const t0 = performance.now();
   const dashHtml = await generateDashboardHTML(telemetry, lang);
   const wlHtml = generateWaterLevelA4HTML(telemetry, lang);
   const dsHtml = generateDataSourcesA4HTML(telemetry, lang);
 
   const { dashBuf, wlBuf, dsBuf } = await withSerializedPage(async (page) => {
-    const dBuf = await renderHtmlOnPage(page, dashHtml, 1600, 920, 1.25, 300);
-    const wBuf = await renderHtmlOnPage(page, wlHtml, 794, 1123, 1.5, 200);
-    const sBuf = await renderHtmlOnPage(page, dsHtml, 794, 1123, 1.5, 100);
+    const dBuf = await renderHtmlOnPage(page, dashHtml, 1600, 920, 1.25);
+    const wBuf = await renderHtmlOnPage(page, wlHtml, 794, 1123, 1.25);
+    const sBuf = await renderHtmlOnPage(page, dsHtml, 794, 1123, 1.25);
     return { dashBuf: dBuf, wlBuf: wBuf, dsBuf: sBuf };
   });
+  recordRenderDuration(Math.round((performance.now() - t0) * 100) / 100);
 
-  setCachedEntry(`dashboard_${stationId}_${lang}`, dashBuf);
-  setCachedEntry(`waterlevel_a4_${stationId}_${lang}`, wlBuf);
-  setCachedEntry(`datasources_a4_${stationId}_${lang}`, dsBuf);
+  setCachedEntry(buildStationImageCacheKey('dashboard', telemetry, lang), dashBuf);
+  setCachedEntry(buildStationImageCacheKey('waterlevel_a4', telemetry, lang), wlBuf);
+  setCachedEntry(buildStationImageCacheKey('datasources_a4', telemetry, lang), dsBuf);
 
   const bundle = {
     telemetry: {
       stationId: telemetry.station.id,
       location: telemetry.station.location,
       district: telemetry.station.district,
+      dsDivision: telemetry.station.dsDivision,
       hasOfficialThresholds: telemetry.hasOfficialThresholds,
       thresholds: telemetry.thresholds,
       timestamp: telemetry.timestamp,
+      timestamps: telemetry.timestamps,
       waterLevel: {
         current: telemetry.waterLevel.current,
+        displayValue: telemetry.waterLevel.displayValue,
+        hasData: telemetry.waterLevel.hasData,
+        isStale: telemetry.waterLevel.isStale,
+        freshnessStatus: telemetry.waterLevel.freshnessStatus,
+        sourceName: telemetry.waterLevel.sourceName,
         updatedAt: telemetry.waterLevel.updatedAt,
+        observationAtUtc: telemetry.waterLevel.observationAtUtc,
         trend: telemetry.waterLevel.trend,
         status: telemetry.waterLevel.status,
         status_si: telemetry.waterLevel.status_si,
         status_ta: telemetry.waterLevel.status_ta
+      },
+      landslide: telemetry.landslide,
+      weather: {
+        rainfall24h: telemetry.weather.rainfall24h,
+        sourceName: telemetry.weather.sourceName
       }
     },
     images: {
@@ -185,12 +308,15 @@ async function renderReportBundle(stationId, lang = 'si', forceRefresh = false) 
 }
 
 async function renderAdvisoryImage(lang = 'si', level = null, district = 'Ratnapura', forceRefresh = false) {
-  const cacheKey = `advisory_${lang}_${level || 'auto'}_${district}`;
+  const hourBucket = new Date().toISOString().slice(0, 13);
+  const cacheKey = `advisory::${lang}::${level || 'auto'}::${district}::${hourBucket}`;
   const cached = getCachedEntry(cacheKey, forceRefresh);
   if (cached) return cached;
 
+  const t0 = performance.now();
   const html = await generateAdvisoryHTML(lang, level, district);
-  const buffer = await withSerializedPage(page => renderHtmlOnPage(page, html, 1600, 900, 1.25, 250));
+  const buffer = await withSerializedPage(page => renderHtmlOnPage(page, html, 1600, 900, 1.25));
+  recordRenderDuration(Math.round((performance.now() - t0) * 100) / 100);
 
   setCachedEntry(cacheKey, buffer);
   return buffer;
@@ -198,10 +324,11 @@ async function renderAdvisoryImage(lang = 'si', level = null, district = 'Ratnap
 
 async function renderLandslideAdvisoryImage(district = 'Ratnapura', lang = 'si', forceRefresh = false) {
   const status = await getDistrictLandslideStatus(district, forceRefresh);
-  const cacheKey = `landslide_adv_${status.district}_${lang}_${status.levelKey}_${status.issued.y}${status.issued.m}${status.issued.d}${status.issued.hour24}`;
+  const cacheKey = `landslide_adv::${status.district}::${lang}::${status.status}::${status.levelKey}::${status.messageId || 'none'}`;
   const cached = getCachedEntry(cacheKey, forceRefresh);
   if (cached) return cached;
 
+  const t0 = performance.now();
   const html = generateCustomAdvisoryHTML(status, lang);
   const buffer = await withSerializedPage(async (page) => {
     await page.setViewport({ width: 1600, height: 900, deviceScaleFactor: 1.25 });
@@ -211,26 +338,27 @@ async function renderLandslideAdvisoryImage(district = 'Ratnapura', lang = 'si',
     await page.addScriptTag({ path: path.join(tplDir, 'vendor', 'react-dom.js') });
     await page.addScriptTag({ path: path.join(tplDir, 'support.js') });
     await page.waitForSelector('#dc-root .root', { timeout: 6000 });
-    await new Promise(r => setTimeout(r, 150));
-    return page.screenshot({ type: 'png', clip: { x: 0, y: 0, width: 1600, height: 900 } });
+    return page.screenshot({ type: 'png', optimizeForSpeed: true, clip: { x: 0, y: 0, width: 1600, height: 900 } });
   });
+  recordRenderDuration(Math.round((performance.now() - t0) * 100) / 100);
 
   setCachedEntry(cacheKey, buffer);
   return buffer;
 }
 
 async function renderWaterbodyCardImage(waterbodyId, lang = 'si', forceRefresh = false) {
-  const cacheKey = `wb_card_${waterbodyId}_${lang}`;
-  const cached = getCachedEntry(cacheKey, forceRefresh);
-  if (cached) return cached;
-
   const wb = await getWaterbodyById(waterbodyId);
   if (!wb) {
     const err = new Error(`Waterbody not found: ${waterbodyId}`);
     err.statusCode = 404;
     throw err;
   }
+  const obsTs = wb.reading?.readingTimestamp || wb.reading?.publicationDate || 'no_ts';
+  const cacheKey = `wb_card::${waterbodyId}::${obsTs}::${lang}`;
+  const cached = getCachedEntry(cacheKey, forceRefresh);
+  if (cached) return cached;
 
+  const t0 = performance.now();
   const html = wb.id.startsWith('TNK_')
     ? await generateTankCardHTML(wb, lang, { forPrint: true })
     : await generateReservoirCardHTML(wb, lang, { forPrint: true });
@@ -238,28 +366,29 @@ async function renderWaterbodyCardImage(waterbodyId, lang = 'si', forceRefresh =
   const buffer = await withSerializedPage(async (page) => {
     await page.setViewport({ width: 1080, height: 2160, deviceScaleFactor: 1 });
     await page.setContent(html, { waitUntil: 'domcontentloaded' });
-    await new Promise(r => setTimeout(r, 180));
     return page.screenshot({
       type: 'png',
+      optimizeForSpeed: true,
       clip: { x: 0, y: 0, width: 1080, height: 2160 }
     });
   });
+  recordRenderDuration(Math.round((performance.now() - t0) * 100) / 100);
 
   setCachedEntry(cacheKey, buffer);
   return buffer;
 }
 
 async function renderWaterbodyCardPdf(waterbodyId, lang = 'si', forceRefresh = false) {
-  const cacheKey = `wb_card_pdf_${waterbodyId}_${lang}`;
-  const cached = getCachedEntry(cacheKey, forceRefresh);
-  if (cached) return cached;
-
   const wb = await getWaterbodyById(waterbodyId);
   if (!wb) {
     const err = new Error(`Waterbody not found: ${waterbodyId}`);
     err.statusCode = 404;
     throw err;
   }
+  const obsTs = wb.reading?.readingTimestamp || wb.reading?.publicationDate || 'no_ts';
+  const cacheKey = `wb_card_pdf::${waterbodyId}::${obsTs}::${lang}`;
+  const cached = getCachedEntry(cacheKey, forceRefresh);
+  if (cached) return cached;
 
   const html = wb.id.startsWith('TNK_')
     ? await generateTankCardHTML(wb, lang, { forPrint: true })
@@ -268,7 +397,6 @@ async function renderWaterbodyCardPdf(waterbodyId, lang = 'si', forceRefresh = f
   const buffer = await withSerializedPage(async (page) => {
     await page.setViewport({ width: 1080, height: 2160, deviceScaleFactor: 1 });
     await page.setContent(html, { waitUntil: 'domcontentloaded' });
-    await new Promise(r => setTimeout(r, 180));
     return page.pdf({
       width: '1080px',
       height: '2160px',
@@ -282,6 +410,11 @@ async function renderWaterbodyCardPdf(waterbodyId, lang = 'si', forceRefresh = f
 }
 
 module.exports = {
+  buildStationImageCacheKey,
+  getRenderPerformanceStats,
+  prewarmRenderer,
+  closeRenderer,
+  renderDashboardImageFromTelemetry,
   renderDashboardImage,
   renderWaterLevelA4Image,
   renderDataSourcesA4Image,

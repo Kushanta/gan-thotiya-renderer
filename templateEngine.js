@@ -48,7 +48,7 @@ async function generateDashboardHTML(telemetry, lang = 'si') {
   const hasOfficial = Boolean(telemetry.hasOfficialThresholds);
 
   const currentLevelNum = parseFloat(r.current);
-  const validLevel = !isNaN(currentLevelNum);
+  const validLevel = Boolean(r.hasData && !isNaN(currentLevelNum));
   const maxHist = (r.history && r.history.length > 0) ? Math.max(...r.history) : 0;
 
   // Dynamic scale based on official thresholds (when present) or actual water levels
@@ -215,15 +215,12 @@ async function generateDashboardHTML(telemetry, lang = 'si') {
 <head>
 <meta charset="utf-8">
 <title>Gan Thotiya Dashboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+Sinhala:wght@500;600;700;800;900&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   margin: 0;
   background: #F1F5F9;
-  font-family: 'Noto Sans Sinhala', 'Noto Sans Tamil', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Nirmala UI', 'Iskoola Pota', 'Latha', 'Noto Sans Sinhala', 'Noto Sans Tamil', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: #0F172A;
   width: 1600px;
   height: 920px;
@@ -326,7 +323,7 @@ body {
         <div class="sub">${lblLastUpdated}</div>
         <div style="font-size:13.5px;font-weight:700;color:#0F172A">${telemetry.timestamp}</div>
       </div>
-      <span class="live"><span class="dot"></span>${lblLiveBadge}</span>
+      <span class="live" style="${!r.hasData ? 'background:#F1F5F9;color:#475569;border-color:#CBD5E1;' : (r.isStale ? 'background:#FEF3C7;color:#B45309;border-color:#FDE68A;' : '')}"><span class="dot" style="${!r.hasData ? 'background:#64748B;box-shadow:none;' : (r.isStale ? 'background:#D97706;box-shadow:none;' : '')}"></span>${!r.hasData ? (isSi ? 'දත්ත නොමැත' : (isTa ? 'தரவு இல்லை' : 'Unavailable')) : (r.isStale ? 'STALE' : lblLiveBadge)}</span>
     </div>
   </div>
 
@@ -354,7 +351,7 @@ body {
             <path d="M0 ${waterWaveY - 6} Q20 ${waterWaveY - 14} 40 ${waterWaveY - 6} T80 ${waterWaveY - 6} T120 ${waterWaveY - 6} T160 ${waterWaveY - 6} V170 H0Z" fill="#93C5FD" opacity=".55"></path>
             <path d="M0 ${waterWaveY} Q20 ${waterWaveY - 7} 40 ${waterWaveY} T80 ${waterWaveY} T120 ${waterWaveY} T160 ${waterWaveY} V170 H0Z" fill="url(#wg)"></path>
           </g>
-          <text x="80" y="80" text-anchor="middle" font-family="'Noto Sans Sinhala','Noto Sans Tamil','Inter',sans-serif" font-size="30" font-weight="800" fill="#0F172A">${r.current}<tspan font-size="16" font-weight="700" fill="#334155"> m</tspan></text>
+          <text x="80" y="80" text-anchor="middle" font-family="'Nirmala UI','Iskoola Pota','Noto Sans Sinhala','Noto Sans Tamil','Inter',sans-serif" font-size="${validLevel ? '30' : '15'}" font-weight="800" fill="#0F172A">${validLevel ? `${r.current}<tspan font-size="16" font-weight="700" fill="#334155"> m</tspan>` : (isSi ? 'දත්ත නොමැත' : (isTa ? 'தரவு இல்லை' : 'Data N/A'))}</text>
           <text x="80" y="99" text-anchor="middle" font-family="'Noto Sans Sinhala','Noto Sans Tamil','Inter',sans-serif" font-size="12" font-weight="700" fill="#475569">${lblRiverLevel}</text>
         </svg>
         <span class="chip" style="background:${r.statusBg};color:${r.statusColor};border:1px solid ${r.statusColor}33;margin-top:4px">${waterStatusText}</span>
@@ -372,7 +369,7 @@ body {
           </div>
           <div>
             <div class="big" style="line-height:1">${w.rainfall24h} <span style="font-size:18px;font-weight:700;color:#334155">mm</span></div>
-            <div class="sub" style="margin-top:6px">${lblAccumulated}</div>
+            <div class="sub" style="margin-top:6px">${lblAccumulated} · ${w.sourceName || 'Open-Meteo'}</div>
           </div>
         </div>
       </div>
@@ -383,11 +380,12 @@ body {
           <svg viewBox="0 0 24 24"><path d="M3 20h18L14 8l-3 5-2-3z"></path></svg>
           ${lblLandslide}
         </div>
-        <div style="display:flex;align-items:center;gap:12px">
-          <span class="chip" style="background:${ls.bg};color:${ls.text};border:1px solid ${ls.color}44;font-size:14px;padding:6px 14px">
-            <span style="width:10px;height:10px;border-radius:50%;background:${ls.color};display:inline-block"></span>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <span class="chip" style="background:${ls.bg};color:${ls.text};border:1px solid ${ls.color}44;font-size:12.5px;padding:5px 11px;line-height:1.25">
+            <span style="width:9px;height:9px;border-radius:50%;background:${ls.color};display:inline-block;flex:none"></span>
             ${landslideStatusText}
           </span>
+          ${ls.messageId ? `<div style="font-size:10.5px;color:#64748B;font-weight:700;padding-left:2px">${ls.messageId}${ls.dsDivisions && ls.dsDivisions.length ? ' · ' + ls.dsDivisions.slice(0, 4).join(', ') : ''}</div>` : ''}
         </div>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">
           <div style="height:6px;border-radius:3px;background:${ls.bars[0]}"></div>

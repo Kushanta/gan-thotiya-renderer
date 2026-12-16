@@ -163,10 +163,9 @@ async function generateAdvisoryHTML(lang = 'si', levelOverride = null, focusDist
 <head>
 <meta charset="utf-8">
 <title>Gan Thotiya Rainfall Advisory Map</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F4F6F9}
-.root{width:1600px;height:900px;box-sizing:border-box;padding:24px;background:#F4F6F9;display:flex;flex-direction:column;gap:16px;font-family:'Inter','Noto Sans Sinhala','Noto Sans Tamil',system-ui,sans-serif;color:#0F172A;overflow:hidden}
+.root{width:1600px;height:900px;box-sizing:border-box;padding:24px;background:#F4F6F9;display:flex;flex-direction:column;gap:16px;font-family:'Nirmala UI','Iskoola Pota','Latha','Inter','Noto Sans Sinhala','Noto Sans Tamil',system-ui,sans-serif;color:#0F172A;overflow:hidden}
 .card{background:#FFFFFF;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);padding:18px 20px;box-sizing:border-box;display:flex;flex-direction:column;min-width:0}
 .t{font-size:15px;font-weight:700;line-height:1.3}
 .sub{font-size:12px;color:#5F6B7A;line-height:1.45}

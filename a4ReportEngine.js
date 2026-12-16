@@ -62,12 +62,9 @@ function buildA4Shell(lang, title, innerHtml) {
 <head>
 <meta charset="utf-8">
 <title>${escapeHtml(title)}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F4F6F9}
-.pg{width:794px;height:1123px;box-sizing:border-box;padding:30px 36px;background:#F4F6F9;display:flex;flex-direction:column;gap:10px;font-family:'Inter','Noto Sans Sinhala','Noto Sans Tamil',system-ui,sans-serif;color:#0F172A;overflow:hidden}
+.pg{width:794px;height:1123px;box-sizing:border-box;padding:30px 36px;background:#F4F6F9;display:flex;flex-direction:column;gap:10px;font-family:'Nirmala UI','Iskoola Pota','Latha','Inter','Noto Sans Sinhala','Noto Sans Tamil',system-ui,sans-serif;color:#0F172A;overflow:hidden}
 .card{background:#FFFFFF;border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.05);padding:16px 18px;box-sizing:border-box}
 .h{font-size:11px;font-weight:700;letter-spacing:.06em;color:#475467}
 .sub{font-size:11px;color:#5F6B7A;line-height:1.5}
